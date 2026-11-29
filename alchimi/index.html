@@ -27,9 +27,9 @@ main{position:relative;z-index:1}
 @media (hover:none){#cur{display:none}body{cursor:auto}}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-size:14px;font-weight:600}
-nav .logo{display:block;border-radius:50%;background:#fff}
-nav .logo svg{display:block;width:54px;height:54px;border-radius:50%;box-shadow:0 6px 18px rgba(11,11,11,.12);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-nav .logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.04em}
+nav .logo svg{display:block;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+nav .logo:hover svg{transform:rotate(-8deg)}
 nav .links{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(246,244,239,.75);backdrop-filter:blur(14px);border:1px solid var(--line)}
 nav .links a{text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .2s}
 nav .links a:hover{background:#fff}
@@ -158,64 +158,52 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.brand span,h1 .l span{transform:none;opacity:1}}
 
-/* ===== multicolor gradient themes (3 mockups) ===== */
-:root{--o:#ff9a5a;--y:#ffd86b;--gr:#5fe0a0;--b:#5b8cff;--v:#a98bff;--p:#ff8cc0;--blob:.55;
-  --rain:linear-gradient(90deg,var(--o),var(--y),var(--gr),var(--b),var(--v),var(--p),var(--o))}
-:root[data-theme=vif]{--o:#ff6a00;--y:#ffcc00;--gr:#00cc66;--b:#1f5bff;--v:#7c3aed;--p:#ff2e93;--blob:.75}
-:root[data-theme=sunset]{--o:#ff6a2b;--y:#ffb53f;--gr:#3fd39a;--b:#4a6bff;--v:#8f4dff;--p:#ff4f9a;--blob:.7;--bg:#fff7f1;
-  --rain:linear-gradient(90deg,var(--y),var(--o),var(--p),var(--v),var(--b),var(--gr),var(--y))}
-@keyframes flow{to{background-position:200% 0}}
+/* ===== palette: several solid colours, each with a light same-hue gradient (3 mockups) ===== */
+:root{--o:#f0773f;--y:#f2b632;--gr:#3cb97d;--b:#4f7cff;--v:#8f6cf0;--p:#f06ba5;--blob:.2}
+:root[data-theme=vif]{--o:#ff6a1a;--y:#ffc400;--gr:#00b863;--b:#1f5bff;--v:#7c3aed;--p:#ff2e8a;--blob:.26}
+:root[data-theme=sunset]{--o:#e9572c;--y:#f5a524;--gr:#2fa77a;--b:#3b5bdb;--v:#9b4dca;--p:#e64980;--blob:.24;--bg:#fff7f1}
 .blobs{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--blob);overflow:hidden}
-.blobs i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-.blobs i:nth-child(1){background:radial-gradient(closest-side,var(--o),transparent);left:-20vmax;top:-20vmax}
-.blobs i:nth-child(2){background:radial-gradient(closest-side,var(--y),transparent);right:-15vmax;top:-25vmax;animation-delay:-4s}
-.blobs i:nth-child(3){background:radial-gradient(closest-side,var(--gr),transparent);left:20vw;bottom:-30vmax;animation-delay:-8s}
-.blobs i:nth-child(4){background:radial-gradient(closest-side,var(--b),transparent);right:-25vmax;bottom:-20vmax;animation-delay:-12s}
-.blobs i:nth-child(5){background:radial-gradient(closest-side,var(--v),transparent);left:-25vmax;bottom:-10vmax;animation-delay:-16s}
-.blobs i:nth-child(6){background:radial-gradient(closest-side,var(--p),transparent);left:35vw;top:10vh;width:40vmax;height:40vmax;animation-delay:-20s}
-@keyframes drift{to{transform:translate(12vw,8vh) scale(1.15)}}
-.grad,h1 em,h2 .titan,footer .big,.tab.on{background:var(--rain);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
-.brand{color:var(--o)}
-.brand span{background:var(--rain);background-size:700% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.tab.on::after{background:var(--p)}
-.go{background:var(--rain);background-size:200% 100%;animation:flow 6s linear infinite;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.18);box-shadow:0 18px 40px -12px var(--v)}
-.go:hover{background:var(--rain);background-size:200% 100%}
-.bar i,.chip.on,.prod .tagn{background:var(--rain);background-size:200% 100%;animation:flow 6s linear infinite;border-color:transparent}
-.prod .tagn.hot{background:linear-gradient(90deg,var(--o),var(--p))}
-.chip:not(.on):hover{border-color:var(--v);color:var(--v)}
-.solid{background:rgba(255,255,255,.72)}
-.ph{background:linear-gradient(135deg,color-mix(in srgb,var(--b) 22%,#fff),#fff 55%,color-mix(in srgb,var(--p) 22%,#fff))}
-.f1{background:linear-gradient(160deg,color-mix(in srgb,var(--o) 30%,#fff),color-mix(in srgb,var(--p) 25%,#fff))}
-.f2{background:linear-gradient(160deg,color-mix(in srgb,var(--b) 30%,#fff),color-mix(in srgb,var(--v) 25%,#fff))}
-.f3{background:linear-gradient(160deg,color-mix(in srgb,var(--y) 40%,#fff),color-mix(in srgb,var(--gr) 30%,#fff))}
-.f4{background:linear-gradient(160deg,color-mix(in srgb,var(--p) 30%,#fff),color-mix(in srgb,var(--y) 30%,#fff))}
-.prod:nth-child(4n+1) .img{background:linear-gradient(160deg,color-mix(in srgb,var(--o) 25%,#fff),color-mix(in srgb,var(--p) 22%,#fff))}
-.prod:nth-child(4n+2) .img{background:linear-gradient(160deg,color-mix(in srgb,var(--b) 22%,#fff),color-mix(in srgb,var(--v) 25%,#fff))}
-.prod:nth-child(4n+3) .img{background:linear-gradient(160deg,color-mix(in srgb,var(--y) 35%,#fff),color-mix(in srgb,var(--gr) 25%,#fff))}
-.prod:nth-child(4n+4) .img{background:linear-gradient(160deg,color-mix(in srgb,var(--gr) 22%,#fff),color-mix(in srgb,var(--b) 22%,#fff))}
-#marques{background:linear-gradient(120deg,var(--b),var(--v) 35%,var(--p) 68%,var(--o));color:#fff}
-#marques h2 .titan{background:linear-gradient(90deg,var(--y),#fff,var(--y));background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
-.brand-tile:hover{background:rgba(255,255,255,.2)}
-#insta h2 .titan,#marques h2 .titan{color:transparent}
-#insta{background:linear-gradient(180deg,color-mix(in srgb,var(--y) 18%,#fff),color-mix(in srgb,var(--p) 16%,#fff))}
-.ig a .ph{color:#fff}
-.ig a:nth-child(1) .ph{background:linear-gradient(135deg,var(--o),var(--y))}
-.ig a:nth-child(2) .ph{background:linear-gradient(135deg,var(--y),var(--gr))}
-.ig a:nth-child(3) .ph{background:linear-gradient(135deg,var(--gr),var(--b))}
-.ig a:nth-child(4) .ph{background:linear-gradient(135deg,var(--b),var(--v))}
-.ig a:nth-child(5) .ph{background:linear-gradient(135deg,var(--v),var(--p))}
-.ig a:nth-child(6) .ph{background:linear-gradient(135deg,var(--p),var(--o))}
-.btn:hover{background:var(--v)}
-.step:nth-child(1){background:linear-gradient(140deg,var(--v),var(--b))}
-.step:nth-child(2){background:linear-gradient(140deg,var(--gr),var(--b))}
-.step:nth-child(3){background:linear-gradient(140deg,var(--o),var(--p))}
-.step b{color:#fff!important}.step p{opacity:.85}
-.box{background:linear-gradient(135deg,color-mix(in srgb,var(--y) 25%,#fff),color-mix(in srgb,var(--gr) 20%,#fff))}
-.box.blue{background:linear-gradient(135deg,var(--b),var(--v),var(--p));border:0}
+.blobs i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:radial-gradient(closest-side,var(--o),transparent);left:-25vmax;top:-25vmax}
+.blobs i:nth-child(2){background:radial-gradient(closest-side,var(--b),transparent);right:-25vmax;bottom:-25vmax;animation-delay:-9s}
+.blobs i:nth-child(n+3){display:none}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.1)}}
+/* solid fill / text with a subtle shade of the same colour */
+.fill{background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 14%))}
+.brand span,h1 em,h2 .titan,footer .big{background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 20%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{--c:var(--o)} h1 em{--c:var(--b)} footer .big{--c:var(--o)}
+#shop h2 .titan{--c:var(--p)} #insta h2 .titan{--c:var(--gr);color:transparent} #marques h2 .titan{--c:var(--y);background:none;color:var(--y)}
+.tab.on{color:var(--ink)} .tab.on::after{background:var(--o)}
+.go{background:linear-gradient(140deg,var(--b),color-mix(in srgb,var(--b),#000 16%));color:#fff;box-shadow:0 16px 34px -14px var(--b)}
+.go:hover{background:linear-gradient(140deg,var(--o),color-mix(in srgb,var(--o),#000 14%));box-shadow:0 16px 34px -14px var(--o)}
+.bar i{background:var(--o)}
+.chip.on{background:var(--b);border-color:var(--b)} .chip:not(.on):hover{border-color:var(--o);color:var(--o)}
+.prod .tagn{background:var(--b)} .prod .tagn.hot{background:var(--o)}
+.solid{background:rgba(255,255,255,.7)}
+.ph{background:color-mix(in srgb,var(--b) 12%,#fff)}
+.f1{background:linear-gradient(160deg,color-mix(in srgb,var(--o) 22%,#fff),color-mix(in srgb,var(--o) 32%,#fff))}
+.f2{background:linear-gradient(160deg,color-mix(in srgb,var(--b) 18%,#fff),color-mix(in srgb,var(--b) 28%,#fff))}
+.f3{background:linear-gradient(160deg,color-mix(in srgb,var(--gr) 18%,#fff),color-mix(in srgb,var(--gr) 28%,#fff))}
+.f4{background:linear-gradient(160deg,color-mix(in srgb,var(--p) 18%,#fff),color-mix(in srgb,var(--p) 28%,#fff))}
+.prod .img{--c:var(--o)}
+.prod:nth-child(4n+2) .img{--c:var(--b)} .prod:nth-child(4n+3) .img{--c:var(--y)} .prod:nth-child(4n+4) .img{--c:var(--gr)}
+.prod:nth-child(n) .img{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 24%,#fff))}
+#marques{background:linear-gradient(140deg,var(--v),color-mix(in srgb,var(--v),#000 18%));color:#fff}
+.brand-tile:hover{background:var(--o)}
+#insta{background:color-mix(in srgb,var(--gr) 8%,#fff)}
+.ig a .ph{color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 14%))}
+.ig a:nth-child(1){--c:var(--o)} .ig a:nth-child(2){--c:var(--y)} .ig a:nth-child(3){--c:var(--gr)} .ig a:nth-child(4){--c:var(--b)} .ig a:nth-child(5){--c:var(--v)} .ig a:nth-child(6){--c:var(--p)}
+.btn:hover{background:var(--o)}
+.step{--c:var(--v);background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 16%))}
+.step:nth-child(2){--c:var(--gr)} .step:nth-child(3){--c:var(--o)}
+.step:nth-child(n){background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 16%))}
+.step:nth-child(n) b{color:#fff} .step p{opacity:.85}
+.box{background:color-mix(in srgb,var(--y) 16%,#fff)}
+.box.blue{background:linear-gradient(140deg,var(--b),color-mix(in srgb,var(--b),#000 16%));border:0}
 .themes{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(11,11,11,.85);backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600}
 .themes span{opacity:.6;margin-right:6px}
 .themes button{border:0;border-radius:999px;padding:8px 12px;background:transparent;color:#fff;cursor:pointer;font-weight:600;transition:background .2s}
-.themes button.on{background:var(--rain);background-size:200% 100%}
+.themes button.on{background:#fff;color:var(--ink)}
 @media (max-width:620px){.themes span{display:none}.themes button{padding:8px 9px}}
 @media (prefers-reduced-motion:reduce){.blobs i{animation:none}}
 </style>
@@ -230,30 +218,17 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 <div class="themes" role="group" aria-label="Choisir la maquette"><span>Maquette</span><button data-t="doux">A · Doux</button><button data-t="vif">B · Vif</button><button data-t="sunset">C · Sunset</button></div>
 
 <nav>
-  <a class="logo" href="#" aria-label="Alchimi — accueil"><svg width="54" height="54" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Alchimi">
+  <a class="logo" href="#" aria-label="Alchimi — accueil"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
   <defs>
     <clipPath id="lg-disc"><circle cx="50" cy="53.5" r="37"/></clipPath>
     <radialGradient id="lg-g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#e2683a"/><stop offset="1" stop-color="#c2471f"/></radialGradient>
+    <mask id="lg-m"><rect width="100" height="100" fill="#fff"/><path fill="#000" fill-rule="evenodd" d="M45.5 16.5H53.5L88 95H11Z M49.5 27.5 79.2 95H19.8Z"/><path d="M0 74 26 70 M100 74 74 70" stroke="#000" stroke-width="3.2"/></mask>
   </defs>
-  <circle cx="50" cy="50" r="50" fill="#fff"/>
-  <g clip-path="url(#lg-disc)">
-    <rect width="100" height="100" fill="url(#lg-g)"/>
-    <!-- fine geometric lines -->
-    <g fill="none" stroke="#f6c6a3" stroke-width=".55" stroke-linecap="round" opacity=".9">
-      <path d="M49.5 27.5 22 90 77 90Z M49.5 27.5 49.5 90 M35.7 58.7 77 90 M63.3 58.7 22 90 M30 72 69 72 M35 61 64 61 M40 50 59 50"/>
-      <path d="M29 72 49.5 40 70 72 M38 82 49.5 60 61 82"/>
-      <path d="M14 40 34 64 M18 30 36 52 M12 54 30 76 M32 24 14 50 M86 40 66 64 M82 30 64 52 M88 54 70 76 M68 24 86 50"/>
-    </g>
-    <!-- white cuts that separate the bottom diamonds -->
-    <path d="M0 74 26 70 M100 74 74 70" stroke="#fff" stroke-width="3.2"/>
-  </g>
-  <!-- the A: outer triangle minus inner triangle -->
-  <path fill="#fff" fill-rule="evenodd" d="M45.5 16.5H53.5L88 95H11Z M49.5 27.5 79.2 95H19.8Z"/>
-  <path fill="#fff" d="M0 92H100V100H0Z" clip-path="url(#lg-disc)"/>
-  <!-- orange tip and bottom diamonds -->
-  <path fill="#d2552a" d="M49.5 9.5 45.5 16.5H53.5Z"/>
-  <path fill="#d2552a" d="M17.5 72 22.6 78 18.5 89 12.3 81.6Z M81.5 72 76.4 78 80.5 89 86.7 81.6Z"/>
-</svg></a>
+  <g mask="url(#lg-m)"><g clip-path="url(#lg-disc)"><rect width="100" height="100" fill="url(#lg-g)"/>
+    <g fill="none" stroke="#f6c6a3" stroke-width=".55" stroke-linecap="round" opacity=".9"><path d="M49.5 27.5 22 90 77 90Z M49.5 27.5 49.5 90 M35.7 58.7 77 90 M63.3 58.7 22 90 M30 72 69 72 M35 61 64 61 M40 50 59 50 M29 72 49.5 40 70 72 M38 82 49.5 60 61 82 M14 40 34 64 M18 30 36 52 M12 54 30 76 M32 24 14 50 M86 40 66 64 M82 30 64 52 M88 54 70 76 M68 24 86 50"/></g>
+  </g></g>
+  <path fill="#d2552a" d="M49.5 9.5 45.5 16.5H53.5Z M17.5 72 22.6 78 18.5 89 12.3 81.6Z M81.5 72 76.4 78 80.5 89 86.7 81.6Z"/>
+</svg><span>Alchimi</span></a>
   <span class="links"><a href="#vitrine">Collections</a><a href="#shop">Shop</a><a href="#marques">Marques</a><a href="#insta">Instagram</a><a href="#boutique">Boutique</a></span>
   <a class="cta" href="https://www.instagram.com/alchimi_deauville/" target="_blank" rel="noopener">Instagram ↗</a>
 </nav>
@@ -360,7 +335,7 @@ const mobile = innerWidth < 760;
 const DM = 'https://ig.me/m/alchimi_deauville', IG = 'https://www.instagram.com/alchimi_deauville/';
 const BLUE = 0x2f6bff, BLACK = 0x141414, CREAM = 0xf3f0e8, WHITE = 0xffffff, ORANGE = 0xff6a2b, SUN = 0xffc93c, GREEN = 0x2fd47a, PINK = 0xff5fa2, VIOLET = 0x8b5cf6;
 requestAnimationFrame(() => document.body.classList.add('ready'));
-document.querySelectorAll('.brand span').forEach((s, i) => { s.style.transitionDelay = 80 + i * 60 + 'ms'; s.style.backgroundPosition = i * 16.6 + '% 0'; });
+document.querySelectorAll('.brand span').forEach((s, i) => { s.style.transitionDelay = 80 + i * 60 + 'ms'; });
 { // mockup switcher: ?theme=vif in the URL, or the buttons at bottom-left
   const set = (t) => { document.documentElement.dataset.theme = t; document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); try { localStorage.setItem('alchimi-theme', t); } catch {} };
   let t = new URLSearchParams(location.search).get('theme'); if (!t) try { t = localStorage.getItem('alchimi-theme'); } catch {}
