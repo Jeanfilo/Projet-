@@ -7,14 +7,14 @@
 <meta name="description" content="Alchimi, la boutique des objets hors du commun à Deauville : peluches, blind boxes, consoles rétro, coques iPhone 17 et pépites introuvables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--ink:#0b0b0b;--muted:#6b6b6b;--line:#e8e8e8;--blue:#2b4dff;--red:#ff4a2b;--lime:#c6ff3d;--yellow:#ffd23f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;cursor:none}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;cursor:none}
 a{color:inherit}
-h1,h2,h3,.logo,.big{font-family:"Bricolage Grotesque",sans-serif}
+h1,h2,h3,.logo,.big{font-family:"Lilita One",sans-serif}
 #scene{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -42,12 +42,12 @@ h1 .pill{display:inline-block;background:var(--blue);color:#fff;border-radius:99
 .btn.main{background:var(--ink);color:#fff}
 .btn.ghost{border:1.5px solid var(--ink);background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
 .badge{position:absolute;right:6vw;top:22vh;width:130px;height:130px;animation:spin 14s linear infinite}
-.badge text{font:600 11px Inter;letter-spacing:.18em;text-transform:uppercase}
+.badge text{font:800 11px Nunito;letter-spacing:.18em;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:760px){.badge{width:96px;height:96px;top:auto;bottom:46vh;right:16px}}
 
 .marquee{overflow:hidden;background:var(--ink);color:#fff;padding:20px 0}
-.marquee div{display:flex;gap:40px;width:max-content;animation:mq 22s linear infinite;font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(24px,3.4vw,44px);letter-spacing:-.02em}
+.marquee div{display:flex;gap:40px;width:max-content;animation:mq 22s linear infinite;font-family:"Lilita One";font-weight:800;font-size:clamp(24px,3.4vw,44px);letter-spacing:-.02em}
 .marquee span::after{content:"✳";margin-left:40px;color:var(--lime)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
@@ -56,9 +56,9 @@ h1 .pill{display:inline-block;background:var(--blue);color:#fff;border-radius:99
 #vitrine .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
 .label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
 .tabs{display:flex;flex-direction:column;gap:2px;max-width:560px}
-.tab{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.045em;color:#d9d9d9;background:none;border:0;text-align:left;cursor:none;transition:color .4s,transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.tab{font-family:"Lilita One";font-weight:800;font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.045em;color:#d9d9d9;background:none;border:0;text-align:left;cursor:none;transition:color .4s,transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}
 .tab.on{color:var(--ink);transform:translateX(14px)}
-.tab sup{font-size:.28em;vertical-align:top;margin-right:.4em;font-family:Inter;letter-spacing:0}
+.tab sup{font-size:.28em;vertical-align:top;margin-right:.4em;font-family:Nunito;letter-spacing:0}
 .desc{margin-top:28px;max-width:380px;font-size:18px;line-height:1.5;color:var(--muted);min-height:3em;transition:opacity .3s}
 .bar{margin-top:28px;width:200px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--ink)}
@@ -71,7 +71,7 @@ h2 mark{background:var(--lime);padding:0 .12em;border-radius:.15em}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .step{padding:34px;border-radius:32px;background:var(--ink);color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .step:hover{transform:translateY(-8px) rotate(-1deg)}
-.step b{font-family:"Bricolage Grotesque";font-size:96px;line-height:.8;color:var(--lime)}
+.step b{font-family:"Lilita One";font-size:96px;line-height:.8;color:var(--lime)}
 .step h3{font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
 .step p{color:#b5b5b5;line-height:1.5}
 .step:nth-child(2) b{color:var(--yellow)} .step:nth-child(3) b{color:#7d95ff}
@@ -95,6 +95,10 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 .split span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .split{overflow:hidden;display:block}
 .ready .split span{transform:none}
+/* Lilita One has a single weight: no fake bold, looser tracking */
+body{font-synthesis:none}
+h1,h2,h3,.logo,.big,.tab,.marquee div{letter-spacing:0!important}
+h1{line-height:.95}h2{line-height:1}.tab{line-height:1.05}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.split span{transform:none}}
 </style>
 <script type="importmap">
@@ -274,7 +278,7 @@ function printTex(base, accents, label) {
   g.strokeStyle = accents[0]; g.lineWidth = 10; g.beginPath();
   for (let x = 0; x <= 512; x += 32) g.lineTo(x, 110 + (x / 32 % 2 ? 18 : -18));
   g.stroke();
-  g.fillStyle = '#111'; g.font = '900 64px Inter, sans-serif'; g.fillText(label, 28, 86);
+  g.fillStyle = '#111'; g.font = '72px "Lilita One", sans-serif'; g.fillText(label, 28, 86);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function miniCam(base, accents, label, flip) {
@@ -299,6 +303,7 @@ function miniCam(base, accents, label, flip) {
 const ball = (color) => mesh(new THREE.SphereGeometry(.45, 48, 48), mat({ color, roughness: .15, clearcoat: 1 }));
 const torus = (color) => mesh(new THREE.TorusGeometry(.45, .2, 24, 48), mat({ color }));
 
+await document.fonts.load('72px "Lilita One"').catch(() => {}); // camera prints are drawn with it
 // [maker, x, y, z, scale]  — first five are the showcase heroes (one per category)
 let items = [
   [() => plush(0xff4a2b), -6.2, 3, -1, 1.1],
