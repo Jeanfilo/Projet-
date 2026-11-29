@@ -7,96 +7,95 @@
 <meta name="description" content="Alchimi, la boutique des objets hors du commun à Deauville : peluches, blind boxes, consoles rétro, coques iPhone 17 et pépites introuvables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#120a24; --bg2:#1d1038; --ink:#fff7fd; --muted:#c9b8e8;
-  --pink:#ff7ad9; --lilac:#b18cff; --mint:#7dffd4; --sun:#ffd36b;
-  --holo:linear-gradient(120deg,#ff7ad9,#b18cff 30%,#7dffd4 60%,#ffd36b 90%);
-}
+:root{--bg:#fff;--ink:#0b0b0b;--muted:#6b6b6b;--line:#e8e8e8;--blue:#2b4dff;--red:#ff4a2b;--lime:#c6ff3d;--yellow:#ffd23f}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;cursor:none}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;cursor:none}
 a{color:inherit}
+h1,h2,h3,.logo,.big{font-family:"Bricolage Grotesque",sans-serif}
 #scene{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-/* cursor */
-#cur{position:fixed;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:difference}
-#cur.big{width:70px;height:70px;background:#fff}
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#fff;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1);mix-blend-mode:difference}
+#cur.big{width:80px;height:80px}
 @media (hover:none){#cur{display:none}body{cursor:auto}}
 
-/* nav */
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:28px;align-items:center;padding:12px 14px 12px 24px;border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);font-size:14px;white-space:nowrap}
-nav .logo{font-family:Unbounded;font-weight:900;letter-spacing:.02em}
-nav a{text-decoration:none;opacity:.8;transition:opacity .2s}
-nav a:hover{opacity:1}
-nav .cta{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;opacity:1;font-weight:600}
-nav .links{display:flex;gap:28px}
-@media (max-width:720px){nav .links{display:none}}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-size:14px;font-weight:500}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:-.03em}
+nav .links{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);border:1px solid var(--line)}
+nav .links a{text-decoration:none;padding:8px 16px;border-radius:999px;transition:background .2s}
+nav .links a:hover{background:#f1f1f1}
+nav .cta{background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none}
+@media (max-width:760px){nav .links{display:none}}
 
-/* hero */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 16px 60px}
-.tag{display:inline-block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-bottom:22px}
-h1{font-family:Unbounded;font-weight:900;font-size:clamp(64px,17vw,230px);line-height:.85;letter-spacing:-.04em;background:var(--holo);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 8s linear infinite}
-@keyframes holo{to{background-position:300% 0}}
-.hero p{max-width:520px;margin:26px auto 34px;font-size:clamp(16px,2vw,20px);color:var(--muted);line-height:1.5}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:48px}
+.hero .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:32px}
+h1{font-weight:800;font-size:clamp(68px,13.5vw,210px);line-height:.86;letter-spacing:-.055em}
+h1 .pill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:0 .22em .06em;transform:rotate(-3deg)}
+.hero p{max-width:430px;font-size:18px;line-height:1.5;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .btn:active{transform:scale(.97)}
-.btn.main{background:var(--holo);background-size:200%;color:#1a0b2e}
-.btn.ghost{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
-.scroll{margin-top:50px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.btn.main{background:var(--ink);color:#fff}
+.btn.ghost{border:1.5px solid var(--ink);background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.badge{position:absolute;right:6vw;top:22vh;width:130px;height:130px;animation:spin 14s linear infinite}
+.badge text{font:600 11px Inter;letter-spacing:.18em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.badge{width:96px;height:96px;top:auto;bottom:46vh;right:16px}}
 
-/* marquee */
-.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.12);background:rgba(18,10,36,.55);backdrop-filter:blur(6px);padding:18px 0;transform:rotate(-2deg);margin:40px -20px}
-.marquee div{display:flex;gap:48px;width:max-content;animation:mq 26s linear infinite;font-family:Unbounded;font-weight:700;font-size:clamp(20px,3vw,34px);text-transform:uppercase}
-.marquee span:nth-child(odd){color:transparent;-webkit-text-stroke:1px var(--ink)}
+.marquee{overflow:hidden;background:var(--ink);color:#fff;padding:20px 0}
+.marquee div{display:flex;gap:40px;width:max-content;animation:mq 22s linear infinite;font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(24px,3.4vw,44px);letter-spacing:-.02em}
+.marquee span::after{content:"✳";margin-left:40px;color:var(--lime)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* sections */
-section{padding:120px 0}
-h2{font-family:Unbounded;font-weight:900;font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:18px}
-h2 em{font-style:normal;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);max-width:560px;font-size:18px;line-height:1.55;margin-bottom:56px}
+/* sticky 3D showcase */
+#vitrine{height:400vh;position:relative}
+#vitrine .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.tabs{display:flex;flex-direction:column;gap:2px;max-width:560px}
+.tab{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.045em;color:#d9d9d9;background:none;border:0;text-align:left;cursor:none;transition:color .4s,transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.tab.on{color:var(--ink);transform:translateX(14px)}
+.tab sup{font-size:.28em;vertical-align:top;margin-right:.4em;font-family:Inter;letter-spacing:0}
+.desc{margin-top:28px;max-width:380px;font-size:18px;line-height:1.5;color:var(--muted);min-height:3em;transition:opacity .3s}
+.bar{margin-top:28px;width:200px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+@media (max-width:760px){#vitrine .stick{align-items:flex-start;padding-top:96px}.tab{font-size:40px}}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;perspective:1000px}
-.card{position:relative;min-height:330px;padding:28px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);overflow:hidden;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:space-between}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.35),transparent 45%),var(--holo);opacity:0;mix-blend-mode:overlay;transition:opacity .3s}
-.card:hover::before{opacity:.55}
-.card .num{font-family:Unbounded;font-size:13px;opacity:.6}
-.card .ico{font-size:0;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.08);transform:translateZ(40px)}
-.card .ico svg{width:46px;height:46px}
-.card h3{font-family:Unbounded;font-size:24px;margin:18px 0 8px;transform:translateZ(30px)}
-.card p{color:var(--muted);line-height:1.5;font-size:15px;transform:translateZ(20px)}
+section{padding:130px 0}
+h2{font-weight:800;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.05em;margin-bottom:56px;max-width:900px}
+h2 mark{background:var(--lime);padding:0 .12em;border-radius:.15em}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.step{padding:32px;border-radius:28px;background:rgba(18,10,36,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
-.step b{display:block;font-family:Unbounded;font-size:64px;line-height:1;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
-.step h3{font-family:Unbounded;font-size:20px;margin-bottom:8px}
-.step p{color:var(--muted);line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.step{padding:34px;border-radius:32px;background:var(--ink);color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.step:hover{transform:translateY(-8px) rotate(-1deg)}
+.step b{font-family:"Bricolage Grotesque";font-size:96px;line-height:.8;color:var(--lime)}
+.step h3{font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+.step p{color:#b5b5b5;line-height:1.5}
+.step:nth-child(2) b{color:var(--yellow)} .step:nth-child(3) b{color:#7d95ff}
 
-.shop{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:820px){.shop{grid-template-columns:1fr}}
-.box{padding:40px;border-radius:32px;background:rgba(18,10,36,.65);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px)}
-.box.holo{background:var(--holo);color:#1a0b2e;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.box.holo h3{font-family:Unbounded;font-size:clamp(28px,4vw,44px);line-height:1}
-.box dl{display:grid;gap:22px;margin-top:24px}
-.box dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
-.box dd{font-size:20px;font-weight:500}
-.box.holo .btn{background:#1a0b2e;color:var(--ink);align-self:flex-start}
+.box{padding:40px;border-radius:32px;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);backdrop-filter:blur(10px)}
+.box dl{display:grid;gap:26px}
+.box dt{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.box dd{font-size:22px;font-weight:500}
+.box.blue{background:var(--blue);color:#fff;border-color:var(--blue);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.box.blue h3{font-size:clamp(34px,4.5vw,56px);line-height:.95;letter-spacing:-.045em}
+.box.blue .btn{background:#fff;color:var(--ink);align-self:flex-start}
 
-footer{padding:60px 0 40px;text-align:center;color:var(--muted);font-size:14px}
-footer .big{font-family:Unbounded;font-weight:900;font-size:clamp(60px,18vw,240px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25);margin-bottom:30px}
+footer{padding:40px 0 32px;border-top:1px solid var(--line);background:rgba(255,255,255,.8)}
+footer .big{font-weight:800;font-size:clamp(80px,22vw,340px);line-height:.8;letter-spacing:-.07em;text-align:center}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px;margin-top:28px}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-}
+.split span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.split{overflow:hidden;display:block}
+.ready .split span{transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.split span{transform:none}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -107,110 +106,78 @@ footer .big{font-family:Unbounded;font-weight:900;font-size:clamp(60px,18vw,240p
 <div id="cur"></div>
 
 <nav>
-  <span class="logo">ALCHIMI</span>
-  <span class="links">
-    <a href="#univers">L'univers</a>
-    <a href="#commander">Commander</a>
-    <a href="#boutique">La boutique</a>
-  </span>
-  <a class="cta" href="https://www.instagram.com/alchimi_deauville/" target="_blank" rel="noopener">Instagram</a>
+  <span class="logo">alchimi*</span>
+  <span class="links"><a href="#vitrine">Univers</a><a href="#commander">Commander</a><a href="#boutique">Boutique</a></span>
+  <a class="cta" href="https://www.instagram.com/alchimi_deauville/" target="_blank" rel="noopener">Instagram ↗</a>
 </nav>
 
 <main>
-  <header class="hero">
-    <div>
-      <span class="tag">✦ Deauville · 35 rue Olliffe ✦</span>
-      <h1>Alchimi</h1>
-      <p>La boutique des objets hors du commun. Peluches, blind boxes, consoles rétro, coques iPhone 17 et pépites que tu ne trouveras nulle part ailleurs.</p>
+  <header class="hero wrap">
+    <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#c">Nouveautés chaque semaine • Deauville •</textPath></text><circle cx="50" cy="50" r="7" fill="#ff4a2b"/></svg>
+    <h1>
+      <span class="split"><span>Des objets</span></span>
+      <span class="split"><span>hors du <span class="pill">commun.</span></span></span>
+    </h1>
+    <div class="meta rv">
+      <p>Alchimi, c'est la boutique de Deauville où l'on trouve ce qu'on ne trouve pas ailleurs. Peluches, blind boxes, consoles rétro, coques iPhone 17 et pépites rares.</p>
       <div class="btns">
-        <a class="btn main" href="#univers">Explorer l'univers</a>
-        <a class="btn ghost" href="#boutique">Venir en boutique</a>
+        <a class="btn main" href="#vitrine">Découvrir ↓</a>
+        <a class="btn ghost" href="#boutique">35 rue Olliffe</a>
       </div>
-      <div class="scroll">Bouge ta souris ↯ Scrolle</div>
     </div>
   </header>
 
   <div class="marquee" aria-hidden="true"><div>
-    <span>Labubu</span><span>Blind boxes</span><span>Game Boy</span><span>Coques iPhone 17</span><span>Pièces rares</span><span>Nouveautés chaque semaine</span>
-    <span>Labubu</span><span>Blind boxes</span><span>Game Boy</span><span>Coques iPhone 17</span><span>Pièces rares</span><span>Nouveautés chaque semaine</span>
+    <span>Labubu</span><span>Blind boxes</span><span>Game Boy</span><span>Coques iPhone 17</span><span>Pièces rares</span>
+    <span>Labubu</span><span>Blind boxes</span><span>Game Boy</span><span>Coques iPhone 17</span><span>Pièces rares</span>
   </div></div>
 
-  <section id="univers">
-    <div class="wrap">
-      <h2 class="rv">Un bazar <em>magique</em>,<br>trié sur le volet.</h2>
-      <p class="lead rv">Chez Alchimi, chaque objet a été choisi parce qu'il est fun, rare ou les deux. Quatre univers, un seul mot d'ordre : sortir de l'ordinaire.</p>
-      <div class="grid">
-        <article class="card rv">
-          <span class="num">01</span>
-          <div>
-            <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#ff7ad9" stroke-width="3" stroke-linecap="round"><path d="M16 18 13 4M32 18l3-14"/><circle cx="24" cy="28" r="14"/><circle cx="19" cy="25" r="2" fill="#ff7ad9"/><circle cx="29" cy="25" r="2" fill="#ff7ad9"/><path d="M18 33q6 4 12 0"/></svg></div>
-            <h3>Peluches &amp; blind boxes</h3>
-            <p>Labubu et compagnie. Le frisson de la boîte surprise, et parfois la pièce secrète.</p>
-          </div>
-        </article>
-        <article class="card rv">
-          <span class="num">02</span>
-          <div>
-            <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#7dffd4" stroke-width="3" stroke-linecap="round"><rect x="11" y="3" width="26" height="42" rx="5"/><rect x="16" y="9" width="16" height="13" rx="2"/><path d="M17 33h6M20 30v6"/><circle cx="31" cy="31" r="1.8" fill="#7dffd4"/><circle cx="28" cy="36" r="1.8" fill="#7dffd4"/></svg></div>
-            <h3>Retro gaming</h3>
-            <p>Game Boy et consoles d'époque. De quoi rendre nostalgiques les grands, et curieux les petits.</p>
-          </div>
-        </article>
-        <article class="card rv">
-          <span class="num">03</span>
-          <div>
-            <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#b18cff" stroke-width="3" stroke-linecap="round"><rect x="12" y="3" width="24" height="42" rx="6"/><rect x="16" y="7" width="10" height="10" rx="3"/><circle cx="21" cy="12" r="2"/></svg></div>
-            <h3>Coques iPhone 17</h3>
-            <p>Des coques qui ne ressemblent à aucune autre. Ton téléphone mérite mieux que du transparent.</p>
-          </div>
-        </article>
-        <article class="card rv">
-          <span class="num">04</span>
-          <div>
-            <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#ffd36b" stroke-width="3" stroke-linejoin="round"><path d="M24 4l5.6 12.4L43 18l-10 9.3L35.8 41 24 34.2 12.2 41 15 27.3 5 18l13.4-1.6z"/></svg></div>
-            <h3>Pépites rares</h3>
-            <p>Les objets qu'on ne sait pas trop classer. Ce sont souvent les premiers à partir.</p>
-          </div>
-        </article>
+  <section id="vitrine" style="padding:0">
+    <div class="stick"><div class="wrap" style="width:100%">
+      <div class="label">L'univers Alchimi — scrolle</div>
+      <div class="tabs">
+        <button class="tab on" data-i="0"><sup>01</sup>Peluches</button>
+        <button class="tab" data-i="1"><sup>02</sup>Rétro gaming</button>
+        <button class="tab" data-i="2"><sup>03</sup>Coques</button>
+        <button class="tab" data-i="3"><sup>04</sup>Pépites</button>
       </div>
-    </div>
+      <p class="desc" id="desc"></p>
+      <div class="bar"><i id="bar"></i></div>
+    </div></div>
   </section>
 
   <section id="commander">
     <div class="wrap">
-      <h2 class="rv">Tu as eu un <em>coup de cœur</em> ?</h2>
-      <p class="lead rv">Pas besoin d'être à Deauville. Commande en trois étapes, sans prise de tête.</p>
+      <h2 class="rv">Un coup de cœur ? <mark>Trois étapes.</mark></h2>
       <div class="steps">
-        <div class="step rv"><b>1</b><h3>Repère</h3><p>Les arrivages sont postés chaque semaine sur notre Instagram.</p></div>
-        <div class="step rv"><b>2</b><h3>Écris-nous</h3><p>Un DM avec la photo de l'objet. On te répond avec le prix et la dispo.</p></div>
-        <div class="step rv"><b>3</b><h3>Récupère</h3><p>Retrait en boutique ou envoi chez toi. On s'occupe du reste.</p></div>
+        <div class="step rv"><b>1</b><div><h3>Repère</h3><p>Les arrivages tombent chaque semaine sur notre Instagram.</p></div></div>
+        <div class="step rv"><b>2</b><div><h3>Écris-nous</h3><p>Un DM avec la photo de l'objet. On te répond avec le prix et la dispo.</p></div></div>
+        <div class="step rv"><b>3</b><div><h3>Récupère</h3><p>Retrait en boutique ou envoi chez toi. On s'occupe du reste.</p></div></div>
       </div>
     </div>
   </section>
 
   <section id="boutique">
     <div class="wrap">
-      <h2 class="rv">Passe nous <em>voir</em>.</h2>
+      <h2 class="rv">Passe nous voir à Deauville.</h2>
       <div class="shop">
-        <div class="box rv">
-          <dl>
-            <div><dt>Adresse</dt><dd>35 rue Olliffe, 14800 Deauville</dd></div>
-            <div><dt>Horaires</dt><dd>[À compléter]</dd></div>
-            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/alchimi_deauville/" target="_blank" rel="noopener">@alchimi_deauville</a></dd></div>
-          </dl>
-        </div>
-        <div class="box holo rv">
-          <h3>Les nouveautés partent vite.</h3>
+        <div class="box rv"><dl>
+          <div><dt>Adresse</dt><dd>35 rue Olliffe, 14800 Deauville</dd></div>
+          <div><dt>Horaires</dt><dd>[À compléter]</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/alchimi_deauville/" target="_blank" rel="noopener">@alchimi_deauville</a></dd></div>
+        </dl></div>
+        <div class="box blue rv">
+          <h3>Les nouveautés partent vite. Très vite.</h3>
           <a class="btn" href="https://www.google.com/maps/search/?api=1&query=35+rue+Olliffe+14800+Deauville" target="_blank" rel="noopener">Itinéraire →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="big">ALCHIMI</div>
-    <p>© 2026 Alchimi Deauville. Maquette de démonstration.</p>
-  </footer>
+  <footer><div class="wrap">
+    <div class="big">alchimi*</div>
+    <div class="row"><span>© 2026 Alchimi Deauville</span><span>Maquette de démonstration</span></div>
+  </div></footer>
 </main>
 
 <script type="module">
@@ -219,147 +186,168 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile = innerWidth < 720;
-const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+const mobile = innerWidth < 760;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
-camera.position.z = 12;
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.z = 14;
 
-scene.add(new THREE.HemisphereLight(0xffe6ff, 0x2a1050, 1.2));
-const l1 = new THREE.PointLight(0xff7ad9, 60, 30); l1.position.set(-6, 4, 6); scene.add(l1);
-const l2 = new THREE.PointLight(0x7dffd4, 60, 30); l2.position.set(6, -3, 6); scene.add(l2);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdddddd, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(-4, 6, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 8;
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10, near: 1, far: 40 });
+scene.add(sun);
+// invisible wall behind the objects that only shows their soft shadows on the white page
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.ShadowMaterial({ opacity: .09 }));
+wall.position.z = -7; wall.receiveShadow = true; scene.add(wall);
 
-const phys = (o) => new THREE.MeshPhysicalMaterial({ roughness: .3, clearcoat: 1, ...o });
+const mat = (o) => new THREE.MeshPhysicalMaterial({ roughness: .35, clearcoat: .8, ...o });
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const k = new THREE.Mesh(g, m); k.position.set(x, y, z); return k; };
 
 function plush(color) {
-  const g = new THREE.Group(), fur = phys({ color, roughness: 1, clearcoat: 0, sheen: 1, sheenColor: 0xffffff, sheenRoughness: .4 });
+  const g = new THREE.Group(), fur = mat({ color, roughness: 1, clearcoat: 0, sheen: 1, sheenColor: 0xffffff, sheenRoughness: .5 });
   const body = mesh(new THREE.SphereGeometry(.7, 32, 32), fur, 0, -.55); body.scale.set(1, 1.1, .9); g.add(body);
   g.add(mesh(new THREE.SphereGeometry(.65, 32, 32), fur, 0, .45));
   for (const s of [-1, 1]) {
     const ear = mesh(new THREE.CapsuleGeometry(.14, .7, 8, 16), fur, s * .28, 1.25); ear.rotation.z = -s * .25; g.add(ear);
-    g.add(mesh(new THREE.SphereGeometry(.11, 16, 16), phys({ color: 0x111111 }), s * .23, .55, .55));
+    g.add(mesh(new THREE.SphereGeometry(.11, 16, 16), mat({ color: 0x111111 }), s * .23, .55, .55));
   }
-  const mouth = mesh(new THREE.TorusGeometry(.2, .035, 8, 24, Math.PI), phys({ color: 0x111111 }), 0, .32, .6); mouth.rotation.z = Math.PI; g.add(mouth);
-  for (let i = -3; i <= 3; i++) if (i) g.add(mesh(new THREE.ConeGeometry(.035, .09, 6), phys({ color: 0xffffff }), i * .05, .28 - Math.abs(i) * .012, .61));
+  const mouth = mesh(new THREE.TorusGeometry(.2, .035, 8, 24, Math.PI), mat({ color: 0x111111 }), 0, .32, .6); mouth.rotation.z = Math.PI; g.add(mouth);
+  for (let i = -3; i <= 3; i++) if (i) g.add(mesh(new THREE.ConeGeometry(.035, .09, 6), mat({ color: 0xffffff }), i * .05, .28 - Math.abs(i) * .012, .61));
   return g;
 }
 function handheld(color) {
   const g = new THREE.Group();
-  g.add(mesh(new RoundedBoxGeometry(1.4, 2.3, .35, 4, .12), phys({ color })));
-  g.add(mesh(new RoundedBoxGeometry(1.1, .95, .05, 2, .05), phys({ color: 0x2b2b3a }), 0, .5, .18));
-  g.add(mesh(new THREE.PlaneGeometry(.75, .65), new THREE.MeshBasicMaterial({ color: 0x9bf0b0 }), 0, .5, .21));
-  const dark = phys({ color: 0x222222 });
+  g.add(mesh(new RoundedBoxGeometry(1.4, 2.3, .35, 4, .12), mat({ color })));
+  g.add(mesh(new RoundedBoxGeometry(1.1, .95, .05, 2, .05), mat({ color: 0x1b1b24 }), 0, .5, .18));
+  g.add(mesh(new THREE.PlaneGeometry(.75, .65), new THREE.MeshBasicMaterial({ color: 0xc6ff3d }), 0, .5, .21));
+  const dark = mat({ color: 0x111111 });
   g.add(mesh(new THREE.BoxGeometry(.36, .12, .08), dark, -.35, -.45, .2));
   g.add(mesh(new THREE.BoxGeometry(.12, .36, .08), dark, -.35, -.45, .2));
-  for (const [x, y] of [[.42, -.35], [.2, -.55]]) { const b = mesh(new THREE.CylinderGeometry(.1, .1, .08, 24), phys({ color: 0xd02a6b }), x, y, .2); b.rotation.x = Math.PI / 2; g.add(b); }
+  for (const [x, y] of [[.42, -.35], [.2, -.55]]) { const b = mesh(new THREE.CylinderGeometry(.1, .1, .08, 24), mat({ color: 0xff4a2b }), x, y, .2); b.rotation.x = Math.PI / 2; g.add(b); }
   return g;
 }
 function phoneCase(color) {
   const g = new THREE.Group();
-  g.add(mesh(new RoundedBoxGeometry(1.1, 2.2, .14, 6, .16), phys({ color, metalness: .3, iridescence: 1, iridescenceIOR: 1.6 })));
-  g.add(mesh(new RoundedBoxGeometry(.5, .5, .08, 4, .1), phys({ color: 0x2a2a35 }), -.22, .72, .1));
-  const glass = phys({ color: 0x050510, metalness: .8, roughness: .05 });
+  g.add(mesh(new RoundedBoxGeometry(1.1, 2.2, .14, 6, .16), mat({ color, iridescence: .6 })));
+  g.add(mesh(new RoundedBoxGeometry(.5, .5, .08, 4, .1), mat({ color: 0x1b1b24 }), -.22, .72, .1));
+  const glass = mat({ color: 0x050510, metalness: .8, roughness: .05 });
   for (const [x, y] of [[-.33, .83], [-.33, .61], [-.11, .72]]) { const c = mesh(new THREE.CylinderGeometry(.08, .08, .06, 24), glass, x, y, .16); c.rotation.x = Math.PI / 2; g.add(c); }
   return g;
 }
-function star() {
+function star(color = 0xffd23f) {
   const s = new THREE.Shape();
   for (let i = 0; i < 10; i++) { const r = i % 2 ? .28 : .65, a = i / 10 * Math.PI * 2 + Math.PI / 2; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
   const geo = new THREE.ExtrudeGeometry(s, { depth: .22, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 4 }); geo.center();
-  return mesh(geo, phys({ color: 0xffd36b, metalness: 1, roughness: .2 }));
+  return mesh(geo, mat({ color }));
 }
-function giftBox(color) {
-  const g = new THREE.Group(), rib = phys({ color: 0xfff7fd, metalness: .4 });
-  g.add(mesh(new RoundedBoxGeometry(1.1, 1.1, 1.1, 4, .08), phys({ color })));
+function giftBox(color, ribbon = 0xffffff) {
+  const g = new THREE.Group(), rib = mat({ color: ribbon });
+  g.add(mesh(new RoundedBoxGeometry(1.1, 1.1, 1.1, 4, .08), mat({ color })));
   g.add(mesh(new THREE.BoxGeometry(1.14, 1.14, .16), rib));
   g.add(mesh(new THREE.BoxGeometry(.16, 1.14, 1.14), rib));
   for (const s of [-1, 1]) { const b = mesh(new THREE.TorusGeometry(.18, .06, 12, 24), rib, s * .17, .68); b.rotation.y = s * .6; g.add(b); }
   return g;
 }
-const bubble = () => mesh(new THREE.SphereGeometry(.45, 32, 32), phys({ color: 0xffffff, transmission: 1, thickness: .5, roughness: 0, iridescence: 1 }));
+const ball = (color) => mesh(new THREE.SphereGeometry(.45, 48, 48), mat({ color, roughness: .15, clearcoat: 1 }));
+const torus = (color) => mesh(new THREE.TorusGeometry(.45, .2, 24, 48), mat({ color }));
 
-// [maker, x, y, z, scale]
+// [maker, x, y, z, scale]  — first four are the showcase heroes (one per category)
 let items = [
-  [() => plush(0xf3c7a8), -5.2, 2.2, 0, 1.1], [() => plush(0xb18cff), 5.4, -2.4, -1, 1],
-  [() => handheld(0xd9d4cc), 5.2, 2.4, -.5, .95], [() => handheld(0x7dffd4), -4.6, -2.8, -1.5, .8],
-  [() => phoneCase(0xff7ad9), -2.6, -3.4, 1, .9], [() => phoneCase(0xb18cff), 2.8, 3.6, -2, .8],
-  [star, -1.6, 3.7, -1, .8], [star, 7.4, .2, -3, .7], [star, -7.6, -.4, -3, .7],
-  [() => giftBox(0xff7ad9), 2.4, -3.6, -1, .75], [() => giftBox(0x7dffd4), -7, 3.4, -4, .8],
-  [bubble, 0, -4.4, -2, 1], [bubble, -3.4, .6, -5, 1.2], [bubble, 3.6, .2, -6, 1.4]
+  [() => plush(0xff4a2b), -6.2, 3, -1, 1.1],
+  [() => handheld(0x2b4dff), 6, 2.8, -1, 1],
+  [() => phoneCase(0xc6ff3d), 6.6, -2.6, 0, .95],
+  [() => giftBox(0xffd23f, 0x2b4dff), -1.2, 4.2, -3, .85],
+  [() => plush(0xffd23f), 3.4, -3.8, -2, .8],
+  [() => handheld(0xeeeeea), -6.8, -2.4, -2, .85],
+  [() => phoneCase(0xff8fc7), -3.4, 3.4, -4, .8],
+  [() => star(), 2.2, 4, -1, .8], [() => star(0xff4a2b), -8.4, .6, -3, .7], [() => star(0x2b4dff), 8.6, .2, -3, .7],
+  [() => giftBox(0x2b4dff, 0xc6ff3d), -2.8, -4, -1, .7],
+  [() => ball(0xff4a2b), 0, -4.6, -3, 1], [() => ball(0x2b4dff), 9, -4, -4, 1.3], [() => torus(0xff8fc7), -9, -4.4, -4, .9], [() => torus(0xc6ff3d), 9.4, 4.6, -5, .8]
 ];
-if (mobile) items = items.filter((_, i) => i % 2 === 0).map(([f, x, y, z, s]) => [f, x * .45, y * 1.4, z - 2, s * .8]);
+if (mobile) items = items.filter((_, i) => i < 4 || i % 2 === 0).map(([f, x, y, z, s]) => [f, x * .4, y * 1.5, z - 1, s * .75]);
 
 const objs = items.map(([make, x, y, z, s], i) => {
   const o = make(); o.scale.setScalar(s); o.position.set(x, y, z);
   o.userData = { base: new THREE.Vector3(x, y, z), s, phase: i * 1.7, spin: (i % 2 ? 1 : -1) * (.15 + (i % 3) * .08), hover: 0 };
-  o.traverse(c => c.userData.root = o);
+  o.traverse(c => { c.userData.root = o; c.castShadow = true; });
   scene.add(o); return o;
 });
 
+// showcase copy, scroll-driven
+const descs = [
+  'Labubu, blind boxes et peluches rares. Le frisson de la boîte surprise, et parfois la pièce secrète.',
+  'Game Boy et consoles d’époque, testées et prêtes à rejouer. La nostalgie en vrai.',
+  'Des coques iPhone 17 qui ne ressemblent à aucune autre. Ton téléphone mérite mieux que du transparent.',
+  'Les objets impossibles à ranger dans une case. Ce sont souvent les premiers à partir.'
+];
+const vit = document.getElementById('vitrine'), tabs = [...document.querySelectorAll('.tab')], desc = document.getElementById('desc'), bar = document.getElementById('bar');
+let cat = -1;
+const setCat = (c) => { if (c === cat) return; cat = c; tabs.forEach((t, i) => t.classList.toggle('on', i === c)); desc.textContent = descs[c]; };
+setCat(0);
+tabs.forEach((t, i) => t.addEventListener('click', () => scrollTo({ top: vit.offsetTop + (vit.offsetHeight - innerHeight) * (i + .5) / 4, behavior: 'smooth' })));
+
 const mouse = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
 const cur = document.getElementById('cur');
-addEventListener('pointermove', e => {
-  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-  cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
-});
-addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,.card')));
+addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.step')));
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-let hovered = null;
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(), tmp = new THREE.Vector3();
+const heroPos = mobile ? new THREE.Vector3(0, -2.4, 3) : new THREE.Vector3(3.6, -.5, 2);
 function tick() {
-  const t = clock.getElapsedTime(), sy = scrollY / innerHeight;
-  camera.position.x += (mouse.x * .8 - camera.position.x) * .04;
-  camera.position.y += ((mouse.y * .5) - sy * .6 - camera.position.y) * .04;
-  camera.lookAt(0, -sy * .6, 0);
+  const t = clock.getElapsedTime(), sy = Math.min(scrollY / innerHeight, 1);
+  const r = vit.getBoundingClientRect(), p = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), .999);
+  const inShow = r.top < innerHeight * .4 && r.bottom > innerHeight * .6;
+  if (inShow) setCat(Math.floor(p * 4));
+  bar.style.width = p * 100 + '%';
+
+  camera.position.x += (mouse.x * .7 - camera.position.x) * .04;
+  camera.position.y += (mouse.y * .4 - camera.position.y) * .04;
+  camera.lookAt(0, 0, 0);
 
   ray.setFromCamera(mouse, camera);
-  ray.ray.intersectPlane(plane, hit);
-  const h = ray.intersectObjects(objs, true)[0];
-  hovered = h ? h.object.userData.root : null;
+  const onPlane = ray.ray.intersectPlane(plane, hit);
+  const h = ray.intersectObjects(objs, true)[0], hovered = h && h.object.userData.root;
 
-  for (const o of objs) {
-    const d = o.userData, b = d.base;
-    const spread = 1 + Math.min(sy, 1) * .45; // push objects to the edges once text sections arrive
-    const target = new THREE.Vector3(b.x * spread, b.y + Math.sin(t * .8 + d.phase) * .25, b.z - Math.min(sy, 1) * 2);
-    if (hit && !reduce) { // push away from the cursor
-      const dx = target.x - hit.x, dy = target.y - hit.y, dist = Math.hypot(dx, dy);
-      if (dist < 2.6) { const f = (2.6 - dist) * .55; target.x += dx / dist * f; target.y += dy / dist * f; }
+  objs.forEach((o, i) => {
+    const d = o.userData, b = d.base, featured = inShow && i === cat;
+    let scale = d.s;
+    if (featured) { tmp.copy(heroPos); tmp.y += Math.sin(t) * .15; scale = d.s * (mobile ? 1.5 : (i === 0 ? 1.6 : 2)); }
+    else {
+      const spread = inShow ? 1.6 : 1 + sy * .35; // clear the middle when text sections arrive
+      tmp.set(b.x * spread, b.y * (inShow ? 1.3 : 1) + Math.sin(t * .8 + d.phase) * .25, b.z - (inShow ? 3 : sy * 2));
+      if (onPlane && !reduce) { // push away from the cursor
+        const dx = tmp.x - hit.x, dy = tmp.y - hit.y, dist = Math.hypot(dx, dy) || 1;
+        if (dist < 2.8) { const f = (2.8 - dist) * .6; tmp.x += dx / dist * f; tmp.y += dy / dist * f; }
+      }
     }
-    o.position.lerp(target, .06);
+    o.position.lerp(tmp, featured ? .08 : .06);
     d.hover += ((o === hovered ? 1 : 0) - d.hover) * .1;
-    o.scale.setScalar(d.s * (1 + d.hover * .25));
+    o.scale.setScalar(THREE.MathUtils.lerp(o.scale.x, scale * (1 + d.hover * .2), .08));
     if (!reduce) {
-      o.rotation.y += d.spin * .01 + d.hover * .08;
-      o.rotation.x += ((-mouse.y * .5 + Math.sin(t * .5 + d.phase) * .15) - o.rotation.x) * .05;
-      o.rotation.z = Math.sin(t * .6 + d.phase) * .12 + sy * d.spin;
+      o.rotation.y += featured ? .012 + mouse.x * .01 : d.spin * .01 + d.hover * .08;
+      o.rotation.x += ((featured ? -mouse.y * .4 : -mouse.y * .5 + Math.sin(t * .5 + d.phase) * .15) - o.rotation.x) * .05;
+      o.rotation.z = featured ? Math.sin(t * .7) * .08 : Math.sin(t * .6 + d.phase) * .12;
     }
-  }
+  });
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
 tick();
 
-// reveal on scroll
+requestAnimationFrame(() => document.body.classList.add('ready'));
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .15 });
-document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
-
-// card tilt + holo light
-document.querySelectorAll('.card').forEach(c => {
-  c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    c.style.setProperty('--x', x * 100 + '%'); c.style.setProperty('--y', y * 100 + '%');
-    if (!reduce) c.style.transform = `rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg)`;
-  });
-  c.addEventListener('pointerleave', () => c.style.transform = '');
-});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+document.querySelectorAll('.split span').forEach((s, i) => s.style.transitionDelay = 150 + i * 120 + 'ms');
 </script>
 </body>
 </html>
