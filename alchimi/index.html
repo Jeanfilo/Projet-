@@ -43,7 +43,7 @@ nav .cta{background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 16px 40px;position:relative}
-.brand{font-size:clamp(44px,9vw,130px);line-height:1;color:var(--orange)}
+.brand{position:relative;z-index:2;font-size:clamp(72px,16vw,250px);line-height:.9;letter-spacing:-.05em;color:var(--orange);white-space:nowrap}
 .brand span{display:inline-block;transform:translateY(60%) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .4s}
 .ready .brand span{transform:none;opacity:1}
 .brand span:hover{animation:wob .6s cubic-bezier(.34,1.56,.64,1)}
@@ -230,6 +230,20 @@ nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(24px,env(saf
   .go{padding:22px 48px}
   .tab{font-size:42px}.desc{min-height:0;margin-top:16px}.bar{margin-top:14px}
 }
+
+/* ===== Apple-style glass: Instagram button + mobile tab bar ===== */
+nav .cta,.tabbar{
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 10px 30px -10px rgba(20,20,40,.28);
+  color:var(--ink)}
+nav .cta{font-weight:700;transition:transform .2s,background .2s}
+nav .cta:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4))}
+nav .cta:active{transform:scale(.96)}
+.tabbar a{color:var(--ink)!important}
+.tabbar a:active{background:rgba(255,255,255,.55)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav .cta,.tabbar{background:rgba(255,255,255,.92)}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -262,8 +276,7 @@ nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(24px,env(saf
     <div class="float f2 ph rv" data-depth="-40"><img src="photos/hero-2.jpg" alt="" onerror="this.remove()">Photo tenue</div>
     <div class="float f3 ph rv" data-depth="50"><img src="photos/hero-3.jpg" alt="" onerror="this.remove()">Photo</div>
     <div class="float f4 ph rv" data-depth="-25"><img src="photos/hero-4.jpg" alt="" onerror="this.remove()">Photo</div>
-    <div class="brand titan" aria-label="Alchimi"><span>A</span><span>L</span><span>C</span><span>H</span><span>I</span><span>M</span><span>I</span></div>
-    <h1><span class="l"><span>La mode</span></span><span class="l"><span><em>autrement.</em></span></span></h1>
+    <h1 class="brand titan" aria-label="Alchimi"><span>A</span><span>L</span><span>C</span><span>H</span><span>I</span><span>M</span><span>I</span></h1>
     <a class="go" href="#vitrine">Découvrir <i>↓</i></a>
   </header>
 
@@ -360,7 +373,6 @@ const DM = 'https://ig.me/m/alchimi_deauville', IG = 'https://www.instagram.com/
 const BLUE = 0x2f6bff, BLACK = 0x141414, CREAM = 0xf3f0e8, WHITE = 0xffffff, ORANGE = 0xff6a2b, SUN = 0xffc93c, GREEN = 0x2fd47a, PINK = 0xff5fa2, VIOLET = 0x8b5cf6;
 requestAnimationFrame(() => document.body.classList.add('ready'));
 document.querySelectorAll('.brand span').forEach((s, i) => { s.style.transitionDelay = 80 + i * 60 + 'ms'; });
-document.querySelectorAll('h1 .l span').forEach((s, i) => s.style.transitionDelay = 450 + i * 140 + 'ms');
 
 // ---------- brands + instagram (placeholders until the shop sends its list / photos) ----------
 const BRANDS = ['[Marque 1]', '[Marque 2]', '[Marque 3]', '[Marque 4]', '[Marque 5]', '[Marque 6]', '[Marque 7]', '[Marque 8]'];
