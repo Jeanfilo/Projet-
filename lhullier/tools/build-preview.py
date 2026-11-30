@@ -51,18 +51,9 @@ html = re.sub(r'assets/img/([\w-]+\.webp)', inline, html)
 assert 'assets/' not in html, 'un fichier externe reste référencé'
 OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(html, encoding='utf-8')
-README_ZIP = '''LHULLIER CONSTRUCTION - site internet
-
-1. Lhullier-Construction.html : le site complet en un seul fichier. Double-cliquer pour l'ouvrir.
-   (Le formulaire de devis y affiche la confirmation mais n'envoie rien.)
-2. site-a-mettre-en-ligne/ : le site à publier. Sur netlify.com : "Deploy manually",
-   puis glisser-déposer ce dossier. Les demandes de devis arrivent alors par e-mail
-   une fois la notification réglée dans Forms (voir README du projet).
-'''
+# le zip ne contient que le site (dossier site/), prêt à ouvrir ou à déposer sur Netlify
 with zipfile.ZipFile(OUT.with_suffix('.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
-    z.write(OUT, OUT.name)
-    z.writestr('LISEZMOI.txt', README_ZIP)
     for f in sorted(SITE.rglob('*')):
         if f.is_file():
-            z.write(f, 'site-a-mettre-en-ligne/' + f.relative_to(SITE).as_posix())
+            z.write(f, 'Lhullier-Construction/' + f.relative_to(SITE).as_posix())
 print(f'{OUT.relative_to(ROOT)} : {OUT.stat().st_size // 1024} Ko')
