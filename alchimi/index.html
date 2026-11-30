@@ -244,7 +244,7 @@ nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(24px,env(saf
 .brand span:nth-child(3){translate:0 -.04em}.brand span:nth-child(4){translate:0 .11em}
 .brand span:nth-child(5){translate:0 -.09em}.brand span:nth-child(6){translate:0 .05em}
 .brand span:nth-child(7){translate:0 -.05em}
-nav .cta,.tabbar{
+nav .cta,.tabbar,.go{
   background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
   backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
   border:1px solid rgba(255,255,255,.65);
@@ -254,6 +254,8 @@ nav .cta{font-weight:700;transition:transform .2s,background .2s}
 nav .cta:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4))}
 nav .cta:active{transform:scale(.96)}
 .tabbar a{color:var(--ink)!important}
+.go{color:var(--ink);text-shadow:none;position:relative;z-index:2}
+.go:hover{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));box-shadow:inset 0 1px 0 #fff,0 16px 40px -12px rgba(20,20,40,.3)}
 .tabbar a:active{background:rgba(255,255,255,.55)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav .cta,.tabbar{background:rgba(255,255,255,.92)}}
 </style>
