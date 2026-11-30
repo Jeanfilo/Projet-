@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="fr" data-theme="vif">
+<html lang="fr" data-theme="vif" data-hero="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f4ef">
+<script>try{var h=new URLSearchParams(location.search).get("hero")||localStorage.getItem("alchimi-hero");if(/^[abc]$/.test(h))document.documentElement.dataset.hero=h}catch(e){}</script>
 <title>Alchimi — Deauville</title>
 <meta name="description" content="Alchimi, concept store mode à Deauville : homme, femme, enfant et sneakers. La mode autrement.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22Alchimi%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CclipPath%20id%3D%22disc%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2253.5%22%20r%3D%2237%22/%3E%3C/clipPath%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22g%22%20cx%3D%2240%25%22%20cy%3D%2235%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e2683a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c2471f%22/%3E%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23fff%22/%3E%0A%20%20%3Cg%20clip-path%3D%22url%28%23disc%29%22%3E%0A%20%20%20%20%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%20%20%3C%21--%20fine%20geometric%20lines%20--%3E%0A%20%20%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f6c6a3%22%20stroke-width%3D%22.55%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M49.5%2027.5%2022%2090%2077%2090Z%20M49.5%2027.5%2049.5%2090%20M35.7%2058.7%2077%2090%20M63.3%2058.7%2022%2090%20M30%2072%2069%2072%20M35%2061%2064%2061%20M40%2050%2059%2050%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M29%2072%2049.5%2040%2070%2072%20M38%2082%2049.5%2060%2061%2082%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M14%2040%2034%2064%20M18%2030%2036%2052%20M12%2054%2030%2076%20M32%2024%2014%2050%20M86%2040%2066%2064%20M82%2030%2064%2052%20M88%2054%2070%2076%20M68%2024%2086%2050%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C%21--%20white%20cuts%20that%20separate%20the%20bottom%20diamonds%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%2074%2026%2070%20M100%2074%2074%2070%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20the%20A%3A%20outer%20triangle%20minus%20inner%20triangle%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M45.5%2016.5H53.5L88%2095H11Z%20M49.5%2027.5%2079.2%2095H19.8Z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%2092H100V100H0Z%22%20clip-path%3D%22url%28%23disc%29%22/%3E%0A%20%20%3C%21--%20orange%20tip%20and%20bottom%20diamonds%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23d2552a%22%20d%3D%22M49.5%209.5%2045.5%2016.5H53.5Z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%23d2552a%22%20d%3D%22M17.5%2072%2022.6%2078%2018.5%2089%2012.3%2081.6Z%20M81.5%2072%2076.4%2078%2080.5%2089%2086.7%2081.6Z%22/%3E%0A%3C/svg%3E" type="image/svg+xml">
@@ -261,6 +262,49 @@ nav .cta:active{transform:scale(.96)}
 .go:hover{background:linear-gradient(135deg,rgba(150,180,255,.38),rgba(90,130,255,.14));box-shadow:inset 0 1px 0 #fff,0 16px 40px -12px rgba(40,80,220,.45)}
 .tabbar a:active{background:rgba(255,255,255,.55)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav .cta,.tabbar{background:rgba(255,255,255,.92)}}
+
+/* ===== homepage variants: A objet 3D · B filigrane · C éditorial ===== */
+nav .logo svg{width:30px;height:30px}
+@media (max-width:900px){nav .logo svg{width:28px;height:28px}}
+.pill,.tag,.cap,.ghost{display:none}
+:root[data-hero=a] .hero .brand,:root[data-hero=b] .hero .brand{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag,.cap{font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+/* A */
+:root[data-hero=a] .hero{justify-content:flex-start;padding-top:128px;padding-bottom:64px}
+:root[data-hero=a] .pill{display:inline-flex;align-items:baseline;gap:12px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.28em;color:var(--o);position:relative;z-index:2;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.2));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -10px rgba(20,20,40,.25)}
+.pill em{font-style:normal;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+:root[data-hero=a] .cap{display:block;margin-top:auto;position:relative;z-index:2}
+:root[data-hero=a] .go{margin-top:16px}
+/* B */
+.ghost i{display:inline-block;font-style:normal}
+:root[data-hero=b] .ghost{display:block;position:absolute;z-index:0;left:0;right:0;top:50svh;transform:translateY(-62%);overflow:hidden;padding:.2em 0;text-align:center;font-weight:800;font-size:clamp(70px,19vw,340px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;pointer-events:none;user-select:none}
+.ghost span{display:inline-block;background:linear-gradient(180deg,#fff 15%,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1.5px 0 rgba(229,88,42,.45)) drop-shadow(0 22px 34px rgba(30,20,60,.1))}
+.ghost span:nth-child(odd){translate:0 -.05em}.ghost span:nth-child(even){translate:0 .06em}
+:root[data-hero=b] .hero{justify-content:flex-end;padding-bottom:15vh}
+:root[data-hero=b] .tag,:root[data-hero=c] .tag{display:block;position:relative;z-index:2}
+:root[data-hero=b] .go{margin-top:18px}
+/* C */
+:root[data-hero=c] .hero{align-items:flex-start;justify-content:flex-end;text-align:left;padding:110px max(24px,5vw) 72px}
+:root[data-hero=c] .brand{font-size:clamp(54px,7.5vw,116px);padding:.1em 0 0;margin-left:-.04em}
+:root[data-hero=c] .tag{margin-top:10px}
+:root[data-hero=c] .go{margin-top:24px}
+:root[data-hero=c] .f3{left:44vw;top:54vh;bottom:auto}
+@media (max-width:760px){
+  :root[data-hero=a] .hero{padding-top:104px;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+  :root[data-hero=b] .hero{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  :root[data-hero=c] .hero{padding:96px 20px calc(112px + env(safe-area-inset-bottom))}
+  :root[data-hero=c] .f1,:root[data-hero=c] .f2{bottom:auto;width:96px}
+  :root[data-hero=c] .f1{top:110px;left:20px} :root[data-hero=c] .f2{top:170px;right:20px}
+}
+/* mockup switcher (remove once the client picks) */
+.heroes{position:fixed;z-index:25;left:16px;bottom:16px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(11,11,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600}
+.heroes>span{opacity:.6;margin-right:6px}
+.heroes button{border:0;border-radius:999px;padding:8px 12px;background:transparent;color:#fff;cursor:none;font-weight:600;transition:background .2s}
+.heroes button.on{background:#fff;color:var(--ink)}
+@media (max-width:900px){.heroes{left:50%;bottom:auto;top:max(16px,env(safe-area-inset-top));translate:-50% 0;padding:4px}.heroes>span,.heroes button span{display:none}.heroes button{padding:7px 11px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -268,8 +312,10 @@ nav .cta:active{transform:scale(.96)}
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ghost" aria-hidden="true"><i><span>A</span><span>L</span><span>C</span><span>H</span><span>I</span><span>M</span><span>I</span></i></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="cur"></div>
+<div class="heroes" role="group" aria-label="Choisir l'accueil"><span>Accueil</span><button data-h="a">A<span> · Objet 3D</span></button><button data-h="b">B<span> · Filigrane</span></button><button data-h="c">C<span> · Éditorial</span></button></div>
 
 <nav>
   <a class="logo" href="#" aria-label="Alchimi — accueil"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
@@ -293,7 +339,10 @@ nav .cta:active{transform:scale(.96)}
     <div class="float f2 ph rv" data-depth="-40"><img src="photos/hero-2.jpg" alt="" onerror="this.remove()">Photo tenue</div>
     <div class="float f3 ph rv" data-depth="50"><img src="photos/hero-3.jpg" alt="" onerror="this.remove()">Photo</div>
     <div class="float f4 ph rv" data-depth="-25"><img src="photos/hero-4.jpg" alt="" onerror="this.remove()">Photo</div>
+    <p class="pill">ALCHIMI <em>Deauville</em></p>
     <h1 class="brand titan" aria-label="Alchimi"><span>A</span><span>L</span><span>C</span><span>H</span><span>I</span><span>M</span><span>I</span></h1>
+    <p class="tag">Concept store · Deauville</p>
+    <p class="cap" id="heroCap">01 — Homme</p>
     <a class="go" href="#vitrine">Découvrir <i>↓</i></a>
   </header>
 
@@ -389,6 +438,11 @@ const mobile = innerWidth < 760;
 const DM = 'https://ig.me/m/alchimi_deauville', IG = 'https://www.instagram.com/alchimi_deauville/';
 const BLUE = 0x2f6bff, BLACK = 0x141414, CREAM = 0xf3f0e8, WHITE = 0xffffff, ORANGE = 0xff6a2b, SUN = 0xffc93c, GREEN = 0x2fd47a, PINK = 0xff5fa2, VIOLET = 0x8b5cf6;
 requestAnimationFrame(() => document.body.classList.add('ready'));
+{ // homepage mockup switcher: ?hero=b in the URL, or the buttons
+  const set = h => { document.documentElement.dataset.hero = h; document.querySelectorAll('.heroes button').forEach(b => b.classList.toggle('on', b.dataset.h === h)); try { localStorage.setItem('alchimi-hero', h); } catch {} };
+  set(document.documentElement.dataset.hero);
+  document.querySelector('.heroes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.h); });
+}
 document.querySelectorAll('.brand span').forEach((s, i) => { s.dataset.l = s.textContent; s.style.transitionDelay = 80 + i * 60 + 'ms'; });
 
 // ---------- brands + instagram (placeholders until the shop sends its list / photos) ----------
@@ -567,12 +621,12 @@ setCat(0);
 tabs.forEach((t, i) => t.addEventListener('click', () => scrollTo({ top: vit.offsetTop + (vit.offsetHeight - innerHeight) * (i + .5) / N, behavior: 'smooth' })));
 
 const mouse = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
-const cur = document.getElementById('cur'), floats = [...document.querySelectorAll('.float')];
+const cur = document.getElementById('cur'), floats = [...document.querySelectorAll('.float')], ghost = document.querySelector('.ghost');
 let lastPointer = -1e9;
 const onPointer = e => {
   lastPointer = performance.now(); mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
-  if (!reduce) floats.forEach(f => f.style.translate = `${mouse.x * f.dataset.depth}px ${-mouse.y * f.dataset.depth}px`); // photo parallax
+  if (!reduce) { floats.forEach(f => f.style.translate = `${mouse.x * f.dataset.depth}px ${-mouse.y * f.dataset.depth}px`); ghost.firstChild.style.translate = `${-mouse.x * 14}px ${mouse.y * 10}px`; } // photo + watermark parallax
 };
 addEventListener('pointermove', onPointer); addEventListener('pointerdown', onPointer);
 addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.step')));
@@ -580,13 +634,21 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 
 const clock = new THREE.Clock(), tmp = new THREE.Vector3();
 const heroPos = mobile ? new THREE.Vector3(.3, -2.3, 2) : new THREE.Vector3(3.6, -.4, 2);
+const heroCenter = mobile ? new THREE.Vector3(0, .6, 2) : new THREE.Vector3(0, .1, 2);
+const heroCap = document.getElementById('heroCap'), capNames = ['Homme', 'Femme', 'Enfant', 'Sneakers'];
+let capK = 0;
+let lastT = 0;
 function tick() {
   const t = clock.getElapsedTime(), sy = Math.min(scrollY / innerHeight, 1);
+  const k = Math.min((t - lastT) * 60, 6), ease = a => 1 - Math.pow(1 - a, k); lastT = t; // same speed at 30, 60 or 120 fps
   if (!reduce && performance.now() - lastPointer > 2500) mouse.set(Math.sin(t * .45) * .55, Math.cos(t * .35) * .35); // no mouse (phones): objects keep drifting on their own
   const r = vit.getBoundingClientRect(), p = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), .999);
   const inShow = r.top < innerHeight * .4 && r.bottom > innerHeight * .6;
   if (inShow) setCat(Math.floor(p * N));
   bar.style.width = p * 100 + '%';
+  const hm = document.documentElement.dataset.hero, rep = hm === 'c' && !inShow && sy < .6 ? (mobile ? [-.8, -2.4, 3.2] : [-5.4, -3.3, 4.2]) : null; // [x, y, radius] of the text corner in C
+  const inHero = hm === 'a' && !inShow && sy < .6, heroK = reduce ? 0 : Math.floor(t / 3.2) % 4;
+  if (inHero && heroK !== capK) { capK = heroK; heroCap.textContent = `0${heroK + 1} — ${capNames[heroK]}`; heroCap.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
 
   camera.position.x += (mouse.x * .7 - camera.position.x) * .04;
   camera.position.y += (mouse.y * .4 - camera.position.y) * .04;
@@ -596,20 +658,21 @@ function tick() {
   const h = ray.intersectObjects(objs, true)[0], hovered = h && h.object.userData.root;
 
   objs.forEach((o, i) => {
-    const d = o.userData, b = d.base, featured = inShow && i === cat;
+    const d = o.userData, b = d.base, heroFeat = inHero && i === heroK, featured = (inShow && i === cat) || heroFeat;
     let scale = d.s;
-    if (featured) { tmp.copy(heroPos); tmp.y += Math.sin(t) * .15; scale = d.s * (mobile ? 1.6 : 2.7); }
+    if (featured) { tmp.copy(heroFeat ? heroCenter : heroPos); tmp.y += Math.sin(t) * .15; scale = d.s * (heroFeat ? (mobile ? 1.9 : 2.4) : (mobile ? 1.4 : 2.7)); }
     else {
       const spread = inShow ? 1.7 : 1 + sy * .35; // clear the middle when text sections arrive
       tmp.set(b.x * spread, b.y * (inShow ? 1.3 : 1) + Math.sin(t * .8 + d.phase) * .25, b.z - (inShow ? 3 : sy * 2));
+      if (rep) { const dx = tmp.x - rep[0], dy = tmp.y - rep[1], dist = Math.hypot(dx, dy) || 1; if (dist < rep[2]) { tmp.x += dx / dist * (rep[2] - dist); tmp.y += dy / dist * (rep[2] - dist); } }
       if (onPlane && !reduce) { // push away from the cursor
         const dx = tmp.x - hit.x, dy = tmp.y - hit.y, dist = Math.hypot(dx, dy) || 1;
         if (dist < 2.8) { const f = (2.8 - dist) * .6; tmp.x += dx / dist * f; tmp.y += dy / dist * f; }
       }
     }
-    o.position.lerp(tmp, featured ? .08 : .06);
+    o.position.lerp(tmp, ease(featured ? .08 : .06));
     d.hover += ((o === hovered ? 1 : 0) - d.hover) * .1;
-    o.scale.setScalar(THREE.MathUtils.lerp(o.scale.x, scale * (1 + d.hover * .2), .08));
+    o.scale.setScalar(THREE.MathUtils.lerp(o.scale.x, scale * (1 + d.hover * .2), ease(.08)));
     if (!reduce) {
       o.rotation.y += featured ? .012 + mouse.x * .01 : d.spin * .01 + d.hover * .08;
       o.rotation.x += ((featured ? -mouse.y * .4 : -mouse.y * .5 + Math.sin(t * .5 + d.phase) * .15) - o.rotation.x) * .05;
