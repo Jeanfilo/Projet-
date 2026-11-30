@@ -1,17 +1,10 @@
-Dépose ici les photos (format .jpg) avec EXACTEMENT ces noms.
-Tant qu'une photo manque, le site affiche le modèle 3D ou un cadre "Photo".
+Les photos du haut de page (hero-1..4) et d'Instagram (insta-1..6) sont déjà intégrées
+dans index.html : le fichier seul suffit pour les envoyer. Les fichiers ici en sont la copie.
 
-Haut de page (photos de tenues, format portrait) :
-  hero-1.jpg  hero-2.jpg  hero-3.jpg  hero-4.jpg
-
-Shop (un article par photo, format portrait 3:4) :
+Shop : dépose ici une photo par article (.jpg, format portrait 3:4) avec EXACTEMENT ces noms,
+et mets le dossier photos/ à côté de index.html. Tant qu'une photo manque, le site montre le modèle 3D.
   homme-hoodie.jpg       homme-tee.jpg        homme-hoodie-noir.jpg
   femme-sac.jpg          femme-tee.jpg        femme-sac-bleu.jpg
   enfant-peluche.jpg     enfant-sweat.jpg     enfant-tee.jpg
   sneakers-blanches.jpg  sneakers-bleues.jpg  sneakers-noires.jpg
-
-Instagram (derniers posts, format carré) :
-  insta-1.jpg ... insta-6.jpg
-
-Les noms et catégories des articles se changent dans index.html (liste "products"),
-les marques dans la liste "BRANDS".
+Les noms des articles se changent dans index.html (liste PRODUCTS), les marques dans BRANDS.
