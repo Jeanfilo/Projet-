@@ -5,9 +5,12 @@ Sortie : envoi/Lhullier-Construction.html (CSS, JS et images intégrés) + envoi
 Le formulaire y est en mode démonstration (aucun envoi).
 """
 import base64
+import io
 import pathlib
 import re
 import zipfile
+
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -33,8 +36,14 @@ html = html.replace('href="mentions-legales.html"', 'href="#"').replace('href="c
 
 
 def inline(m):
-    data = (SITE / 'assets/img' / m.group(1)).read_bytes()
-    return 'data:image/webp;base64,' + base64.b64encode(data).decode()
+    # images réduites : un fichier unique trop lourd (4 Mo) ne s'ouvre pas dans certains aperçus et sur mobile
+    name = m.group(1)
+    im = Image.open(SITE / 'assets/img' / name)
+    big = name.startswith(('hero', 'ba-'))
+    im.thumbnail((1000, 1000) if big else (640, 640), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=50, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
 html = re.sub(r'assets/img/([\w-]+\.webp)', inline, html)
