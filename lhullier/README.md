@@ -52,31 +52,32 @@ Les photos sont réduites dans le navigateur (1600 px, JPEG) avant l'envoi pour 
 **Autre service que Netlify** (Formspree, Getform…) : mettre l'adresse fournie par le service dans l'attribut
 `data-endpoint=""` du formulaire (`index.html`). Vérifier que l'offre choisie accepte les fichiers joints.
 
+## Informations intégrées (fournies par l'entreprise)
+
+- Téléphones : 07 72 77 69 98 (bouton « Appeler » principal) et 02 31 91 40 33.
+- E-mail : lhullier.construction@gmail.com (aussi l'adresse de réception des devis à régler dans Netlify).
+- Adresse : 51 avenue de la République, 14800 Deauville. Siège : Lieu-dit Les Douaires, route de l'Église, 14430 Hotot-en-Auge.
+- Zone : la Côte Fleurie. Métiers : maçons, carreleurs, plaquistes ; rénovation et taille de pierre (logo du camion).
+- SAS, SIREN 842 037 806, créée le 21/08/2018, 10 à 19 salariés (2024), présidente : Holding Lhullier.
+- Logo : bouclier « L C » redessiné en SVG (couleur cuivre du site) d'après le camion et la page Facebook.
+
+## Reste à obtenir du dirigeant
+
+1. **Photos de vrais chantiers** (avec commune et type de travaux) et paires avant/après prises du même angle.
+   Tant qu'elles manquent, les réalisations et l'avant/après sont des photos Unsplash et des montages : à ne pas publier tel quel.
+2. Texte de présentation à valider (rédigé à partir des infos fournies).
+3. Assurance décennale (assureur, n° de contrat) et éventuels labels ou qualifications.
+4. Mentions légales manquantes : capital social, ville du RCS, n° de TVA intracommunautaire, nom du représentant légal.
+5. Logo original en haute définition (pour remplacer le bouclier redessiné si besoin).
+6. Nom de domaine souhaité.
+
 ## Remplacer les contenus
 
-- **Téléphone** : remplacer `tel:+33XXXXXXXXX` (3 liens : devis, contact, barre mobile) par le vrai numéro.
-- **E-mail, adresse** : à ajouter dans la section Contact et le pied de page une fois connus.
-- **Domaine** : remplacer `lhullier-construction.netlify.app` dans `index.html`, `robots.txt` et `sitemap.xml`.
 - **Photos** : déposer la vraie photo dans `photos-sources/` sous le même nom (ex. `real-1.jpg`), puis
   `python3 tools/optimiser-images.py`.
 - **Avant / après** : deux photos prises **du même endroit** : `ba-<nom>-avant.jpg` et `ba-<nom>-apres.jpg`.
 - **Réalisations** : copier un bloc `<li class="project">` dans `index.html` et changer `data-cat`, l'image et les textes.
-- **Mentions légales** : ajouter forme juridique, capital, siège, SIRET, RCS, TVA, téléphone, e-mail, directeur de la publication, assurance décennale.
-- **Données structurées** (`<script type="application/ld+json">` dans `index.html`) : n'y ajouter que des infos vérifiées
-  (téléphone, adresse, zone d'intervention, site, logo).
-
-## Informations à obtenir du dirigeant
-
-1. Téléphone, e-mail, adresse du siège.
-2. Communes et zone d'intervention réelles.
-3. Liste exacte des prestations (les 4 cartes sont des propositions).
-4. Présentation : histoire, année de création, équipe, façon de travailler.
-5. Qualifications, labels, assurances (décennale) : uniquement s'ils existent.
-6. Photos de vrais chantiers (avec commune et type de travaux), dont des paires avant/après prises du même angle.
-7. Mentions légales : forme juridique, capital, SIRET, RCS, TVA, directeur de la publication.
-8. Logo existant éventuel (sinon le logo typographique proposé ici).
-9. E-mail de réception des demandes de devis et nom de domaine souhaité.
-10. Durée de conservation des demandes (politique de confidentialité).
+- **Domaine** : remplacer `lhullier-construction.netlify.app` dans `index.html`, `robots.txt` et `sitemap.xml`.
 
 ## Crédits
 

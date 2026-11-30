@@ -6,7 +6,7 @@ const path = require('path');
 
 const URL = 'http://localhost:8765/';
 const OUT = process.argv[2] || '.';
-const PHOTO = path.join(__dirname, '..', 'site', 'assets', 'img', 'real-5.webp');
+const PHOTO = path.join(__dirname, '..', 'site', 'assets', 'img', 'real-4.webp');
 
 async function revealAll(page) {
   await page.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in')));
@@ -27,7 +27,7 @@ async function revealAll(page) {
 
   // filtres
   await desk.click('[data-filter="renovation"]');
-  assert.strictEqual(await desk.locator('.project:visible').count(), 2, 'filtre Rénovation');
+  assert.strictEqual(await desk.locator('.project:visible').count(), 1, 'filtre Rénovation');
   await desk.click('[data-filter="all"]');
   assert.strictEqual(await desk.locator('.project:visible').count(), 7, 'filtre Tout');
   assert.ok(await desk.isHidden('[data-prev]') && await desk.isHidden('[data-submit]'), 'étape 1 : seul Continuer est visible');
@@ -62,7 +62,7 @@ async function revealAll(page) {
   await desk.evaluate(() => document.querySelectorAll('input[name="type"]').forEach((r) => { r.checked = false; }));
   await desk.click('[data-next]');
   assert.ok((await desk.textContent('#err-type')).length > 0, 'erreur étape 1');
-  await desk.click('.choice:has(input[value="Extension"])');
+  await desk.click('.choice:has(input[value="Carrelage"])');
   await desk.click('[data-next]');
   await desk.click('[data-next]');
   assert.ok((await desk.textContent('#err-commune')).length > 0, 'erreur commune');

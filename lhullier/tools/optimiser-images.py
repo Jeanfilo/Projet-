@@ -21,8 +21,8 @@ HTML = ROOT / 'site' / 'index.html'
 WIDTHS = {
     'hero': [1920, 960],
     'equipe': [1400],
-    'presta-construction': [900], 'presta-maconnerie': [900], 'presta-renovation': [900], 'presta-extension': [900],
-    'real-1': [1400], 'real-2': [1200], 'real-3': [1200], 'real-4': [1200], 'real-5': [1200], 'real-6': [1400], 'real-7': [1200],
+    'presta-maconnerie': [900], 'presta-renovation': [900], 'presta-carrelage': [900], 'presta-platrerie': [900],
+    'real-1': [1400], 'real-2': [1200], 'real-3': [1200], 'real-4': [1200], 'real-6': [1400], 'real-7': [1200], 'real-8': [1200],
 }
 BA = ['facade', 'extension', 'interieur']  # paires avant/après, recadrées ensemble en 3:2
 

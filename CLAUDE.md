@@ -49,7 +49,7 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 ## Site LHULLIER CONSTRUCTION (`lhullier/`)
 
 Maquette commerciale (1re version) d'un site vitrine pour une entreprise de construction / maçonnerie / rénovation,
-Calvados, secteur Côte Fleurie - Deauville. Aucune info vérifiée, mais l'utilisateur veut une version présentable :
+Calvados, secteur Côte Fleurie - Deauville. Coordonnées et infos légales fournies par l'utilisateur ; il veut une version présentable :
 pas de mention « maquette / illustration / à compléter / IA » sur le site (choix validé). On n'invente pas de chiffres ni de coordonnées :
 ce qui est inconnu est simplement absent. Liste des infos à obtenir : `lhullier/README.md`.
 
@@ -60,3 +60,6 @@ ce qui est inconnu est simplement absent. Liste des infos à obtenir : `lhullier
 - Après modif : `python3 tools/build-preview.py` (refait `envoi/Lhullier-Construction.html` + zip), puis `node tools/check.js` (serveur sur 8765).
 - Photos : déposer dans `photos-sources/` puis `python3 tools/optimiser-images.py`.
 - Ne pas publier en artefact (nom d'une vraie entreprise). Infos à obtenir du dirigeant : voir `lhullier/README.md`.
+- Infos réelles intégrées : tél. 07 72 77 69 98 / 02 31 91 40 33, lhullier.construction@gmail.com, 51 av. de la République 14800 Deauville,
+  siège Hotot-en-Auge, SAS SIREN 842 037 806, créée 2018, 10-19 salariés, métiers maçons/carreleurs/plaquistes, rénovation et taille de pierre.
+- Logo réel : bouclier « L C » (redessiné en SVG cuivre). Prestations : Construction et maçonnerie, Rénovation et taille de pierre, Carrelage, Plâtrerie.
