@@ -1,17 +1,19 @@
-Objet : Une proposition de site internet pour Alchimi
+Objet : Un site internet pour Alchimi, créé par un web designer de Deauville
 
 Bonjour,
 
-Je suis passé(e) devant votre boutique rue Olliffe et je suis votre compte Instagram : j'adore votre sélection (Samba, The Cold Wave, Les Deux, Puraai…).
+Je suis web designer et j'habite à Deauville. Je suis un grand fan de votre boutique : la sélection est top (Samba, The Cold Wave, Les Deux, Puraai…), le mur de sneakers est superbe et on sent vraiment votre patte, en boutique comme sur Instagram.
 
-Je me suis permis de vous créer une première version de site internet, aux couleurs d'Alchimi, avec vos vraies photos, vos marques, vos horaires et un lien direct vers votre Instagram.
+En regardant votre compte, je me suis dit qu'Alchimi méritait un site à son image. Alors je me suis permis de vous en créer une première version : vos couleurs, votre logo, vos photos, vos marques, vos horaires et un lien direct vers votre Instagram, avec un peu de 3D et d'animation pour que ça ressemble à votre univers.
 
-Pour le voir : téléchargez le fichier joint « Alchimi-Deauville.html » puis ouvrez-le (double-clic). Il s'ouvre dans votre navigateur, sur ordinateur comme sur téléphone (une connexion internet est nécessaire pour les animations 3D).
+Pour le découvrir, il suffit de télécharger le fichier joint « Alchimi-Deauville.html » et de l'ouvrir (double-clic). Il s'affiche dans votre navigateur, sur ordinateur comme sur téléphone.
 
-Tout est modifiable : photos du shop, textes, articles mis en avant. Si le projet vous plaît, je m'occupe aussi de la mise en ligne avec votre propre adresse (alchimi-deauville.fr par exemple).
+Tout est personnalisable : les photos du shop, les textes, les articles mis en avant. Si le projet vous plaît, je peux aussi m'occuper de la mise en ligne avec votre propre adresse, par exemple alchimi-deauville.fr.
 
-Je serais ravi(e) d'en discuter avec vous, par téléphone ou directement en boutique.
+Je serais ravi de vous le présenter en vrai, je peux passer en boutique quand ça vous arrange.
 
-Bonne journée,
+Belle journée,
+
 [Ton prénom]
+Web designer à Deauville
 [Ton téléphone]
