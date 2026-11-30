@@ -232,6 +232,12 @@ nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(24px,env(saf
 }
 
 /* ===== Apple-style glass: Instagram button + mobile tab bar ===== */
+/* glass outline on the letters */
+.brand span{position:relative;background:none!important;color:transparent!important;
+  -webkit-text-stroke:.09em rgba(255,255,255,.8);filter:drop-shadow(0 -.012em 0 #fff) drop-shadow(0 .05em .09em rgba(30,20,60,.2))}
+/* orange fill sits on top of the glass stroke, so the font's overlapping contours stay hidden */
+.brand span::after{content:attr(data-l);position:absolute;left:0;top:0;-webkit-text-stroke:0;
+  background:linear-gradient(140deg,var(--o),color-mix(in srgb,var(--o),#000 20%));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* playful offset letters */
 .brand{padding:.12em 0}
 .brand span:nth-child(1){translate:0 -.07em}.brand span:nth-child(2){translate:0 .09em}
@@ -378,7 +384,7 @@ const mobile = innerWidth < 760;
 const DM = 'https://ig.me/m/alchimi_deauville', IG = 'https://www.instagram.com/alchimi_deauville/';
 const BLUE = 0x2f6bff, BLACK = 0x141414, CREAM = 0xf3f0e8, WHITE = 0xffffff, ORANGE = 0xff6a2b, SUN = 0xffc93c, GREEN = 0x2fd47a, PINK = 0xff5fa2, VIOLET = 0x8b5cf6;
 requestAnimationFrame(() => document.body.classList.add('ready'));
-document.querySelectorAll('.brand span').forEach((s, i) => { s.style.transitionDelay = 80 + i * 60 + 'ms'; });
+document.querySelectorAll('.brand span').forEach((s, i) => { s.dataset.l = s.textContent; s.style.transitionDelay = 80 + i * 60 + 'ms'; });
 
 // ---------- brands + instagram (placeholders until the shop sends its list / photos) ----------
 const BRANDS = ['[Marque 1]', '[Marque 2]', '[Marque 3]', '[Marque 4]', '[Marque 5]', '[Marque 6]', '[Marque 7]', '[Marque 8]'];
