@@ -95,8 +95,8 @@ nav .cta:active{transform:scale(.96)}
 section{padding:130px 0;overflow-x:clip}
 h2{font-size:clamp(44px,7vw,104px);line-height:.98;margin-bottom:28px;max-width:960px}
 .solid{background:rgba(255,255,255,.7)}
-h2 .titan,footer .big{color:var(--c)}
-@supports (color:color-mix(in srgb,red,red)){h2 .titan,footer .big{background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 20%));-webkit-background-clip:text;background-clip:text;color:transparent}}
+h2 .titan{color:var(--c)}
+@supports (color:color-mix(in srgb,red,red)){h2 .titan{background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c),#000 20%));-webkit-background-clip:text;background-clip:text;color:transparent}}
 #shop h2 .titan{--c:var(--p)}
 #insta h2 .titan{--c:var(--gr)}
 #marques h2 .titan{background:none;color:var(--y)}
@@ -168,8 +168,7 @@ h2 .titan,footer .big{color:var(--c)}
 .box.blue .btn{background:#fff;color:var(--ink);align-self:flex-start}
 
 footer{padding:40px 0 32px;border-top:1px solid var(--line);overflow-x:clip}
-footer .big{font-size:clamp(90px,23vw,370px);line-height:.85;text-align:center;--c:var(--o)}
-footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px;margin-top:28px}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px}
 
 /* reveal on scroll (hidden only when the script is there to reveal it) */
 .js .rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -360,8 +359,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
   </section>
 
   <footer class="solid"><div class="wrap">
-    <div class="big titan">alchimi</div>
-    <div class="row"><span>© 2026 Alchimi Deauville — La mode autrement.</span><span>Maquette de démonstration</span></div>
+    <div class="row"><span>© 2026 Alchimi Deauville — La mode autrement.</span><span>35 rue Olliffe, 14800 Deauville · 7j/7, 10h – 19h</span></div>
   </div></footer>
 </main>
 <div class="tabbar" role="navigation" aria-label="Navigation mobile"><a href="#vitrine">Collections</a><a href="#shop">Shop</a><a href="#marques">Marques</a><a href="#boutique">Boutique</a></div>
