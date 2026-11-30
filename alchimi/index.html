@@ -254,8 +254,11 @@ nav .cta{font-weight:700;transition:transform .2s,background .2s}
 nav .cta:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4))}
 nav .cta:active{transform:scale(.96)}
 .tabbar a{color:var(--ink)!important}
-.go{color:var(--ink);text-shadow:none;position:relative;z-index:2}
-.go:hover{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));box-shadow:inset 0 1px 0 #fff,0 16px 40px -12px rgba(20,20,40,.3)}
+.go{color:var(--ink);text-shadow:none;position:relative;z-index:2;
+  background:linear-gradient(135deg,rgba(150,180,255,.26),rgba(90,130,255,.08));
+  border:1px solid rgba(200,215,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(160,190,255,.35),0 12px 34px -14px rgba(40,80,220,.35)}
+.go:hover{background:linear-gradient(135deg,rgba(150,180,255,.38),rgba(90,130,255,.14));box-shadow:inset 0 1px 0 #fff,0 16px 40px -12px rgba(40,80,220,.45)}
 .tabbar a:active{background:rgba(255,255,255,.55)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav .cta,.tabbar{background:rgba(255,255,255,.92)}}
 </style>
