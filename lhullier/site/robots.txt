@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# À CONFIRMER : remplacer par le domaine définitif
+Sitemap: https://lhullier-construction.netlify.app/sitemap.xml

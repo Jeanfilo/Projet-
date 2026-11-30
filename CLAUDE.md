@@ -40,8 +40,21 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Ne pas publier le site en artefact (il porte le nom et le logo d'un vrai commerce). Fiche projet en artefact :
   https://claude.ai/artifact/QMXSTAMTfMvuycLobkTyrc
 
-### Reste à faire
+### Reste à faire (Alchimi)
 - Photos du shop (8, portrait 3:4) à recevoir puis intégrer en base64 dans le fichier unique.
 - Catégorie Enfant présente dans Collections alors qu'aucun article enfant au shop : à confirmer.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
+
+## Site LHULLIER CONSTRUCTION (`lhullier/`)
+
+Maquette commerciale (1re version) d'un site vitrine pour une entreprise de construction / maçonnerie / rénovation,
+Calvados, secteur Côte Fleurie - Deauville. Aucune info vérifiée : tout ce qui n'est pas confirmé est marqué « à confirmer ».
+
+- Tech : HTML/CSS/JS sans dépendance (même approche qu'Alchimi), prêt Netlify. `lhullier/site/` = dossier à publier.
+- Formulaire devis 4 étapes → Netlify Forms (`data-netlify`), ou autre service via `data-endpoint`. Mode démo en local / fichier unique.
+- Palette : ardoise #263746, blanc cassé #F7F7F4, béton #D9DEDF, cuivre #B77A50 (accent discret), anthracite #20262B. Polices Manrope + Inter.
+- Photos : Unsplash (illustrations, étiquetées « Illustration ») ; images « avant » du comparateur générées par IA (Treg, Gemini).
+- Après modif : `python3 tools/build-preview.py` (refait `envoi/Lhullier-Construction.html` + zip), puis `node tools/check.js` (serveur sur 8765).
+- Photos : déposer dans `photos-sources/` puis `python3 tools/optimiser-images.py`.
+- Ne pas publier en artefact (nom d'une vraie entreprise). Infos à obtenir du dirigeant : voir `lhullier/README.md`.
