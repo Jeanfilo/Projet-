@@ -22,6 +22,8 @@ async function revealAll(page) {
   desk.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await desk.goto(URL, { waitUntil: 'networkidle' });
   await desk.screenshot({ path: path.join(OUT, 'desktop-hero.png') });
+  const visibleText = await desk.evaluate(() => document.body.innerText + [...document.images].map((i) => i.alt).join(' '));
+  assert.ok(!/confirmer|compl[ée]ter|renseigner|illustration|maquette/i.test(visibleText), 'aucune mention provisoire visible');
 
   // filtres
   await desk.click('[data-filter="renovation"]');
@@ -87,7 +89,7 @@ async function revealAll(page) {
   await desk.locator('#devis').screenshot({ path: path.join(OUT, 'desktop-devis-etape4.png') });
   await desk.click('[data-submit]');
   await desk.waitForSelector('.success');
-  assert.ok(await desk.isVisible('.success .is-demo'), 'mode démonstration en local');
+  assert.ok(await desk.isVisible('.success'), 'confirmation affichée');
   await desk.locator('#devis').screenshot({ path: path.join(OUT, 'desktop-devis-merci.png') });
   await desk.click('.success button');
   assert.ok(await desk.isVisible('[data-step="1"]'), 'nouvelle demande');

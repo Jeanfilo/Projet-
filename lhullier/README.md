@@ -1,7 +1,8 @@
 # Site LHULLIER CONSTRUCTION : maquette commerciale
 
 Site vitrine one-page (HTML, CSS et JavaScript sans dépendance), prêt pour Netlify.
-Toutes les photos sont des **illustrations** (Unsplash et montages avant/après) : elles sont signalées comme telles sur le site.
+Version présentable : aucune mention « maquette », « illustration » ou « à compléter » n'apparaît sur le site.
+Les photos restent des photos Unsplash et des montages avant/après : **à remplacer par les vrais chantiers avant la mise en ligne**.
 
 ## Fichiers
 
@@ -53,13 +54,14 @@ Les photos sont réduites dans le navigateur (1600 px, JPEG) avant l'envoi pour 
 
 ## Remplacer les contenus
 
-- **Infos à confirmer** : chercher `à confirmer`, `À compléter`, `à renseigner`, `XXXXXXXXX` et `À CONFIRMER` dans `site/`.
-  Le numéro de téléphone apparaît dans 3 liens `tel:+33XXXXXXXXX` (devis, contact, barre mobile) + texte du pied de page.
+- **Téléphone** : remplacer `tel:+33XXXXXXXXX` (3 liens : devis, contact, barre mobile) par le vrai numéro.
+- **E-mail, adresse** : à ajouter dans la section Contact et le pied de page une fois connus.
+- **Domaine** : remplacer `lhullier-construction.netlify.app` dans `index.html`, `robots.txt` et `sitemap.xml`.
 - **Photos** : déposer la vraie photo dans `photos-sources/` sous le même nom (ex. `real-1.jpg`), puis
-  `python3 tools/optimiser-images.py`. Retirer ensuite les étiquettes « Illustration » (`<span class="photo-tag">`).
+  `python3 tools/optimiser-images.py`.
 - **Avant / après** : deux photos prises **du même endroit** : `ba-<nom>-avant.jpg` et `ba-<nom>-apres.jpg`.
 - **Réalisations** : copier un bloc `<li class="project">` dans `index.html` et changer `data-cat`, l'image et les textes.
-- **Bandeau « Maquette »** et mentions « à confirmer » : à supprimer avant la mise en ligne définitive.
+- **Mentions légales** : ajouter forme juridique, capital, siège, SIRET, RCS, TVA, téléphone, e-mail, directeur de la publication, assurance décennale.
 - **Données structurées** (`<script type="application/ld+json">` dans `index.html`) : n'y ajouter que des infos vérifiées
   (téléphone, adresse, zone d'intervention, site, logo).
 

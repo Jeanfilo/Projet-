@@ -49,12 +49,14 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 ## Site LHULLIER CONSTRUCTION (`lhullier/`)
 
 Maquette commerciale (1re version) d'un site vitrine pour une entreprise de construction / maçonnerie / rénovation,
-Calvados, secteur Côte Fleurie - Deauville. Aucune info vérifiée : tout ce qui n'est pas confirmé est marqué « à confirmer ».
+Calvados, secteur Côte Fleurie - Deauville. Aucune info vérifiée, mais l'utilisateur veut une version présentable :
+pas de mention « maquette / illustration / à compléter / IA » sur le site (choix validé). On n'invente pas de chiffres ni de coordonnées :
+ce qui est inconnu est simplement absent. Liste des infos à obtenir : `lhullier/README.md`.
 
 - Tech : HTML/CSS/JS sans dépendance (même approche qu'Alchimi), prêt Netlify. `lhullier/site/` = dossier à publier.
 - Formulaire devis 4 étapes → Netlify Forms (`data-netlify`), ou autre service via `data-endpoint`. Mode démo en local / fichier unique.
 - Palette : ardoise #263746, blanc cassé #F7F7F4, béton #D9DEDF, cuivre #B77A50 (accent discret), anthracite #20262B. Polices Manrope + Inter.
-- Photos : Unsplash (illustrations, étiquetées « Illustration ») ; images « avant » du comparateur générées par IA (Treg, Gemini).
+- Photos : Unsplash + images « avant » du comparateur générées par IA (Treg, Gemini). À remplacer par de vrais chantiers avant mise en ligne.
 - Après modif : `python3 tools/build-preview.py` (refait `envoi/Lhullier-Construction.html` + zip), puis `node tools/check.js` (serveur sur 8765).
 - Photos : déposer dans `photos-sources/` puis `python3 tools/optimiser-images.py`.
 - Ne pas publier en artefact (nom d'une vraie entreprise). Infos à obtenir du dirigeant : voir `lhullier/README.md`.

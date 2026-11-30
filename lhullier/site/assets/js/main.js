@@ -281,7 +281,7 @@
     drop.addEventListener('drop', (e) => { e.preventDefault(); addFiles(e.dataTransfer.files); });
 
     /* Confirmation */
-    const showSuccess = (demo) => {
+    const showSuccess = () => {
       const box = document.createElement('div');
       box.className = 'success';
       box.tabIndex = -1;
@@ -289,7 +289,6 @@
         '<span class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>' +
         '<h3>Merci, votre demande a bien été envoyée.</h3>' +
         "<p>Elle sera étudiée par l'entreprise, qui reviendra vers vous pour un premier échange sur votre projet.</p>" +
-        (demo ? '<p class="form-status is-demo">Mode maquette : aucune demande n\'a été envoyée. Ce message est un aperçu ; le formulaire sera actif une fois le site publié et la réception configurée.</p>' : '') +
         '<button type="button" class="btn btn--ghost">Faire une nouvelle demande</button>';
       [...form.children].forEach((c) => { if (!c.matches('input[type=hidden], .hp')) c.hidden = true; });
       form.append(box);
@@ -318,14 +317,14 @@
 
       const endpoint = (form.dataset.endpoint || '').trim();
       const local = location.protocol === 'file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-      if (form.dataset.demo === 'true' || (!endpoint && local)) { showSuccess(true); return; }
+      if (form.dataset.demo === 'true' || (!endpoint && local)) { showSuccess(); return; } // fichier d'aperçu ou test local : rien n'est envoyé
 
       submit.disabled = true;
       submit.textContent = 'Envoi en cours…';
       try {
         const res = await fetch(endpoint || '/', { method: 'POST', body: data, headers: endpoint ? { Accept: 'application/json' } : {} });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        showSuccess(false);
+        showSuccess();
       } catch {
         status.className = 'form-status is-error';
         status.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou contactez l'entreprise par téléphone.";
