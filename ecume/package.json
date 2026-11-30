@@ -1,0 +1,6 @@
+{
+  "name": "ecume-site",
+  "private": true,
+  "description": "Outils de test du site ÉCUME (le site lui-même n'a pas besoin de npm).",
+  "devDependencies": { "three": "0.160.0" }
+}

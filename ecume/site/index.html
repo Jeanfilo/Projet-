@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ÉCUME | Maison &amp; mobilier à Deauville</title>
+  <meta name="description" content="ÉCUME, maison de mobilier et d'objets à Deauville : canapés, fauteuils, tables, luminaires. Configurez le fauteuil Écume en 3D et prenez rendez-vous au showroom.">
+  <meta name="theme-color" content="#f7f3ec">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em data-cursor-label></em></span></div>
+
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="logo" href="#accueil" aria-label="ÉCUME, retour à l'accueil" data-magnetic>
+        <span class="logo__word">ÉCUME</span>
+        <span class="logo__sub">Maison · Deauville</span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Navigation principale" data-menu>
+        <ul class="nav__list">
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#atelier">Atelier 3D</a></li>
+          <li><a href="#selection">Sélection</a></li>
+          <li><a href="#inspirations">Inspirations</a></li>
+          <li><a href="#showroom">Showroom</a></li>
+        </ul>
+        <a class="btn btn--dark nav__cta" href="#rendez-vous">Prendre rendez-vous</a>
+      </nav>
+      <a class="wish" href="#selection" aria-label="Ma sélection : 0 pièce" data-wish-link data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg>
+        <span class="wish__count" data-wish-count>0</span>
+      </a>
+      <a class="btn btn--dark header__cta" href="#rendez-vous" data-magnetic>Prendre rendez-vous</a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ACCUEIL + FAUTEUIL 3D -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title" data-hero>
+      <span class="hero__bgword" aria-hidden="true" data-depth="0.6">écume</span>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Maison &amp; mobilier — Deauville</p>
+          <h1 id="hero-title" class="hero__title" data-split>L'art de vivre deauvillais, <em>pièce par pièce.</em></h1>
+          <p class="hero__lead">Mobilier, luminaires et objets choisis pour les maisons de la Côte Fleurie. Des matières douces, des lignes simples, faites pour durer.</p>
+          <div class="hero__actions">
+            <a class="btn btn--dark" href="#collections" data-magnetic>Découvrir les collections</a>
+            <a class="btn btn--ghost" href="#atelier" data-magnetic>Configurer le fauteuil</a>
+          </div>
+        </div>
+
+        <section class="hero__stage" id="atelier" aria-labelledby="atelier-title">
+          <div class="stage" data-scene data-cursor="drag" data-cursor-text="Tourner">
+            <img class="stage__fallback" src="assets/img/prod-fauteuil-soleil.webp" width="900" height="794" alt="Fauteuil en tissu dans un salon lumineux">
+            <span class="stage__hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 12H3m0 0 3-3m-3 3 3 3M16 12h5m0 0-3-3m3 3-3 3"/></svg>Glissez pour faire pivoter</span>
+          </div>
+          <div class="config">
+            <div class="config__head">
+              <div>
+                <h2 id="atelier-title" class="config__name">Fauteuil Écume</h2>
+                <p class="config__fabric" data-fabric-name>Velours vert sauge · pieds chêne</p>
+              </div>
+              <p class="config__price">1 290 €</p>
+            </div>
+            <div class="config__row" role="group" aria-label="Tissu">
+              <span class="config__label">Tissu</span>
+              <button type="button" class="swatch is-active" style="--c:#3e5f52" data-fabric="#3e5f52" data-name="Velours vert sauge" aria-pressed="true"><span class="sr-only">Velours vert sauge</span></button>
+              <button type="button" class="swatch" style="--c:#e9e1d3" data-fabric="#e2d8c6" data-name="Bouclette écume" aria-pressed="false"><span class="sr-only">Bouclette écume</span></button>
+              <button type="button" class="swatch" style="--c:#b85c38" data-fabric="#a9512f" data-name="Velours terracotta" aria-pressed="false"><span class="sr-only">Velours terracotta</span></button>
+              <button type="button" class="swatch" style="--c:#2b3a4a" data-fabric="#26364a" data-name="Lin bleu marine" aria-pressed="false"><span class="sr-only">Lin bleu marine</span></button>
+              <button type="button" class="swatch" style="--c:#c8a46a" data-fabric="#b8924f" data-name="Velours moutarde" aria-pressed="false"><span class="sr-only">Velours moutarde</span></button>
+            </div>
+            <div class="config__row" role="group" aria-label="Pieds">
+              <span class="config__label">Pieds</span>
+              <button type="button" class="swatch swatch--wood is-active" style="--c:#c49a6c" data-wood="#b98a5e" data-name="chêne" aria-pressed="true"><span class="sr-only">Chêne</span></button>
+              <button type="button" class="swatch swatch--wood" style="--c:#6b4430" data-wood="#5e3a26" data-name="noyer" aria-pressed="false"><span class="sr-only">Noyer</span></button>
+              <button type="button" class="swatch swatch--wood" style="--c:#232323" data-wood="#1f1f1f" data-name="noir" aria-pressed="false"><span class="sr-only">Noir</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- BANDEAU DÉFILANT -->
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee__track">
+        <span>Mobilier</span><span>Luminaires</span><span>Textiles</span><span>Art de la table</span><span>Objets</span><span>Sur-mesure</span>
+        <span>Mobilier</span><span>Luminaires</span><span>Textiles</span><span>Art de la table</span><span>Objets</span><span>Sur-mesure</span>
+      </div>
+    </div>
+
+    <!-- COLLECTIONS -->
+    <section class="section" id="collections" aria-labelledby="collections-title">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow">Collections</p>
+          <h2 id="collections-title" class="h2">Chaque pièce de la maison, <em>une atmosphère.</em></h2>
+        </div>
+        <div class="collections">
+          <a class="collection reveal" href="#selection" data-tilt data-cursor-text="Voir">
+            <img src="assets/img/col-salon.webp" width="1000" height="733" loading="lazy" alt="Salon clair aux tons sable avec miroirs ronds en rotin">
+            <span class="collection__glare" aria-hidden="true"></span>
+            <span class="collection__info"><span class="collection__num">01</span><span class="collection__title">Salon</span><span class="collection__meta">Canapés, fauteuils, tables basses</span></span>
+          </a>
+          <a class="collection reveal" href="#selection" data-tilt data-cursor-text="Voir">
+            <img src="assets/img/col-salle-a-manger.webp" width="1000" height="563" loading="lazy" alt="Salle à manger avec chaises en velours vert">
+            <span class="collection__glare" aria-hidden="true"></span>
+            <span class="collection__info"><span class="collection__num">02</span><span class="collection__title">Salle à manger</span><span class="collection__meta">Tables, chaises, buffets</span></span>
+          </a>
+          <a class="collection reveal" href="#selection" data-tilt data-cursor-text="Voir">
+            <img src="assets/img/col-chambre.webp" width="1000" height="1000" loading="lazy" alt="Chambre élégante aux tons gris et linge clair">
+            <span class="collection__glare" aria-hidden="true"></span>
+            <span class="collection__info"><span class="collection__num">03</span><span class="collection__title">Chambre</span><span class="collection__meta">Lits, chevets, linge de maison</span></span>
+          </a>
+          <a class="collection reveal" href="#selection" data-tilt data-cursor-text="Voir">
+            <img src="assets/img/col-luminaires.webp" width="1000" height="1000" loading="lazy" alt="Suspensions en rotin au-dessus d'un salon">
+            <span class="collection__glare" aria-hidden="true"></span>
+            <span class="collection__info"><span class="collection__num">04</span><span class="collection__title">Luminaires &amp; objets</span><span class="collection__meta">Suspensions, lampes, céramiques</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SÉLECTION -->
+    <section class="section section--sand" id="selection" aria-labelledby="selection-title">
+      <div class="container">
+        <div class="head head--split reveal">
+          <div>
+            <p class="eyebrow">La sélection</p>
+            <h2 id="selection-title" class="h2">Nos pièces <em>du moment.</em></h2>
+          </div>
+          <p class="lead">Touchez le cœur pour garder une pièce dans votre sélection, puis venez la découvrir au showroom.</p>
+        </div>
+        <ul class="products">
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-canape-planches.webp" width="900" height="600" loading="lazy" alt="Canapé trois places en velours vert sur pieds en bois"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter le canapé Planches à ma sélection" data-wish="planches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Canapé Planches</h3><p class="product__mat">Velours, 3 places, hêtre massif</p><p class="product__price">2 490 €</p></div>
+          </li>
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-fauteuil-soleil.webp" width="900" height="794" loading="lazy" alt="Fauteuil jaune moutarde à côté d'une lampe dorée"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter le fauteuil Soleil à ma sélection" data-wish="soleil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Fauteuil Soleil</h3><p class="product__mat">Tissu chiné, pieds chêne</p><p class="product__price">890 €</p></div>
+          </li>
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-chaise-mouette.webp" width="900" height="1125" loading="lazy" alt="Chaise en tissu gris et piètement en bois clair"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter la chaise Mouette à ma sélection" data-wish="mouette"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Chaise Mouette</h3><p class="product__mat">Lin gris perle, frêne naturel</p><p class="product__price">320 €</p></div>
+          </li>
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-canape-terracotta.webp" width="900" height="900" loading="lazy" alt="Canapé terracotta avec coussin rose"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter le canapé Marée à ma sélection" data-wish="maree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Canapé Marée</h3><p class="product__mat">Tissu terracotta, 2 places</p><p class="product__price">1 790 €</p></div>
+          </li>
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-suspension-phare.webp" width="900" height="600" loading="lazy" alt="Suspension en métal gris clair sur fond bleu canard"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter la suspension Phare à ma sélection" data-wish="phare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Suspension Phare</h3><p class="product__mat">Métal laqué, Ø 38 cm</p><p class="product__price">240 €</p></div>
+          </li>
+          <li class="product reveal" data-tilt="soft">
+            <div class="product__media" data-cursor-text="Voir"><img src="assets/img/prod-canape-cognac.webp" width="900" height="600" loading="lazy" alt="Canapé en cuir cognac à trois coussins"></div>
+            <button type="button" class="heart" aria-pressed="false" aria-label="Ajouter le canapé Cognac à ma sélection" data-wish="cognac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.1 4c2 0 3.5 1.1 4.9 2.9C13.4 5.1 14.9 4 16.9 4c3.3 0 5.5 3.3 4.3 6.7C19.5 15.4 12 20 12 20z"/></svg></button>
+            <div class="product__info"><h3 class="product__name">Canapé Cognac</h3><p class="product__mat">Cuir pleine fleur, 3 places</p><p class="product__price">3 190 €</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- L'ESPRIT -->
+    <section class="section" id="showroom" aria-labelledby="esprit-title">
+      <div class="container esprit">
+        <div class="esprit__media reveal" data-parallax>
+          <img src="assets/img/esprit.webp" width="1600" height="1600" loading="lazy" alt="Salon au mur vert, buffet en rotin et plantes">
+        </div>
+        <div class="esprit__text reveal">
+          <p class="eyebrow">L'esprit Écume</p>
+          <h2 id="esprit-title" class="h2">Une maison de bord de mer, <em>en ville.</em></h2>
+          <p>Notre showroom de Deauville se visite comme un appartement : chaque pièce est mise en scène, chaque matière se touche. Nous y recevons sur rendez-vous pour imaginer avec vous l'aménagement de votre maison ou de votre résidence secondaire.</p>
+          <ul class="esprit__list">
+            <li><strong>Livraison et installation</strong><span>Sur toute la Côte Fleurie, par notre équipe.</span></li>
+            <li><strong>Conseil déco</strong><span>Une visite chez vous pour composer chaque pièce.</span></li>
+            <li><strong>Sur-mesure</strong><span>Dimensions, tissus et finitions à la demande.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSPIRATIONS -->
+    <section class="section section--ink" id="inspirations" aria-labelledby="insp-title">
+      <div class="container head head--split reveal">
+        <div>
+          <p class="eyebrow eyebrow--light">Inspirations</p>
+          <h2 id="insp-title" class="h2">Des intérieurs <em>à vivre.</em></h2>
+        </div>
+        <p class="lead">Faites glisser pour parcourir nos ambiances préférées.</p>
+      </div>
+      <div class="gallery" data-drag-scroll data-cursor="drag" data-cursor-text="Glisser" tabindex="0" aria-label="Galerie d'inspirations, défilement horizontal">
+        <figure class="shot"><img src="assets/img/insp-1.webp" width="1100" height="580" loading="lazy" alt="Salon chaleureux avec lampadaire arc et table basse en bois"><figcaption>Salon sable &amp; cognac</figcaption></figure>
+        <figure class="shot shot--tall"><img src="assets/img/insp-6.webp" width="1100" height="1650" loading="lazy" alt="Canapé gris, plaid et guéridon en bois"><figcaption>Coin lecture</figcaption></figure>
+        <figure class="shot"><img src="assets/img/insp-2.webp" width="1100" height="825" loading="lazy" alt="Salon lumineux avec plantes et cadres photo"><figcaption>Lumière du nord</figcaption></figure>
+        <figure class="shot"><img src="assets/img/insp-4.webp" width="1100" height="580" loading="lazy" alt="Salle à manger avec chaises moutarde et papier peint bleu"><figcaption>Déjeuner du dimanche</figcaption></figure>
+        <figure class="shot"><img src="assets/img/insp-3.webp" width="1100" height="619" loading="lazy" alt="Salon aux tons beiges et pouf tricoté"><figcaption>Douceur beige</figcaption></figure>
+        <figure class="shot"><img src="assets/img/insp-5.webp" width="1100" height="734" loading="lazy" alt="Salon bohème avec canapé cognac et fauteuils roses"><figcaption>Esprit bohème</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- RENDEZ-VOUS -->
+    <section class="section" id="rendez-vous" aria-labelledby="rdv-title">
+      <div class="container rdv">
+        <div class="rdv__text reveal">
+          <p class="eyebrow">Showroom</p>
+          <h2 id="rdv-title" class="h2">Venez <em>toucher les matières.</em></h2>
+          <p>Choisissez un créneau : nous préparons les pièces de votre sélection avant votre venue.</p>
+          <dl class="rdv__info">
+            <div><dt>Adresse</dt><dd>Deauville, Côte Fleurie</dd></div>
+            <div><dt>Horaires</dt><dd>Du mardi au samedi, 10 h – 19 h</dd></div>
+          </dl>
+        </div>
+        <form class="rdv__form reveal" novalidate data-form>
+          <div class="field"><input id="f-nom" name="nom" type="text" autocomplete="name" placeholder=" " required><label for="f-nom">Nom et prénom</label></div>
+          <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail</label></div>
+          <div class="field"><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" "><label for="f-tel">Téléphone (facultatif)</label></div>
+          <div class="field"><input id="f-date" name="date" type="date" required><label for="f-date" class="is-fixed">Date souhaitée</label></div>
+          <div class="field field--full"><textarea id="f-msg" name="message" rows="4" placeholder=" "></textarea><label for="f-msg">Votre projet (pièces, dimensions, envies…)</label></div>
+          <p class="rdv__wish" data-form-wish hidden></p>
+          <button type="submit" class="btn btn--dark btn--full" data-magnetic>Demander un rendez-vous</button>
+          <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__word" aria-hidden="true">ÉCUME</p>
+      <div class="footer__cols">
+        <p>Maison &amp; mobilier<br>Deauville, Côte Fleurie</p>
+        <nav aria-label="Pied de page"><a href="#collections">Collections</a><a href="#atelier">Atelier 3D</a><a href="#selection">Sélection</a><a href="#rendez-vous">Rendez-vous</a></nav>
+      </div>
+      <p class="footer__note">© <span data-year>2026</span> ÉCUME · Marque fictive, site de démonstration.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module">
+/* ÉCUME — fauteuil 3D configurable (Three.js). Le site reste complet si ce module ne charge pas. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.querySelector('[data-scene]');
+if (host) {
+  try { init(host); } catch (e) { console.warn('3D indisponible', e); }
+}
+
+function init(host) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  host.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+  const camBase = new THREE.Vector3(0, 1.75, 6.6);
+  const lookAt = new THREE.Vector3(0.15, 0.62, 0);
+
+  // Lumières : soleil chaud de fin de journée + fond doux
+  const sun = new THREE.DirectionalLight(0xfff1de, 2.2);
+  sun.position.set(2.2, 8, 4.5); // soleil haut : ombre courte, posée sous le fauteuil
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 6;
+  sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 15 });
+  scene.add(sun, new THREE.HemisphereLight(0xfff6ea, 0xcbb89e, 0.55));
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.13 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Matières
+  const weave = weaveTexture();
+  const fabric = new THREE.MeshPhysicalMaterial({
+    color: 0x3e5f52, roughness: 0.88, sheen: 1, sheenRoughness: 0.55, sheenColor: 0xffffff,
+    bumpMap: weave, bumpScale: 0.6, envMapIntensity: 0.55,
+  });
+  const accent = new THREE.MeshPhysicalMaterial({ color: 0xe9dfcf, roughness: 0.95, sheen: 0.6, sheenColor: 0xffffff, bumpMap: weave, bumpScale: 0.8 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0xb98a5e, roughness: 0.45, metalness: 0.05, envMapIntensity: 0.7 });
+  const stone = new THREE.MeshStandardMaterial({ color: 0xc9b28c, roughness: 0.62, envMapIntensity: 0.6 });
+  const ceramic = new THREE.MeshPhysicalMaterial({ color: 0xb85c38, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+
+  const mesh = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.rotation.set(rx, ry, rz);
+    m.castShadow = m.receiveShadow = true;
+    return m;
+  };
+
+  // Fauteuil Écume
+  const chair = new THREE.Group();
+  chair.add(
+    mesh(new RoundedBoxGeometry(1.9, 0.32, 1.25, 5, 0.12), fabric, 0, 0.42, 0),
+    mesh(new RoundedBoxGeometry(1.42, 0.22, 1.02, 6, 0.1), fabric, 0, 0.68, 0.08),
+    mesh(new RoundedBoxGeometry(1.9, 0.84, 0.28, 6, 0.13), fabric, 0, 0.95, -0.5, -0.12),
+    mesh(new RoundedBoxGeometry(1.34, 0.56, 0.22, 6, 0.1), fabric, 0, 1.0, -0.3, -0.2),
+    mesh(new RoundedBoxGeometry(0.26, 0.44, 1.25, 5, 0.12), fabric, -0.82, 0.76, 0),
+    mesh(new RoundedBoxGeometry(0.26, 0.44, 1.25, 5, 0.12), fabric, 0.82, 0.76, 0),
+    mesh(new RoundedBoxGeometry(0.52, 0.4, 0.15, 5, 0.07), accent, 0.42, 0.98, -0.1, -0.28, -0.32, 0.14),
+  );
+  const legGeo = new THREE.CylinderGeometry(0.036, 0.022, 0.3, 20);
+  for (const [x, z] of [[-0.8, 0.48], [0.8, 0.48], [-0.8, -0.48], [0.8, -0.48]]) {
+    chair.add(mesh(legGeo, wood, x, 0.14, z, z > 0 ? 0.14 : -0.14, 0, x > 0 ? -0.14 : 0.14));
+  }
+
+  // Guéridon en travertin et vase
+  const table = new THREE.Group();
+  table.add(
+    mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.06, 64), stone, 0, 0.56, 0),
+    mesh(new THREE.CylinderGeometry(0.11, 0.15, 0.5, 40), stone, 0, 0.28, 0),
+    mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.04, 48), stone, 0, 0.02, 0),
+  );
+  const profile = [[0, 0], [0.09, 0], [0.13, 0.06], [0.14, 0.16], [0.1, 0.27], [0.055, 0.33], [0.06, 0.38], [0.07, 0.4]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  table.add(mesh(new THREE.LatheGeometry(profile, 48), ceramic, 0.05, 0.59, -0.04));
+  table.position.set(1.72, 0, 0.15);
+
+  const model = new THREE.Group();
+  model.add(chair, table);
+  model.position.x = -0.35;
+  scene.add(model);
+
+  // Taille et rendu à la demande
+  let visible = true;
+  const resize = () => {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    // recule la caméra sur écran étroit pour garder le fauteuil entier
+    camera.position.copy(camBase).multiplyScalar(w / h < 1 ? 1.35 : 1);
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(host);
+  resize();
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(host);
+
+  // Interaction : glisser pour tourner (souris et doigt), parallaxe à la souris
+  let rotY = -0.55, rotTarget = 0.35, velocity = 0, lastInput = -10;
+  const parallax = { x: 0, y: 0, tx: 0, ty: 0 };
+  let drag = null;
+  host.addEventListener('pointerdown', (e) => {
+    drag = { x: e.clientX, y: e.clientY, active: e.pointerType === 'mouse', last: e.clientX };
+    host.setPointerCapture(e.pointerId);
+    lastInput = performance.now() / 1000;
+  });
+  host.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    // au doigt : on attend un geste horizontal pour laisser défiler la page
+    if (!drag.active && Math.abs(e.clientX - drag.x) > 8 && Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) drag.active = true;
+    if (!drag.active) return;
+    host.classList.add('is-dragging');
+    const dx = e.clientX - drag.last;
+    drag.last = e.clientX;
+    rotTarget += dx * 0.009;
+    velocity = dx * 0.009;
+    lastInput = performance.now() / 1000;
+  });
+  const end = () => { drag = null; host.classList.remove('is-dragging'); };
+  host.addEventListener('pointerup', end);
+  host.addEventListener('pointercancel', end);
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    parallax.tx = (e.clientX / innerWidth - 0.5) * 2;
+    parallax.ty = (e.clientY / innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  // Configurateur : tissu et finition des pieds
+  const colorTo = (mat, hex) => { mat.userData.from = mat.color.clone(); mat.userData.to = new THREE.Color(hex); mat.userData.t = 0; };
+  let bounce = 1;
+  document.querySelectorAll('[data-fabric]').forEach((b) => b.addEventListener('click', () => { colorTo(fabric, b.dataset.fabric); bounce = 0; }));
+  document.querySelectorAll('[data-wood]').forEach((b) => b.addEventListener('click', () => { colorTo(wood, b.dataset.wood); bounce = 0; }));
+
+  // Boucle d'animation
+  const clock = new THREE.Clock();
+  let intro = reduce ? 1 : 0;
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!visible || document.hidden) return;
+    const now = clock.elapsedTime;
+
+    intro = Math.min(1, intro + dt / 1.6);
+    const ease = 1 - Math.pow(1 - intro, 3);
+
+    if (!drag) {
+      rotTarget += velocity;
+      velocity *= 0.92; // inertie après un lancer
+      if (!reduce && now - lastInput > 2.5) rotTarget += dt * 0.18; // rotation lente au repos
+    }
+    rotY += (rotTarget - rotY) * Math.min(1, dt * 6);
+    model.rotation.y = rotY;
+    model.position.y = (1 - ease) * -0.35;
+    bounce = Math.min(1, bounce + dt * 2.2);
+    const s = (0.92 + 0.08 * ease) * (1 + Math.sin(bounce * Math.PI) * 0.025);
+    model.scale.setScalar(s);
+
+    parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * 3);
+    parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * 3);
+    camera.position.x = camBase.x * (camera.position.z / camBase.z) + parallax.x * 0.35;
+    camera.position.y = camBase.y * (camera.position.z / camBase.z) - parallax.y * 0.2;
+    camera.lookAt(lookAt);
+
+    for (const mat of [fabric, wood]) {
+      const u = mat.userData;
+      if (u.to && u.t < 1) { u.t = Math.min(1, u.t + dt * 2.5); mat.color.lerpColors(u.from, u.to, u.t * u.t * (3 - 2 * u.t)); }
+    }
+    renderer.render(scene, camera);
+  });
+
+  document.documentElement.classList.add('has-3d');
+  host.dataset.ready = 'true';
+}
+
+// Texture de tissage générée (aucune image à charger)
+function weaveTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const img = g.createImageData(128, 128);
+  for (let y = 0; y < 128; y++) {
+    for (let x = 0; x < 128; x++) {
+      const v = 128 + 60 * Math.sin(x * 1.6) * Math.sin(y * 1.6) + (Math.random() - 0.5) * 70;
+      const i = (y * 128 + x) * 4;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(6, 6);
+  return t;
+}
+  </script>
+</body>
+</html>

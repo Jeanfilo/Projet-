@@ -63,3 +63,12 @@ ce qui est inconnu est simplement absent. Liste des infos à obtenir : `lhullier
 - Infos réelles intégrées : tél. 07 72 77 69 98 / 02 31 91 40 33, lhullier.construction@gmail.com, 51 av. de la République 14800 Deauville,
   siège Hotot-en-Auge, SAS SIREN 842 037 806, créée 2018, 10-19 salariés, métiers maçons/carreleurs/plaquistes, rénovation et taille de pierre.
 - Logo réel : bouclier « L C » (redessiné en SVG cuivre). Prestations : Construction et maçonnerie, Rénovation et taille de pierre, Carrelage, Plâtrerie.
+
+## Maquette ÉCUME (`ecume/`) : boutique meubles & déco, marque fictive
+
+Demande : refaire chokdeauville.com en mieux avec 3D + animations souris/toucher. Chok Deauville présente des signes de
+fausse boutique (59 meubles tous entre 81 et 115 €, annonces copiées de sites US, aucun SIREN). L'utilisateur a choisi
+de faire la démo sous une marque fictive : ne rien reprendre de Chok. Footer : « Marque fictive, site de démonstration ».
+- Fauteuil 3D procédural (Three.js 0.160.0 via jsDelivr, module inline dans index.html pour marcher en double-clic) + configurateur tissu/pieds.
+- Palette : ivoire #f7f3ec, sable #ece3d4, encre #1c2630, terracotta #b85c38. Polices Fraunces (titres) + Inter.
+- Après modif : `python3 tools/build.py` (fichier unique + zip du dossier site), `node tools/check.js` (serveur sur 8766, `npm install` avant).
