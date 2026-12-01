@@ -72,3 +72,12 @@ de faire la démo sous une marque fictive : ne rien reprendre de Chok. Footer : 
 - Fauteuil 3D procédural (Three.js 0.160.0 via jsDelivr, module inline dans index.html pour marcher en double-clic) + configurateur tissu/pieds.
 - Palette : ivoire #f7f3ec, sable #ece3d4, encre #1c2630, terracotta #b85c38. Polices Fraunces (titres) + Inter.
 - Après modif : `python3 tools/build.py` (fichier unique + zip du dossier site), `node tools/check.js` (serveur sur 8766, `npm install` avant).
+
+## Maquette L'Optique des Planches (`optique/`) : opticienne réelle, Deauville
+
+Laurène, opticienne indépendante, 174 av. de la République 14800 Deauville, 02 31 81 61 94, optiquedesplanches@gmail.com,
+Insta @optiquedesplanchesdeauville. Demande : site « grand magasin de lunettes », choisir sa paire parmi les marques, 3D et animations légères.
+- Textes, services, avis, photos de la boutique repris de son site. **Catalogue de 24 montures (marques, prix) inventé** : à valider.
+- Hublot sur la mer + lunettes 3D procédurales (Three.js inline, CDN). Montures du catalogue dessinées en SVG (fonction `glassesSVG`).
+- Palette : ivoire #faf7f2, sable #f1e7d6, encre #16202a, bleu canard #2f6a80, corail #e0693b. Polices Instrument Serif + Jost.
+- Après modif : `python3 tools/build.py`, `node tools/check.js` (serveur sur 8767, `npm install` avant).

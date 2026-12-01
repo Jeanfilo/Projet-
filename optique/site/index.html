@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>L'Optique des Planches | Opticienne à Deauville, lunettes de vue et solaires</title>
+  <meta name="description" content="L'Optique des Planches, opticienne indépendante au 174 avenue de la République à Deauville : montures de créateurs et grandes marques, verres Essilor et Novacel, lentilles, basse vision. Choisissez votre paire et réservez un essayage.">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Optician",
+    "name": "L'Optique des Planches",
+    "telephone": "+33231816194",
+    "email": "optiquedesplanches@gmail.com",
+    "address": { "@type": "PostalAddress", "streetAddress": "174 avenue de la République", "postalCode": "14800", "addressLocality": "Deauville", "addressCountry": "FR" },
+    "sameAs": ["https://www.instagram.com/optiquedesplanchesdeauville/", "https://www.facebook.com/profile.php?id=61561193938139"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#accueil" aria-label="L'Optique des Planches, retour à l'accueil">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><radialGradient id="iris" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#8fc1d3"/><stop offset=".6" stop-color="#2f6a80"/><stop offset="1" stop-color="#16202a"/></radialGradient></defs>
+          <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="24" cy="24" r="10" fill="url(#iris)"/>
+          <circle cx="21" cy="21" r="2.6" fill="#fff" opacity=".85"/>
+        </svg>
+        <span class="brand__text"><strong>L'Optique des Planches</strong><span>Deauville</span></span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Navigation principale" data-menu>
+        <ul class="nav__list">
+          <li><a href="#catalogue">Lunettes</a></li>
+          <li><a href="#univers">Univers</a></li>
+          <li><a href="#verres">Verres</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#boutique">Boutique</a></li>
+        </ul>
+        <a class="btn btn--ink nav__cta" href="#rdv">Prendre rendez-vous</a>
+      </nav>
+      <a class="trial-link" href="#rdv" aria-label="Mon essayage : 0 monture" data-trial-link>
+        <svg viewBox="0 0 32 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><path d="M14 7q2-2 4 0"/></svg>
+        <span class="trial-link__count" data-trial-count>0</span>
+      </a>
+      <a class="btn btn--ink header__cta" href="#rdv">Prendre rendez-vous</a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-burger><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Opticienne indépendante · Deauville</p>
+          <h1 id="hero-title" class="hero__title">Trouvez la paire <em>qui vous ressemble.</em></h1>
+          <p class="hero__lead">Créateurs exclusifs, grandes maisons et conseils sur mesure, à deux pas des Planches. Parcourez les montures, gardez vos coups de cœur, venez les essayer en boutique.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="#catalogue">Choisir ma paire</a>
+            <a class="btn btn--line" href="#rdv">Prendre rendez-vous</a>
+          </div>
+          <p class="hero__sign">Votre vision, <em>ma passion.</em></p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="porthole" data-scene>
+            <img class="porthole__sea" src="assets/img/hublot-mer.webp" width="1200" height="800" alt="" aria-hidden="true">
+            <svg class="porthole__fallback" viewBox="0 0 320 130" aria-hidden="true" data-fallback></svg>
+          </div>
+          <div class="tryon" role="group" aria-label="Personnaliser la monture">
+            <div class="segmented" role="radiogroup" aria-label="Type de verres">
+              <button type="button" role="radio" aria-checked="true" data-lens="optique">Optique</button>
+              <button type="button" role="radio" aria-checked="false" data-lens="solaire">Solaire</button>
+            </div>
+            <div class="dots" role="group" aria-label="Couleur de la monture">
+              <button type="button" class="dot dot--tortoise is-active" aria-pressed="true" data-frame="tortoise" title="Écaille"><span class="sr-only">Écaille</span></button>
+              <button type="button" class="dot" style="--c:#151515" aria-pressed="false" data-frame="#151515" title="Noir"><span class="sr-only">Noir</span></button>
+              <button type="button" class="dot dot--crystal" aria-pressed="false" data-frame="crystal" title="Cristal"><span class="sr-only">Cristal</span></button>
+              <button type="button" class="dot" style="--c:#2f6a80" aria-pressed="false" data-frame="#2f6a80" title="Bleu Planches"><span class="sr-only">Bleu Planches</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUES -->
+    <section class="brands" aria-label="Nos marques">
+      <p class="brands__title">Créateurs &amp; grandes maisons</p>
+      <div class="brands__track" data-brands></div>
+    </section>
+
+    <!-- UNIVERS -->
+    <section class="section" id="univers" aria-labelledby="univers-title">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Univers</p>
+          <h2 id="univers-title" class="h2">Pour toute la famille, <em>même les bébés.</em></h2>
+        </div>
+        <div class="universes">
+          <a class="universe reveal" href="#catalogue" data-go-genre="femme"><img src="assets/img/univers-femme.webp" width="800" height="1067" loading="lazy" alt="Femme souriante portant des lunettes de vue"><span>Femme</span></a>
+          <a class="universe reveal" href="#catalogue" data-go-genre="homme"><img src="assets/img/univers-homme.webp" width="800" height="1067" loading="lazy" alt="Homme portant des lunettes rondes"><span>Homme</span></a>
+          <a class="universe reveal" href="#catalogue" data-go-genre="enfant"><img src="assets/img/univers-enfant.webp" width="461" height="615" loading="lazy" alt="Le coin enfants de la boutique, étagère en forme de cabane"><span>Enfant</span></a>
+          <a class="universe reveal" href="#catalogue" data-go-type="solaire"><img src="assets/img/univers-solaire.webp" width="800" height="1067" loading="lazy" alt="Lunettes de soleil posées face à la mer"><span>Solaire</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section class="section section--sand" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="container">
+        <div class="head head--row">
+          <div>
+            <p class="eyebrow">Lunettes</p>
+            <h2 id="catalogue-title" class="h2">Choisissez <em>votre paire.</em></h2>
+          </div>
+          <p class="lead">Ajoutez jusqu'à 5 montures à votre essayage : elles vous attendront en boutique.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Rechercher une marque ou une forme</span>
+            <input type="search" placeholder="Marque, forme, couleur…" data-search>
+          </label>
+          <div class="chips" role="group" aria-label="Pour qui">
+            <button type="button" class="chip" aria-pressed="true" data-genre="all">Tout</button>
+            <button type="button" class="chip" aria-pressed="false" data-genre="femme">Femme</button>
+            <button type="button" class="chip" aria-pressed="false" data-genre="homme">Homme</button>
+            <button type="button" class="chip" aria-pressed="false" data-genre="enfant">Enfant</button>
+          </div>
+          <button type="button" class="btn btn--line filters-open" aria-controls="filtres" aria-expanded="false" data-filters-open>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            Filtres <span class="filters-open__n" data-filters-n></span>
+          </button>
+        </div>
+
+        <div class="shop">
+          <aside class="filters" id="filtres" aria-label="Filtres" data-filters>
+            <div class="filters__head">
+              <p class="filters__title">Filtres</p>
+              <button type="button" class="filters__close" aria-label="Fermer les filtres" data-filters-close>×</button>
+            </div>
+            <fieldset class="fgroup">
+              <legend>Type</legend>
+              <div class="segmented segmented--full" role="group">
+                <button type="button" aria-pressed="true" data-type="all">Tous</button>
+                <button type="button" aria-pressed="false" data-type="optique">Optique</button>
+                <button type="button" aria-pressed="false" data-type="solaire">Solaire</button>
+              </div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Forme</legend>
+              <div class="shapes" data-shapes></div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Marques</legend>
+              <div class="brand-list" data-brand-list></div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Budget</legend>
+              <label class="range"><span>Jusqu'à <strong data-price-label>450 €</strong></span>
+                <input type="range" min="80" max="450" step="10" value="450" data-price aria-label="Prix maximum">
+              </label>
+            </fieldset>
+            <div class="filters__foot">
+              <button type="button" class="btn btn--line" data-reset>Effacer</button>
+              <button type="button" class="btn btn--ink" data-filters-close data-see></button>
+            </div>
+          </aside>
+          <div class="filters__backdrop" data-filters-close aria-hidden="true"></div>
+
+          <div class="results">
+            <div class="results__bar">
+              <p class="results__count"><span role="status" aria-live="polite" data-count></span> <button type="button" class="clear" hidden data-reset data-reset-inline>Effacer les filtres</button></p>
+              <label class="sort"><span class="sr-only">Trier</span>
+                <select data-sort>
+                  <option value="reco">Recommandées</option>
+                  <option value="new">Nouveautés</option>
+                  <option value="asc">Prix croissant</option>
+                  <option value="desc">Prix décroissant</option>
+                </select>
+              </label>
+            </div>
+            <ul class="grid" data-grid></ul>
+            <div class="empty" hidden data-empty>
+              <p>Aucune monture ne correspond à ces critères.</p>
+              <button type="button" class="btn btn--line" data-reset>Effacer les filtres</button>
+            </div>
+            <p class="note">Sélection indicative : Laurène vous présente en boutique l'ensemble des collections disponibles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERRES -->
+    <section class="section" id="verres" aria-labelledby="verres-title">
+      <div class="container split">
+        <figure class="split__media reveal"><img src="assets/img/verres.webp" width="1200" height="857" loading="lazy" alt="Lunettes à monture écaille posées sur un livre ouvert"></figure>
+        <div class="split__text reveal">
+          <p class="eyebrow">Verres</p>
+          <h2 id="verres-title" class="h2">Des verres <em>à la hauteur</em> de votre regard.</h2>
+          <p>Je travaille avec Essilor, leader mondial des verres de lunettes, et Novacel, l'un des laboratoires les plus modernes d'Europe, situé à Château-Thierry. Je vous trouve la solution qui vous convient le mieux, pour voir net et protéger vos yeux.</p>
+          <div class="partners"><span>Essilor</span><span>Novacel</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section--ink" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow eyebrow--light">Mes engagements</p>
+          <h2 id="services-title" class="h2">Des services <em>pensés pour vous.</em></h2>
+        </div>
+        <ul class="services">
+          <li class="service reveal"><svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="10" cy="12" r="7"/><circle cx="30" cy="12" r="7"/><path d="M17 11q3-3 6 0"/></svg><h3>Offre deuxième paire</h3><p>Et même une troisième.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a6 6 0 0 0-5.6 8.2L5 21.6 10.4 27l9.4-9.4A6 6 0 0 0 28 12l-4 1-3-3 1-4z"/></svg><h3>Ajustages &amp; réparations</h3><p>Vos lunettes toujours bien en place.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 13h24M9 19h5"/></svg><h3>Facilités de paiement</h3><p>Tiers payant mutuelles, American Express.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18c4-8 20-8 24 0"/><path d="M8 18c3-4 13-4 16 0"/></svg><h3>Lentilles de contact</h3><p>Conseil, adaptation et suivi.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4"/></svg><h3>Contrôle de vue*</h3><p>Sur place, pour des verres justes.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 7v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14V7z"/><path d="m11.5 16 3 3 6-6"/></svg><h3>Garanties</h3><p>Adaptation 3 mois, conformité 2 ans.</p></li>
+          <li class="service reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="m19 19 9 9"/><path d="M10 13h6M13 10v6"/></svg><h3>Basse vision</h3><p>Loupes, agrandisseurs électroniques, lampes à lumière naturelle.</p></li>
+        </ul>
+        <p class="services__note">* Cet examen de la vue ne constitue pas un examen médical. Contactez votre ophtalmologiste pour tout examen de votre vision.</p>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section class="section" aria-labelledby="avis-title">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Ils en parlent</p>
+          <h2 id="avis-title" class="h2">Un accueil <em>qui fait la différence.</em></h2>
+        </div>
+        <div class="reviews">
+          <figure class="review reveal"><blockquote>« Jolie petite boutique, de très belles lunettes, et un très bel accueil de la part de Laurène, opticienne compétente et souriante. Je recommande vivement ! »</blockquote><figcaption>Luc M.</figcaption></figure>
+          <figure class="review reveal"><blockquote>« Épatant ! Maîtrise technique, conseils esthétiques judicieux, accueil chaleureux, prix contrôlés. Laurène rajoute de la lumière dans les yeux. Merci 🤩 »</blockquote><figcaption>Maryse H.</figcaption></figure>
+          <figure class="review reveal"><blockquote>« Topissime ! Accueil d'une rare amabilité, grande capacité d'écoute, remarquable sens du client, choix très étendu, conseils personnalisés avisés, esprit de service… Bref, un professionnalisme sans pareil ! »</blockquote><figcaption>Michel L.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section class="section section--sand" id="boutique" aria-labelledby="boutique-title">
+      <div class="container split split--reverse">
+        <div class="photos reveal">
+          <img src="assets/img/boutique-1.webp" width="800" height="600" loading="lazy" alt="Intérieur de la boutique, murs de montures et bouée orange">
+          <img src="assets/img/boutique-2.webp" width="800" height="600" loading="lazy" alt="Présentoirs de lunettes en bois clair dans la boutique">
+        </div>
+        <div class="split__text reveal">
+          <p class="eyebrow">La boutique</p>
+          <h2 id="boutique-title" class="h2">Un lieu chaleureux <em>où chaque regard compte.</em></h2>
+          <p>Bienvenue chez votre opticienne indépendante, à Deauville. Je vous propose une sélection de montures originales et exclusives, issues de créateurs passionnés, et des modèles pour toute la famille, des plus petits aux plus grands. Je vous accompagne personnellement dans le choix de vos lunettes, en alliant style, confort et santé visuelle.</p>
+          <p class="sign">Laurène</p>
+          <dl class="infos">
+            <div><dt>Adresse</dt><dd>174 avenue de la République<br>14800 Deauville</dd></div>
+            <div><dt>Téléphone</dt><dd><a href="tel:+33231816194">02 31 81 61 94</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:optiquedesplanches@gmail.com">optiquedesplanches<wbr>@gmail.com</a></dd></div>
+            <div><dt>Suivre</dt><dd><a href="https://www.instagram.com/optiquedesplanchesdeauville/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61561193938139" target="_blank" rel="noopener">Facebook</a></dd></div>
+          </dl>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=174+avenue+de+la+R%C3%A9publique+14800+Deauville" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RENDEZ-VOUS -->
+    <section class="section" id="rdv" aria-labelledby="rdv-title">
+      <div class="container rdv">
+        <div class="rdv__text">
+          <p class="eyebrow">Rendez-vous</p>
+          <h2 id="rdv-title" class="h2">Réservez <em>votre essayage.</em></h2>
+          <p>Indiquez le jour qui vous arrange : je prépare vos montures avant votre venue.</p>
+          <ul class="trial-list" data-trial-list></ul>
+          <p class="trial-empty" data-trial-empty>Aucune monture sélectionnée pour l'instant. <a class="link" href="#catalogue">Parcourir les lunettes</a></p>
+        </div>
+        <form class="form" novalidate data-form>
+          <div class="field"><input id="f-nom" name="nom" type="text" autocomplete="name" placeholder=" " required><label for="f-nom">Nom et prénom</label></div>
+          <div class="field"><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-tel">Téléphone</label></div>
+          <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="f-email">E-mail (facultatif)</label></div>
+          <div class="field"><input id="f-date" name="date" type="date" required><label for="f-date" class="is-fixed">Jour souhaité</label></div>
+          <div class="field field--full"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">Message (ordonnance, besoin particulier…)</label></div>
+          <button type="submit" class="btn btn--ink btn--full">Demander mon rendez-vous</button>
+          <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand">L'Optique des Planches</p>
+        <p class="footer__sign">Votre vision, <em>ma passion.</em></p>
+      </div>
+      <div class="footer__cols">
+        <p>174 avenue de la République<br>14800 Deauville</p>
+        <p><a href="tel:+33231816194">02 31 81 61 94</a><br><a href="mailto:optiquedesplanches@gmail.com">optiquedesplanches<wbr>@gmail.com</a></p>
+        <p><a href="https://www.instagram.com/optiquedesplanchesdeauville/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=61561193938139" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+      <p class="footer__copy">© <span data-year>2026</span> L'Optique des Planches · Deauville</p>
+    </div>
+  </footer>
+
+  <!-- Barre « Mon essayage » -->
+  <a class="trialbar" href="#rdv" hidden data-trialbar>
+    <span class="trialbar__thumbs" data-trialbar-thumbs></span>
+    <span class="trialbar__label" data-trialbar-label></span>
+  </a>
+
+  <dialog class="qv" data-qv aria-labelledby="qv-title">
+    <button type="button" class="qv__close" aria-label="Fermer" data-qv-close>×</button>
+    <div class="qv__media" data-qv-media></div>
+    <div class="qv__body">
+      <p class="qv__brand" data-qv-brand></p>
+      <h3 id="qv-title" class="qv__model" data-qv-model></h3>
+      <dl class="qv__specs" data-qv-specs></dl>
+      <div class="qv__colors" data-qv-colors></div>
+      <p class="qv__price" data-qv-price></p>
+      <button type="button" class="btn btn--ink btn--full" data-qv-trial></button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module">
+/* Lunettes 3D légères (Three.js) : suivent la souris, tournent au doigt, verres optique ou solaire. */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.querySelector('[data-scene]');
+if (host) { try { init(host); } catch (e) { console.warn('3D indisponible', e); } }
+
+function init(host) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  host.append(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+  camera.position.set(0, 0.15, 7.4);
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.4).translateX(2).translateY(3).translateZ(4));
+
+  // Matières de la monture
+  const tortoise = tortoiseTexture();
+  const frameMat = new THREE.MeshPhysicalMaterial({ map: tortoise, color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true });
+  const lensMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.12, envMapIntensity: 1.6, side: THREE.DoubleSide });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc9a45c, metalness: 1, roughness: 0.25 });
+
+  // Cercle de verre « pantos » : super-ellipse arrondie
+  const rim = (w, h, n = 2.7, k = 96) => {
+    const pts = [];
+    for (let i = 0; i < k; i++) {
+      const t = (i / k) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+      pts.push(new THREE.Vector2(Math.sign(c) * Math.abs(c) ** (2 / n) * w / 2, Math.sign(s) * Math.abs(s) ** (2 / n) * h / 2 + (s > 0 ? 0.02 : 0)));
+    }
+    return pts;
+  };
+  const outer = new THREE.Shape(rim(1.02, 0.84));
+  outer.holes.push(new THREE.Path(rim(0.9, 0.72).reverse())); // monture fine
+  const frontGeo = new THREE.ExtrudeGeometry(outer, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.014, bevelSegments: 3, curveSegments: 48 });
+  const lensGeo = new THREE.ShapeGeometry(new THREE.Shape(rim(0.92, 0.74)), 48);
+
+  const glasses = new THREE.Group();
+  for (const side of [-1, 1]) {
+    const f = new THREE.Mesh(frontGeo, frameMat);
+    f.position.set(side * 0.6, 0, -0.03);
+    const l = new THREE.Mesh(lensGeo, lensMat);
+    l.position.set(side * 0.6, 0, 0.01);
+    // branche : tube le long d'une courbe, avec la courbure derrière l'oreille
+    const temple = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 1.1, 0.2, -0.02), new THREE.Vector3(side * 1.14, 0.2, -0.6),
+      new THREE.Vector3(side * 1.14, 0.17, -1.5), new THREE.Vector3(side * 1.1, -0.08, -1.85),
+    ]), 40, 0.026, 10), frameMat);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 12), metal);
+    hinge.position.set(side * 1.1, 0.2, -0.03);
+    glasses.add(f, l, temple, hinge);
+  }
+  const bridge = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(-0.12, 0.17, 0.01), new THREE.Vector3(0, 0.28, 0.05), new THREE.Vector3(0.12, 0.17, 0.01)), 20, 0.036, 10), frameMat);
+  glasses.add(bridge);
+  glasses.rotation.set(0.1, -0.5, 0);
+  scene.add(glasses);
+
+  const resize = () => {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(host);
+  resize();
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
+
+  // Suit la souris ; au doigt, glisser pour tourner
+  const target = { x: 0.08, y: -0.35 };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    target.y = (e.clientX / innerWidth - 0.5) * 1.1;
+    target.x = (e.clientY / innerHeight - 0.5) * 0.5;
+  }, { passive: true });
+  let drag = null;
+  host.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') drag = { x: e.clientX, y: e.clientY, ry: target.y, on: false }; });
+  host.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) drag.on = true;
+    if (drag.on) target.y = drag.ry + dx * 0.01;
+  });
+  const end = () => { drag = null; };
+  host.addEventListener('pointerup', end);
+  host.addEventListener('pointercancel', end);
+
+  // Couleur de monture et verres optique / solaire, avec transition douce
+  const tint = { from: new THREE.Color(), to: new THREE.Color(0xffffff), t: 1, op0: 0.12, op1: 0.12 };
+  const lens = { from: new THREE.Color(0xffffff), to: new THREE.Color(0xffffff), t: 1, o0: 0.12, o1: 0.12 };
+  addEventListener('lunettes:frame', (e) => {
+    const v = e.detail;
+    frameMat.map = v === 'tortoise' ? tortoise : null;
+    frameMat.needsUpdate = true;
+    tint.from.copy(frameMat.color);
+    tint.to.set(v === 'tortoise' ? 0xffffff : v === 'crystal' ? 0xe9e5dc : v);
+    tint.op0 = frameMat.opacity; tint.op1 = v === 'crystal' ? 0.55 : 1; tint.t = 0;
+  });
+  addEventListener('lunettes:lens', (e) => {
+    const sun = e.detail === 'solaire';
+    lens.from.copy(lensMat.color); lens.to.set(sun ? 0x24343a : 0xffffff);
+    lens.o0 = lensMat.opacity; lens.o1 = sun ? 0.82 : 0.12; lens.t = 0;
+  });
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!visible || document.hidden) return;
+    const t = clock.elapsedTime;
+    const idle = reduce ? 0 : Math.sin(t * 0.6) * 0.12;
+    glasses.rotation.y += (target.y + idle - glasses.rotation.y) * Math.min(1, dt * 3);
+    glasses.rotation.x += (target.x - glasses.rotation.x) * Math.min(1, dt * 3);
+    glasses.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.05; // lévitation légère
+    for (const [o, m, a, b] of [[tint, frameMat, 'op0', 'op1'], [lens, lensMat, 'o0', 'o1']]) {
+      if (o.t < 1) {
+        o.t = Math.min(1, o.t + dt * 3);
+        const k = o.t * o.t * (3 - 2 * o.t);
+        m.color.lerpColors(o.from, o.to, k);
+        m.opacity = o[a] + (o[b] - o[a]) * k;
+      }
+    }
+    renderer.render(scene, camera);
+  });
+  host.dataset.ready = 'true';
+  document.documentElement.classList.add('has-3d');
+}
+
+function tortoiseTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#4a2a12'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 90; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, r = 18 + Math.random() * 40;
+    const col = ['rgba(28,14,5,.85)', 'rgba(138,84,38,.55)', 'rgba(36,18,7,.8)', 'rgba(176,118,58,.35)'][i % 4];
+    const grd = g.createRadialGradient(x, y, 0, x, y, r);
+    grd.addColorStop(0, col); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.beginPath(); g.ellipse(x, y, r, r * 0.6, Math.random() * 3, 0, 6.3); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2.2, 2.2);
+  return t;
+}
+  </script>
+</body>
+</html>

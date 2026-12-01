@@ -1,0 +1,6 @@
+{
+  "name": "optique-des-planches",
+  "private": true,
+  "description": "Outils de test du site L’Optique des Planches (le site lui-même n'a pas besoin de npm).",
+  "devDependencies": { "three": "0.160.0" }
+}
