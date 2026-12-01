@@ -95,4 +95,4 @@ Brief détaillé de l'utilisateur, réalisé par **KL STUDIO** (signature obliga
 - Palette imposée : crème #F5F0E7, brun #40342B, olive #73765B, blanc cassé #FCFAF6 (+ rouge brique #9C3D2E en touches). Cormorant Garamond + Inter.
 - Ne rien inventer : pas de prix, produits précis, avis, certifications, histoire perso. Horaires repris de chezvika.fr, à confirmer.
 - Photos Pexels (images.pexels.com autorisé), à remplacer par les vraies. Carte Google chargée sur clic seulement.
-- Après modif : `npm run build && npm run build:single`, `npm run check` (serveur 8768 sur dist), recopier `dist-single/index.html` vers `envoi/Chez-Vika.html` et refaire le zip.
+- Après modif : `npm run build && npm run build:single`, `npm run check` (serveur 8768 sur dist), recopier `dist-single/index.html` vers `envoi/Chez-Vika-Signature.html` et refaire le zip. `envoi/Chez-Vika-Essentiel.html` = version simple (v1, commit a0e597d), proposée en 1er choix dans le mail.

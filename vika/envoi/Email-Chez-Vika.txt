@@ -1,16 +1,18 @@
-Objet : Un nouveau site pour Chez Vika
+Objet : Deux propositions de site pour Chez Vika
 
 Bonjour,
 
-Je suis web designer près de Deauville, sous le nom KL STUDIO. Je vous ai préparé une première version d'un nouveau site pour Chez Vika.
+Je m'appelle [Ton prénom], je crée des sites internet près de Deauville avec KL STUDIO. Je vous ai préparé deux versions d'un nouveau site pour Chez Vika, à ouvrir directement depuis les pièces jointes (double-clic, sur ordinateur ou téléphone) :
 
-Il présente vos spécialités, la terrasse, vos horaires, avec un bouton pour vous appeler et un autre pour l'itinéraire. Il est pensé d'abord pour le téléphone, puisque c'est là que vos clients vous cherchent.
+1. Essentiel (« Chez-Vika-Essentiel.html »)
+Un site élégant et rapide : vos spécialités, la terrasse, vos horaires, un bouton pour vous appeler et l'itinéraire. Simple et efficace.
 
-Pour le voir, ouvrez simplement le fichier joint « Chez-Vika.html » (double-clic, il s'ouvre dans le navigateur, sur ordinateur comme sur téléphone).
+2. Signature (« Chez-Vika-Signature.html »)
+La même base, avec une vraie expérience : des poupées russes en 3D qui s'ouvrent au fil de la page et dévoilent chacune une de vos spécialités, des animations soignées, une galerie qui défile. Un site qu'on retient et qu'on partage.
 
-Les photos sont pour l'instant des photos d'illustration : avec les vôtres (la boutique, vos produits, la terrasse), le site sera vraiment à votre image. Les textes et les horaires sont aussi à vérifier ensemble.
+Dans les deux cas, j'intègre vos propres photos, je vérifie avec vous les textes et les horaires, et je m'occupe de la mise en ligne.
 
-Je serais ravi de passer vous le montrer à la boutique, quand ça vous arrange.
+Je peux passer vous les montrer à la boutique quand ça vous arrange.
 
 Belle journée,
 

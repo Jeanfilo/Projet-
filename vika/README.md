@@ -47,6 +47,6 @@ python3 scripts/images.py   # après avoir remplacé une photo dans photos-sourc
 3. Domaine : chezvika.fr existe déjà. Le pointer vers Netlify (la balise canonical, robots.txt et sitemap.xml l'utilisent).
 
 ## Fichiers envoyés (`envoi/`)
-- `Chez-Vika.html` : tout le site en un fichier (1,3 Mo, 3D incluse, marche sans internet), formulaire en démonstration.
+- `Chez-Vika-Signature.html` : version 3D en un fichier (1,3 Mo, marche sans internet). `Chez-Vika-Essentiel.html` : version simple (800 Ko).
 - `Chez-Vika-site.zip` : le dossier `dist/` prêt à publier.
 - `Email-Chez-Vika.txt` : mail de prospection.
