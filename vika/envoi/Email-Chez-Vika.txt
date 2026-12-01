@@ -1,0 +1,19 @@
+Objet : Un nouveau site pour Chez Vika
+
+Bonjour,
+
+Je suis web designer près de Deauville, sous le nom KL STUDIO. Je vous ai préparé une première version d'un nouveau site pour Chez Vika.
+
+Il présente vos spécialités, la terrasse, vos horaires, avec un bouton pour vous appeler et un autre pour l'itinéraire. Il est pensé d'abord pour le téléphone, puisque c'est là que vos clients vous cherchent.
+
+Pour le voir, ouvrez simplement le fichier joint « Chez-Vika.html » (double-clic, il s'ouvre dans le navigateur, sur ordinateur comme sur téléphone).
+
+Les photos sont pour l'instant des photos d'illustration : avec les vôtres (la boutique, vos produits, la terrasse), le site sera vraiment à votre image. Les textes et les horaires sont aussi à vérifier ensemble.
+
+Je serais ravi de passer vous le montrer à la boutique, quand ça vous arrange.
+
+Belle journée,
+
+[Ton prénom]
+KL STUDIO
+[Ton téléphone]

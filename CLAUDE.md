@@ -81,3 +81,14 @@ Insta @optiquedesplanchesdeauville. Demande : site « grand magasin de lunettes 
 - Hublot sur la mer + lunettes 3D procédurales (Three.js inline, CDN). Montures du catalogue dessinées en SVG (fonction `glassesSVG`).
 - Palette : ivoire #faf7f2, sable #f1e7d6, encre #16202a, bleu canard #2f6a80, corail #e0693b. Polices Instrument Serif + Jost.
 - Après modif : `python3 tools/build.py`, `node tools/check.js` (serveur sur 8767, `npm install` avant).
+
+## Site Chez Vika (`vika/`) : épicerie fine slave, Touques — forte possibilité de vente
+
+16 place Lemercier 14800 Touques, 06 28 50 20 28, Facebook /chezvika, site existant chezvika.fr (inaccessible depuis la session).
+Brief détaillé de l'utilisateur, réalisé par **KL STUDIO** (signature obligatoire en pied de page). Style biélorusse discret.
+- Stack demandée : React + TypeScript + Tailwind + Vite, accueil pré-rendu (SSR au build). Contenu dans `src/content.ts`.
+- Touche slave : broderie рушнік en point de croix (`Ornament`), 3 matriochkas SVG qui se balancent au toucher, mot d'accueil biélorusse.
+- Palette imposée : crème #F5F0E7, brun #40342B, olive #73765B, blanc cassé #FCFAF6 (+ rouge brique #9C3D2E en touches). Cormorant Garamond + Inter.
+- Ne rien inventer : pas de prix, produits précis, avis, certifications, histoire perso. Horaires repris de chezvika.fr, à confirmer.
+- Photos Pexels (images.pexels.com autorisé), à remplacer par les vraies. Carte Google chargée sur clic seulement.
+- Après modif : `npm run build && npm run build:single`, `npm run check` (serveur 8768 sur dist), recopier `dist-single/index.html` vers `envoi/Chez-Vika.html` et refaire le zip.

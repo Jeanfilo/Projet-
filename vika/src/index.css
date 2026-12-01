@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-lait font-sans text-brun antialiased; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-serif; }
+  :focus-visible { outline: 2px solid #9C3D2E; outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-8; }
+  .eyebrow { @apply mb-4 inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-olive-dark; }
+  .eyebrow::before { content: ""; @apply h-px w-6 bg-brique; }
+  .title { @apply font-serif text-[2.4rem] font-medium leading-[1.04] tracking-[-0.01em] sm:text-5xl lg:text-[3.6rem]; }
+  .title em { @apply italic text-olive-dark; }
+  .lead { @apply max-w-[46ch] text-[1.05rem] leading-relaxed text-brun-soft; }
+  .btn { @apply inline-flex min-h-[50px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[0.95rem] font-medium transition duration-300 active:scale-[0.97]; }
+  .btn-dark { @apply btn bg-brun text-lait hover:bg-olive-dark; }
+  .btn-line { @apply btn border border-brun/25 hover:border-brun; }
+  .btn-light { @apply btn bg-lait text-brun hover:bg-creme; }
+  .card-img { @apply h-full w-full object-cover transition duration-700 ease-out; }
+}
+
+/* Apparitions douces au défilement (désactivées si l'utilisateur réduit les animations) */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Matriochka : petit balancement de jouet au survol ou au toucher */
+.doll { transform-origin: 50% 96%; transition: transform .5s cubic-bezier(.34,1.56,.64,1); cursor: pointer; }
+.doll:hover, .doll.is-wobbling { animation: wobble 1.1s ease-in-out; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg) translateY(-4px); }
+  45% { transform: rotate(5deg); }
+  70% { transform: rotate(-2.5deg); }
+  85% { transform: rotate(1deg); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
