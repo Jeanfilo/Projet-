@@ -1,10 +1,10 @@
 // La chaîne complète : script (Claude) -> voix (ElevenLabs) -> images (fal.ai) -> montage (FFmpeg).
+// Chaque appel payant signale son coût via `cout()`, même si la suite échoue.
 import Anthropic from "@anthropic-ai/sdk";
-import { mkdir, writeFile } from "node:fs/promises";
-import os from "node:os";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { NICHES, type NicheId } from "./niches";
-import { buildAss, render, sceneDurations, wordsFrom, type Alignment } from "./render";
+import { NICHES, type NicheId } from "./niches.ts";
+import { buildAss, render, sceneDurations, wordsFrom, type Alignment } from "./render.ts";
 
 export type Script = {
   titre: string;
@@ -12,20 +12,48 @@ export type Script = {
   description: string;
   hashtags: string[];
 };
+export type Cout = { api: string; detail: string; usd: number };
+type Ctx = { dir: string; etape: (texte: string) => unknown; cout: (c: Cout) => void };
 
-export type Job = {
-  id: string;
-  niche: NicheId;
-  status: "en_cours" | "pret" | "erreur";
-  etape: string;
-  erreur?: string;
-  script?: Script;
+// shortcut: tarifs codés en dur ($), à mettre à jour si les fournisseurs changent leurs prix.
+const CLAUDE_USD_PAR_MTOK: Record<string, [number, number]> = {
+  "claude-opus-5-5": [4, 20], "claude-opus-5": [5, 25], "claude-opus-4-8": [5, 25],
+  "claude-sonnet-5-5": [2, 10], "claude-sonnet-5": [2, 10],
 };
+// ElevenLabs facture au caractère selon ton abonnement : Starter = 5 $ / 30 000 caractères.
+const ELEVENLABS_USD_PAR_CARACTERE = Number(process.env.ELEVENLABS_USD_PAR_CARACTERE ?? 5 / 30_000);
+const FAL_USD_PAR_IMAGE = 0.003; // FLUX schnell, 576x1024
 
-// shortcut: tâches gardées en mémoire et vidéos dans /tmp, perdues à chaque redéploiement ; passer à une base + stockage (S3/R2) pour le SaaS.
-const g = globalThis as unknown as { jobs?: Map<string, Job> };
-export const jobs = (g.jobs ??= new Map());
-export const jobDir = (id: string) => path.join(os.tmpdir(), "tiktok-ia", id);
+// Erreur qui ne sert à rien de relancer (clé invalide, sujet refusé, niche inconnue…).
+export class Definitive extends Error {}
+
+export class HttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// Relance un appel réseau 3 fois (après 2 s puis 6 s) si l'erreur est passagère : réseau, 429 ou 5xx.
+export async function retry<T>(fn: () => Promise<T>, attente = 2000): Promise<T> {
+  for (let essai = 1; ; essai++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const passagere = !(e instanceof Definitive) && (!(e instanceof HttpError) || e.status === 429 || e.status >= 500);
+      if (!passagere || essai >= 3) throw e;
+      await new Promise((r) => setTimeout(r, attente * (essai === 1 ? 1 : 3)));
+    }
+  }
+}
+
+async function post(url: string, headers: Record<string, string>, body: unknown): Promise<Response> {
+  const r = await fetch(url, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.ok) return r;
+  const msg = `${new URL(url).hostname} ${r.status} : ${(await r.text()).slice(0, 300)}`;
+  throw r.status === 401 || r.status === 403 ? new Definitive(msg) : new HttpError(r.status, msg);
+}
 
 const SCHEMA = {
   type: "object",
@@ -47,9 +75,24 @@ const SCHEMA = {
   },
 };
 
-async function writeScript(niche: NicheId): Promise<Script> {
+type Ligne = {
+  input_tokens: number; output_tokens: number; model?: string | null; type?: string;
+  cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null;
+};
+export function coutClaude(model: string, u: Ligne & { iterations?: Ligne[] | null }): Cout[] {
+  // Avec un repli sur un autre modèle, chaque modèle qui a tourné a sa propre ligne de facture.
+  const lignes: Ligne[] = u.iterations?.length ? u.iterations : [u];
+  return lignes.map((l) => {
+    const m = l.model ?? model;
+    const [pin, pout] = CLAUDE_USD_PAR_MTOK[m] ?? CLAUDE_USD_PAR_MTOK["claude-opus-5-5"];
+    const entree = l.input_tokens + (l.cache_creation_input_tokens ?? 0) + (l.cache_read_input_tokens ?? 0);
+    return { api: "claude", detail: `${m} : ${entree} tokens entrée, ${l.output_tokens} sortie`, usd: (entree * pin + l.output_tokens * pout) / 1e6 };
+  });
+}
+
+async function writeScript(niche: NicheId, ctx: Ctx): Promise<Script> {
   const n = NICHES[niche];
-  const client = new Anthropic(); // lit ANTHROPIC_API_KEY
+  const client = new Anthropic(); // lit ANTHROPIC_API_KEY ; le SDK relance déjà les erreurs passagères
   const res = await client.beta.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 16000,
@@ -72,66 +115,57 @@ Règles :
 - "description" : 1 ou 2 phrases accrocheuses pour TikTok.
 - "hashtags" : 5 à 8 hashtags pertinents, avec le #.`,
     }],
+  }).catch((e) => {
+    throw e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.BadRequestError ? new Definitive(e.message) : e;
   });
-  if (res.stop_reason === "refusal") throw new Error("Claude a refusé ce sujet, relance une génération.");
+  coutClaude(res.model, res.usage).forEach(ctx.cout);
+  if (res.stop_reason === "refusal") throw new Definitive("Claude a refusé ce sujet, relance une génération.");
   const text = res.content.find((b) => b.type === "text");
   if (!text || text.type !== "text") throw new Error("Pas de script renvoyé par Claude.");
   return JSON.parse(text.text) as Script;
 }
 
-async function speak(text: string, dir: string): Promise<{ audio: string; alignment: Alignment }> {
+async function speak(text: string, ctx: Ctx): Promise<{ audio: string; alignment: Alignment }> {
   // Voix par défaut : « George » (voix prête à l'emploi d'ElevenLabs). Change ELEVENLABS_VOICE_ID pour une autre.
   const voice = process.env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb";
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps`, {
-    method: "POST",
-    headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY ?? "", "Content-Type": "application/json" },
-    body: JSON.stringify({ text, model_id: "eleven_multilingual_v2" }),
-  });
-  if (!r.ok) throw new Error(`ElevenLabs ${r.status} : ${(await r.text()).slice(0, 300)}`);
+  const r = await retry(() => post(`https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps`,
+    { "xi-api-key": process.env.ELEVENLABS_API_KEY ?? "" }, { text, model_id: "eleven_multilingual_v2" }));
+  ctx.cout({ api: "elevenlabs", detail: `${text.length} caractères`, usd: text.length * ELEVENLABS_USD_PAR_CARACTERE });
   const data = (await r.json()) as { audio_base64: string; alignment: Alignment };
-  const audio = path.join(dir, "voix.mp3");
+  const audio = path.join(ctx.dir, "voix.mp3");
   await writeFile(audio, Buffer.from(data.audio_base64, "base64"));
   return { audio, alignment: data.alignment };
 }
 
-async function image(prompt: string, file: string) {
-  const r = await fetch("https://fal.run/fal-ai/flux/schnell", {
-    method: "POST",
-    headers: { Authorization: `Key ${process.env.FAL_KEY ?? ""}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, image_size: "portrait_16_9", num_images: 1 }),
+async function image(prompt: string, file: string, ctx: Ctx) {
+  await retry(async () => {
+    const r = await post("https://fal.run/fal-ai/flux/schnell", { Authorization: `Key ${process.env.FAL_KEY ?? ""}` },
+      { prompt, image_size: "portrait_16_9", num_images: 1 });
+    ctx.cout({ api: "fal", detail: "1 image FLUX schnell", usd: FAL_USD_PAR_IMAGE });
+    const { images } = (await r.json()) as { images: { url: string }[] };
+    const img = await fetch(images[0].url);
+    if (!img.ok) throw new HttpError(img.status, `Téléchargement d'image impossible (${img.status})`);
+    await writeFile(file, Buffer.from(await img.arrayBuffer()));
   });
-  if (!r.ok) throw new Error(`fal.ai ${r.status} : ${(await r.text()).slice(0, 300)}`);
-  const { images } = (await r.json()) as { images: { url: string }[] };
-  const img = await fetch(images[0].url);
-  if (!img.ok) throw new Error(`Téléchargement d'image impossible (${img.status})`);
-  await writeFile(file, Buffer.from(await img.arrayBuffer()));
 }
 
-export async function runJob(job: Job) {
-  const dir = jobDir(job.id);
-  await mkdir(dir, { recursive: true });
-  try {
-    job.etape = "Claude écrit le script…";
-    const script = await writeScript(job.niche);
-    job.script = script;
-    const texts = script.scenes.map((s) => s.texte.trim());
+// Produit la vidéo dans ctx.dir et renvoie le script et le chemin du MP4.
+export async function produire(niche: string, ctx: Ctx): Promise<{ script: Script; video: string }> {
+  if (!(niche in NICHES)) throw new Definitive(`Niche inconnue : ${niche}`);
+  await ctx.etape("Claude écrit le script…");
+  const script = await writeScript(niche as NicheId, ctx);
+  const texts = script.scenes.map((s) => s.texte.trim());
 
-    job.etape = "Voix off et images en cours…";
-    const files = texts.map((_, i) => path.join(dir, `scene-${i}.jpg`));
-    const [{ audio, alignment }] = await Promise.all([
-      speak(texts.join(" "), dir),
-      ...script.scenes.map((s, i) => image(s.prompt_image, files[i])),
-    ]);
+  await ctx.etape("Voix off et images en cours…");
+  const files = texts.map((_, i) => path.join(ctx.dir, `scene-${i}.jpg`));
+  const [{ audio, alignment }] = await Promise.all([
+    speak(texts.join(" "), ctx),
+    ...script.scenes.map((s, i) => image(s.prompt_image, files[i], ctx)),
+  ]);
 
-    job.etape = "Montage de la vidéo…";
-    const total = alignment.character_end_times_seconds.at(-1)! + 0.6;
-    await render(dir, files, sceneDurations(texts, alignment, total), audio,
-      buildAss(wordsFrom(alignment), total), path.join(dir, "video.mp4"));
-
-    job.status = "pret";
-    job.etape = "Terminé";
-  } catch (e) {
-    job.status = "erreur";
-    job.erreur = e instanceof Error ? e.message : String(e);
-  }
+  await ctx.etape("Montage de la vidéo…");
+  const total = alignment.character_end_times_seconds.at(-1)! + 0.6;
+  const video = path.join(ctx.dir, "video.mp4");
+  await render(ctx.dir, files, sceneDurations(texts, alignment, total), audio, buildAss(wordsFrom(alignment), total), video);
+  return { script, video };
 }

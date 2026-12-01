@@ -1,57 +1,127 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { NICHES, type NicheId } from "@/lib/niches";
-import type { Job } from "@/lib/pipeline";
+import type { Script } from "@/lib/pipeline";
+import { supabase } from "@/lib/supabase";
+
+type Video = {
+  id: string; niche: NicheId; status: "en_attente" | "en_cours" | "pret" | "erreur"; etape: string;
+  erreur: string | null; script: Script | null; cout_total_usd: number; fichier: string | null; created_at: string;
+};
+const LIBELLE = { en_attente: "⏳ En attente", en_cours: "⚙️ En cours", pret: "✅ Prête", erreur: "❌ Échec" };
 
 export default function Home() {
-  const [niche, setNiche] = useState<NicheId>("fruits");
-  const [job, setJob] = useState<Job | null>(null);
-  const [copie, setCopie] = useState(false);
-  const busy = job?.status === "en_cours";
+  const [mesNiches, setMesNiches] = useState<NicheId[]>([]);
+  const [videos, setVideos] = useState<Video[]>([]);
+  const [ouverte, setOuverte] = useState<{ id: string; url: string; dl: string } | null>(null);
+  const [msg, setMsg] = useState("");
 
-  async function generer() {
-    setCopie(false);
-    setJob({ id: "", niche, status: "en_cours", etape: "Démarrage…" });
-    const r = await fetch("/api/jobs", { method: "POST", body: JSON.stringify({ niche }) });
-    const { id, erreur } = await r.json();
-    if (!id) return setJob({ id: "", niche, status: "erreur", etape: "", erreur });
-    const tick = async () => {
-      const j: Job = await fetch(`/api/jobs/${id}`).then((r) => r.json());
-      setJob(j);
-      if (j.status === "en_cours") setTimeout(tick, 2000);
-    };
-    tick();
+  const charger = useCallback(async () => {
+    const { data } = await supabase().from("videos")
+      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at")
+      .order("created_at", { ascending: false }).limit(30);
+    setVideos((data as Video[]) ?? []);
+  }, []);
+
+  useEffect(() => {
+    supabase().from("niches_choisies").select("niche").then(({ data }) => setMesNiches((data ?? []).map((d) => d.niche)));
+    charger();
+  }, [charger]);
+
+  // Rafraîchit toutes les 3 s tant qu'une vidéo est en préparation.
+  const enCours = videos.some((v) => v.status === "en_attente" || v.status === "en_cours");
+  useEffect(() => {
+    if (!enCours) return;
+    const t = setInterval(charger, 3000);
+    return () => clearInterval(t);
+  }, [enCours, charger]);
+
+  async function basculer(n: NicheId) {
+    const on = mesNiches.includes(n);
+    setMesNiches(on ? mesNiches.filter((x) => x !== n) : [...mesNiches, n]);
+    const t = supabase().from("niches_choisies");
+    const { error } = on ? await t.delete().eq("niche", n) : await t.insert({ niche: n });
+    if (error) setMsg(`Erreur : ${error.message}`);
   }
 
-  const legende = job?.script ? `${job.script.description}\n\n${job.script.hashtags.join(" ")}` : "";
+  async function generer(niche: NicheId) {
+    setMsg("");
+    const { error } = await supabase().from("videos").insert({ niche });
+    if (error) return setMsg(error.message);
+    setMsg("Ajoutée à la file. Tu peux fermer la page, elle continue.");
+    charger();
+  }
+
+  async function ouvrir(v: Video) {
+    const s = supabase().storage.from("videos");
+    const [lecture, dl] = await Promise.all([
+      s.createSignedUrl(v.fichier!, 3600),
+      s.createSignedUrl(v.fichier!, 3600, { download: "tiktok.mp4" }),
+    ]);
+    if (lecture.data && dl.data) setOuverte({ id: v.id, url: lecture.data.signedUrl, dl: dl.data.signedUrl });
+    else setMsg("Vidéo introuvable.");
+  }
+
+  async function deconnexion() {
+    await supabase().auth.signOut();
+    location.href = "/login";
+  }
 
   return (
     <main>
       <h1>Vidéos TikTok IA</h1>
-      <div className="niches">
-        {(Object.keys(NICHES) as NicheId[]).map((id) => (
-          <button key={id} className={id === niche ? "on" : ""} onClick={() => setNiche(id)} disabled={busy}>
-            {NICHES[id].label}
+
+      <h2>Mes niches</h2>
+      <div className="chips">
+        {(Object.keys(NICHES) as NicheId[]).map((n) => (
+          <button key={n} className={mesNiches.includes(n) ? "on" : ""} onClick={() => basculer(n)} aria-pressed={mesNiches.includes(n)}>
+            {NICHES[n].label}
           </button>
         ))}
       </div>
-      <button className="go" onClick={generer} disabled={busy}>
-        {busy ? job.etape : "Générer une vidéo"}
-      </button>
-      {busy && <p className="hint">Compte 1 à 3 minutes. Garde la page ouverte.</p>}
-      {job?.status === "erreur" && <p className="err">Erreur : {job.erreur}</p>}
 
-      {job?.status === "pret" && (
-        <section>
-          <h2>{job.script?.titre}</h2>
-          <video src={`/api/jobs/${job.id}/video`} controls playsInline />
-          <a className="go" href={`/api/jobs/${job.id}/video?dl=1`} download="tiktok.mp4">Télécharger la vidéo</a>
-          <textarea readOnly value={legende} rows={6} />
-          <button onClick={() => navigator.clipboard.writeText(legende).then(() => setCopie(true))}>
-            {copie ? "Copié ✓" : "Copier description + hashtags"}
-          </button>
-        </section>
-      )}
+      {mesNiches.length === 0 && <p className="hint">Choisis au moins une niche ci-dessus.</p>}
+      {mesNiches.map((n) => (
+        <button key={n} className="go" onClick={() => generer(n)}>Générer : {NICHES[n].label}</button>
+      ))}
+      {msg && <p className="hint">{msg}</p>}
+
+      <h2>Historique</h2>
+      {videos.length === 0 && <p className="hint">Aucune vidéo pour l'instant.</p>}
+      {videos.map((v) => (
+        <article key={v.id} className="carte">
+          <div className="ligne">
+            <strong>{v.script?.titre ?? NICHES[v.niche]?.label ?? v.niche}</strong>
+            <span>{LIBELLE[v.status]}</span>
+          </div>
+          <div className="petit">
+            {new Date(v.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
+            {" · "}{Number(v.cout_total_usd).toFixed(2)} $
+            {(v.status === "en_attente" || v.status === "en_cours") && ` · ${v.etape}`}
+          </div>
+          {v.erreur && <p className="err">{v.status === "erreur" ? "Erreur" : "Dernière erreur"} : {v.erreur}</p>}
+          {v.status === "pret" && v.fichier && ouverte?.id !== v.id && <button onClick={() => ouvrir(v)}>Voir la vidéo</button>}
+          {v.status === "pret" && !v.fichier && <p className="petit">Fichier supprimé après 30 jours.</p>}
+          {ouverte?.id === v.id && v.script && <Lecteur video={ouverte} script={v.script} />}
+        </article>
+      ))}
+
+      <button className="discret" onClick={deconnexion}>Se déconnecter</button>
     </main>
+  );
+}
+
+function Lecteur({ video, script }: { video: { url: string; dl: string }; script: Script }) {
+  const [copie, setCopie] = useState(false);
+  const legende = `${script.description}\n\n${script.hashtags.join(" ")}`;
+  return (
+    <>
+      <video src={video.url} controls playsInline />
+      <a className="go" href={video.dl}>Télécharger la vidéo</a>
+      <textarea readOnly value={legende} rows={5} aria-label="Description et hashtags" />
+      <button onClick={() => navigator.clipboard.writeText(legende).then(() => setCopie(true))}>
+        {copie ? "Copié ✓" : "Copier description + hashtags"}
+      </button>
+    </>
   );
 }

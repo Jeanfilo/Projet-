@@ -1,16 +1,24 @@
-// Mot de passe sur tout le site : sinon n'importe qui avec l'URL dépense tes crédits API.
+// Garde la session Supabase à jour et renvoie vers /login si on n'est pas connecté.
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-export function proxy(req: NextRequest) {
-  const password = process.env.APP_PASSWORD;
-  if (!password) return new NextResponse("APP_PASSWORD n'est pas configuré", { status: 500 });
-  const [scheme, encoded] = (req.headers.get("authorization") ?? "").split(" ");
-  if (scheme === "Basic" && encoded) {
-    const decoded = atob(encoded);
-    if (decoded.slice(decoded.indexOf(":") + 1) === password) return NextResponse.next();
-  }
-  return new NextResponse("Mot de passe requis", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="TikTok IA"' },
+export async function proxy(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(cookies, headers) {
+        cookies.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookies.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        Object.entries(headers).forEach(([k, v]) => response.headers.set(k, v));
+      },
+    },
   });
+  const { data: { user } } = await supabase.auth.getUser();
+  const publique = ["/login", "/auth"].some((p) => request.nextUrl.pathname.startsWith(p));
+  if (!user && !publique) return NextResponse.redirect(new URL("/login", request.url));
+  return response;
 }
+
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };

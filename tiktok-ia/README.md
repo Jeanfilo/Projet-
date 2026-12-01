@@ -1,45 +1,55 @@
-# Vidéos TikTok IA (MVP perso)
+# Vidéos TikTok IA
 
-Tu choisis une niche, puis l'appli enchaîne : script (Claude), voix off (ElevenLabs), images (fal.ai, FLUX schnell),
-et montage vertical 1080x1920 avec sous-titres (FFmpeg). Elle donne aussi la description et les hashtags.
+Tu choisis une niche, la vidéo part dans une file d'attente, et un worker la fabrique en arrière-plan :
+script (Claude), voix off (ElevenLabs), images (fal.ai), montage 1080x1920 sous-titré (FFmpeg).
+Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
-## 1. Créer les clés API (depuis ton iPhone)
+- **Site** (`npm start`) : connexion par email ou Google, choix des niches, historique, statut, coût, lecture.
+- **Worker** (`npm run worker`) : prend les vidéos en attente, relance 3 fois en cas d'erreur
+  (1 min puis 5 min d'écart), enregistre le coût réel de chaque appel API, supprime les fichiers après 30 jours.
+- **Supabase** : comptes, base de données (`supabase/schema.sql`), fichiers vidéo privés.
+- Limite : 5 vidéos par utilisateur sur 24 h (dans `supabase/schema.sql`, fonction `limite_videos`).
 
-| Service | Où | Variable Railway |
+## 1. Supabase (5 min)
+
+1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
+2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
+3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
+   La clé `service_role` donne accès à tout : elle ne va que dans le worker.
+4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
+   Redirect URLs = `https://ton-domaine-railway/auth/callback`.
+
+### Connexion Google (optionnel, 10 min)
+
+1. console.cloud.google.com → crée un projet → **APIs & Services → OAuth consent screen** (External, ton email).
+2. **Credentials → Create credentials → OAuth client ID** → type *Web application*.
+   Authorized redirect URI = l'URL indiquée dans Supabase → Authentication → Providers → Google (« Callback URL »).
+3. Copie Client ID et Client secret dans Supabase → Authentication → Providers → Google → Enable.
+
+## 2. Railway : 2 services depuis le même dépôt
+
+Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la branche du code.
+
+| Variable | Site | Worker |
 |---|---|---|
-| Claude | console.anthropic.com → Settings → API Keys (ajoute 5 $ de crédit) | `ANTHROPIC_API_KEY` |
-| ElevenLabs | elevenlabs.io → Developers → API Keys (abonnement Starter conseillé) | `ELEVENLABS_API_KEY` |
-| fal.ai | fal.ai/dashboard/keys (ajoute quelques $ de crédit) | `FAL_KEY` |
-| Mot de passe de l'appli | invente-le | `APP_PASSWORD` |
+| `NEXT_PUBLIC_SUPABASE_URL` | ✓ | ✓ |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✓ | |
+| `SUPABASE_SERVICE_ROLE_KEY` | | ✓ |
+| `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `FAL_KEY` | | ✓ |
 
-Optionnel : `ELEVENLABS_VOICE_ID` pour choisir une autre voix (bibliothèque de voix ElevenLabs → « ID »).
+- **Site** : le service existant. Supprime l'ancienne variable `APP_PASSWORD`. Networking → Generate Domain.
+- **Worker** : New → GitHub Repo → même dépôt → Settings → **Custom Start Command** = `npm run worker`. Pas de domaine.
 
-## 2. Déployer sur Railway
+Options du worker : `ELEVENLABS_VOICE_ID` (autre voix), `ELEVENLABS_USD_PAR_CARACTERE`
+(par défaut 0,000167 $, abonnement Starter) pour que le coût affiché colle à ton abonnement.
 
-1. railway.com → connexion avec GitHub.
-2. New Project → Deploy from GitHub repo → ce dépôt.
-3. Dans le service : Settings → **Root Directory** = `tiktok-ia`, **Branch** = la branche du code.
-4. Variables → ajoute les 4 variables du tableau.
-5. Settings → Networking → **Generate Domain**. Ouvre l'URL sur ton iPhone.
-   Identifiant : n'importe quoi. Mot de passe : `APP_PASSWORD`.
+## Coût par vidéo
 
-Railway voit le `Dockerfile` et installe FFmpeg tout seul.
+Le coût Claude est calculé à partir des tokens vraiment consommés. ElevenLabs et fal.ai sont calculés
+à partir des caractères et des images vraiment produits × le tarif. Environ 0,25 $ par vidéo, échecs compris.
+Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppression après 30 jours).
 
-## Coût estimé par vidéo (environ 50 s)
+## Tests
 
-| Poste | Coût |
-|---|---|
-| Script Claude Opus 5.5 | ~0,05–0,08 $ |
-| Voix ElevenLabs (~800 caractères) | ~0,15 $ |
-| 6–9 images FLUX schnell | ~0,02 $ |
-| **Total** | **~0,25 $ par vidéo** |
-| Railway (fixe) | ~5 $/mois |
-
-## Tester le montage sans clé
-
-`npm test` fabrique une fausse vidéo avec FFmpeg et vérifie le format, le son et les sous-titres.
-
-## Limites connues
-
-- Les vidéos sont gardées en mémoire et sur disque temporaire : un redéploiement les efface. Télécharge-les.
-- Les « fruits qui parlent » sont des images animées avec une voix, sans mouvement des lèvres.
+`npm test` : montage FFmpeg, relances, calcul des coûts et, si Postgres est installé,
+le schéma Supabase (chacun ne voit que ses données, limite quotidienne, file d'attente).

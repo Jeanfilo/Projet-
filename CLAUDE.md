@@ -6,10 +6,13 @@ Répondre en français, tutoiement, court et direct.
 
 MVP perso d'un futur SaaS : niche → script Claude (`claude-opus-5-5`, JSON structuré) → voix ElevenLabs (with-timestamps,
 sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 1080x1920 (zoom lent + sous-titres ASS).
-- Next.js 16 (`proxy.ts` = mot de passe Basic via `APP_PASSWORD`), un seul service Docker sur Railway (Root Directory `tiktok-ia`).
-- Tâches en mémoire + fichiers dans /tmp (perdus au redéploiement). Page interroge `/api/jobs/[id]` toutes les 2 s.
-- `npm test` : teste le montage sans clé API. Images animées d'abord, vidéo IA plus tard (mon choix, pas encore confirmé par l'utilisateur).
-- Étape 2 prévue : publication TikTok (API Content Posting, audit nécessaire), comptes, Stripe.
+- Next.js 16 + Supabase (auth email/Google, `proxy.ts` rafraîchit la session). Base : `supabase/schema.sql`
+  (RLS par utilisateur, colonnes écrites par le worker seul, limite 5/24 h par trigger, file `prendre_video()` en skip locked).
+- 2 services Railway, même Dockerfile : site (`npm start`) et worker (`npm run worker`, relances, coûts, purge à 30 jours).
+- `npm test` : montage, relances, coûts, et schéma SQL sur un Postgres jetable.
+- Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
+  par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,
+  régénération d'une scène 3) TikTok Login Kit + Content Posting (posts privés tant que l'appli n'est pas auditée, compte TikTok privé obligatoire).
 
 ## Site Alchimi Deauville (`alchimi/`)
 
