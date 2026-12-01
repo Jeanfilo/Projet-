@@ -16,7 +16,11 @@ sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 10
   avec C en secours. Vidéo créée 2 h avant le créneau, email « à valider », publication directe à l'heure après validation
   (écran `/publier/[id]` conforme aux règles TikTok), sinon brouillon dans la boîte TikTok. Emails Resend sur chaque échec.
   Jetons TikTok lisibles par le serveur seulement. `TIKTOK_AUDITE` débloque les visibilités publiques. Champ `is_aigc` non vérifié.
-- `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, TikTok, séries, et schéma SQL sur un Postgres jetable.
+- Pages publiques : `/` vitrine, `/cgv`, `/confidentialite`, `/mentions-legales` (infos dans `lib/legal.ts`, champs À COMPLÉTER).
+  Espace connecté sur `/app`. Règles d'accès dans `lib/routes.ts` (pages → /login?suivant=…, API → 401). `/compte` : export et suppression RGPD.
+- Sécurité (voir `AUDIT.md`) : jetons TikTok chiffrés (`TOKENS_KEY`), routes privées via `lib/api.ts` (origine + session + erreurs JSON),
+  logs JSON masqués (`lib/log.ts`), en-têtes HTTP (`next.config.ts`), 5 séries max, `/api/sante` + battement du worker (`004-sante-abus.sql`).
+- `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, TikTok, séries, sécurité (dont build canari), RGPD, et SQL sur Postgres jetable.
   `npm run test:ecran` : iPhone virtuel avec un faux Supabase.
 - Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
   par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,

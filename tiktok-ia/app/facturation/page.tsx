@@ -33,7 +33,7 @@ export default function Facturation() {
 
   return (
     <main>
-      <a href="/" className="retour">← Mes vidéos</a>
+      <a href="/app" className="retour">← Mes vidéos</a>
       <h1>Facturation</h1>
       {msg && <p className="hint">{msg}</p>}
 

@@ -64,7 +64,7 @@ test("worker : prend la vidéo, la fabrique, l'envoie et enregistre le coût", {
   const video = { id: "v1", user_id: "u1", niche: "histoire", tentatives: 1, couts: [{ api: "claude", detail: "essai précédent", usd: 0.05 }] };
   const p = spawn("node", ["--import", "./test/fake-apis.ts", "worker.ts"], {
     cwd: root,
-    env: { ...process.env, FAKE_VIDEO: JSON.stringify(video), NEXT_PUBLIC_SUPABASE_URL: "https://projet.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service" },
+    env: { ...process.env, FAKE_VIDEO: JSON.stringify(video), NEXT_PUBLIC_SUPABASE_URL: "https://projet.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service", TOKENS_KEY: Buffer.alloc(32, 1).toString("base64") },
   });
   let out = "";
   const fini = await new Promise<string>((resolve, reject) => {

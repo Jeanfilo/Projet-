@@ -2,6 +2,7 @@
 // Côté serveur uniquement : utilise les clés secrètes.
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
+import { log } from "./log.ts";
 import { PLANS, type PlanId } from "./plans.ts";
 
 // Client « fetch » : marche partout et se teste sans réseau.
@@ -51,6 +52,7 @@ export async function webhook(req: Request): Promise<Response> {
     event = await stripe().webhooks.constructEventAsync(
       await req.text(), req.headers.get("stripe-signature") ?? "", process.env.STRIPE_WEBHOOK_SECRET!);
   } catch {
+    log("warn", "stripe_signature_invalide");
     return new Response("Signature invalide", { status: 400 });
   }
   try {
@@ -73,7 +75,7 @@ export async function webhook(req: Request): Promise<Response> {
       }
     }
   } catch (e) {
-    console.error("webhook", event.type, e);
+    log("error", "stripe_webhook", { type: event.type, evenement: event.id, erreur: e });
     return new Response("Erreur, Stripe va relancer", { status: 500 });
   }
   return Response.json({ recu: true });
@@ -91,6 +93,11 @@ export async function checkout(user: Utilisateur, plan: string, origine: string)
     ...(ab?.stripe_customer_id ? { customer: ab.stripe_customer_id } : { customer_email: user.email }),
     client_reference_id: user.id,
     subscription_data: { metadata: { user_id: user.id } },
+    // CGV acceptées et exécution immédiate demandée (droit de rétractation) : case à cocher obligatoire chez Stripe.
+    // Nécessite l'URL des CGV dans Stripe → Paramètres → Détails publics.
+    consent_collection: { terms_of_service: "required" },
+    custom_text: { terms_of_service_acceptance: { message:
+      `J'accepte les [conditions générales](${origine}/cgv) et je demande que le service commence immédiatement. Si je me rétracte sous 14 jours, je paierai les vidéos déjà générées.` } },
     success_url: `${origine}/facturation?ok=1`,
     cancel_url: `${origine}/facturation`,
     locale: "fr",

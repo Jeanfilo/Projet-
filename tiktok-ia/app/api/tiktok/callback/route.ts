@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/stripe";
 import { utilisateur } from "@/lib/supabase-server";
+import { log } from "@/lib/log";
 import { connecter } from "@/lib/tiktok";
 
 export async function GET(req: Request) {
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
     await connecter(admin(), user.id, code);
     return retour("ok");
   } catch (e) {
-    console.error("tiktok callback", e);
+    log("error", "tiktok_connexion", { user: user.id, erreur: e });
     return retour("erreur");
   }
 }

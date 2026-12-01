@@ -1,154 +1,96 @@
-"use client";
-import { useCallback, useEffect, useState } from "react";
 import { NICHES, type NicheId } from "@/lib/niches";
-import type { Script } from "@/lib/pipeline";
-import { PLANS } from "@/lib/plans";
-import { chargerAbonnement, supabase, type Abonnement } from "@/lib/supabase";
+import { PLANS, type PlanId } from "@/lib/plans";
+import Pied from "./pied";
 
-type Video = {
-  id: string; niche: NicheId; status: "en_attente" | "en_cours" | "pret" | "erreur"; etape: string;
-  erreur: string | null; script: Script | null; cout_total_usd: number; fichier: string | null; created_at: string;
-  creneau: string | null; publication_status: string | null; publication_erreur: string | null;
+export const metadata = {
+  title: "Vidéos TikTok IA · Des vidéos TikTok qui se font toutes seules",
+  description: "Choisis une niche, l'IA écrit, fait la voix, les images et les sous-titres. Tu valides, la vidéo part sur TikTok à l'heure prévue.",
 };
-const LIBELLE = { en_attente: "⏳ En attente", en_cours: "⚙️ En cours", pret: "✅ Prête", erreur: "❌ Échec" };
-const PUBLICATION: Record<string, string> = {
-  a_valider: "🕒 À valider", programmee: "📅 Programmée", en_publication: "📤 Envoi à TikTok…", brouillon_en_cours: "📤 Envoi en brouillon…",
-  publiee: "🎉 Publiée sur TikTok", brouillon_envoye: "📥 En brouillon dans ton TikTok", echec: "⚠️ Publication échouée",
-};
-const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
 
-export default function Home() {
-  const [mesNiches, setMesNiches] = useState<NicheId[]>([]);
-  const [videos, setVideos] = useState<Video[]>([]);
-  const [ouverte, setOuverte] = useState<{ id: string; url: string; dl: string } | null>(null);
-  const [msg, setMsg] = useState("");
-  const [abo, setAbo] = useState<{ ab: Abonnement | null; utilisees: number } | null>(null);
+const INSCRIPTION = "/login?suivant=%2Ffacturation";
+// shortcut: aperçus illustratifs en CSS ; à remplacer par de vraies vidéos générées dès qu'il y en a.
+const EXEMPLES: { niche: NicheId; fond: string; emoji: string; accroche: string; legende: string }[] = [
+  { niche: "fruits", fond: "linear-gradient(160deg,#ff5f6d,#ffc371)", emoji: "🍓", accroche: "JE NE SUIS PAS UNE BAIE", legende: "La fraise balance son secret" },
+  { niche: "faits", fond: "linear-gradient(160deg,#1f5bff,#7c3aed)", emoji: "🐙", accroche: "3 CŒURS, SANG BLEU", legende: "Le poulpe est un alien" },
+  { niche: "histoire", fond: "linear-gradient(160deg,#3a2a1a,#b07d3c)", emoji: "🏛️", accroche: "IL A RÉGNÉ 20 MINUTES", legende: "Le roi le plus bref de France" },
+];
+const FAQ: [string, string][] = [
+  ["Je dois savoir monter des vidéos ?", "Non. Tu choisis une niche, l'appli écrit le script, fait la voix off, les images, les sous-titres et le montage vertical 9:16."],
+  ["Combien de temps pour une vidéo ?", "En général 1 à 3 minutes. Tu peux fermer la page : tu retrouves la vidéo dans ton historique."],
+  ["Les vidéos partent toutes seules sur TikTok ?", "Avec une série, la vidéo est prête 2 h avant l'heure choisie et tu reçois un email. Tu la regardes, tu ajustes la légende, tu valides : elle part à l'heure pile. Si tu n'as pas validé à temps, elle arrive en brouillon dans ton TikTok, pour que tu gardes toujours la main."],
+  ["Les vidéos sont-elles signalées comme générées par IA ?", "Oui, toujours, comme TikTok le demande. C'est aussi plus honnête avec ton audience."],
+  ["Je peux annuler quand je veux ?", "Oui, en un clic depuis la page Facturation. Pas d'engagement : l'abonnement s'arrête à la fin du mois payé."],
+  ["Les vidéos m'appartiennent ?", "Tu peux les utiliser librement, y compris pour ton activité. Détails dans les conditions générales."],
+  ["Et mes données ?", "Hébergées dans l'Union européenne, jamais revendues. Tu peux tout exporter ou supprimer ton compte en un clic."],
+  ["Une vidéo a raté, elle compte dans mon quota ?", "Non. Les vidéos en échec ne sont pas décomptées."],
+];
 
-  const charger = useCallback(async () => {
-    const { data } = await supabase().from("videos")
-      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at, creneau, publication_status, publication_erreur")
-      .order("created_at", { ascending: false }).limit(30);
-    setVideos((data as Video[]) ?? []);
-    chargerAbonnement().then(setAbo);
-  }, []);
-
-  useEffect(() => {
-    supabase().from("niches_choisies").select("niche").then(({ data }) => setMesNiches((data ?? []).map((d) => d.niche)));
-    charger();
-  }, [charger]);
-
-  // Rafraîchit toutes les 3 s tant qu'une vidéo est en préparation.
-  const enCours = videos.some((v) => v.status === "en_attente" || v.status === "en_cours");
-  useEffect(() => {
-    if (!enCours) return;
-    const t = setInterval(charger, 3000);
-    return () => clearInterval(t);
-  }, [enCours, charger]);
-
-  async function basculer(n: NicheId) {
-    const on = mesNiches.includes(n);
-    setMesNiches(on ? mesNiches.filter((x) => x !== n) : [...mesNiches, n]);
-    const t = supabase().from("niches_choisies");
-    const { error } = on ? await t.delete().eq("niche", n) : await t.insert({ niche: n });
-    if (error) setMsg(`Erreur : ${error.message}`);
-  }
-
-  async function generer(niche: NicheId) {
-    setMsg("");
-    const { error } = await supabase().from("videos").insert({ niche });
-    if (error) return setMsg(error.message);
-    setMsg("Ajoutée à la file. Tu peux fermer la page, elle continue.");
-    charger();
-  }
-
-  async function ouvrir(v: Video) {
-    const s = supabase().storage.from("videos");
-    const [lecture, dl] = await Promise.all([
-      s.createSignedUrl(v.fichier!, 3600),
-      s.createSignedUrl(v.fichier!, 3600, { download: "tiktok.mp4" }),
-    ]);
-    if (lecture.data && dl.data) setOuverte({ id: v.id, url: lecture.data.signedUrl, dl: dl.data.signedUrl });
-    else setMsg("Vidéo introuvable.");
-  }
-
-  async function deconnexion() {
-    await supabase().auth.signOut();
-    location.href = "/login";
-  }
-
+export default function Accueil() {
   return (
-    <main>
-      <h1>Vidéos TikTok IA</h1>
-      <nav className="chips"><a className="lien" href="/series">📅 Séries</a><a className="lien" href="/facturation">💳 Facturation</a></nav>
-      <a href="/facturation" className="bandeau">
-        {!abo ? "…" : abo.ab && ["active", "trialing"].includes(abo.ab.status)
-          ? `${abo.utilisees} / ${abo.ab.quota} vidéos ce mois-ci · ${abo.ab.plan ? PLANS[abo.ab.plan].nom : ""}`
-          : abo.ab && ["past_due", "unpaid"].includes(abo.ab.status) ? "⚠️ Paiement échoué : mets à jour ta carte"
-          : "Choisis une formule pour générer des vidéos"}
-        <span>Facturation →</span>
-      </a>
+    <main className="vitrine">
+      <header className="entete">
+        <strong>🎬 Vidéos TikTok IA</strong>
+        <a href="/login">Se connecter</a>
+      </header>
 
-      <h2>Mes niches</h2>
-      <div className="chips">
-        {(Object.keys(NICHES) as NicheId[]).map((n) => (
-          <button key={n} className={mesNiches.includes(n) ? "on" : ""} onClick={() => basculer(n)} aria-pressed={mesNiches.includes(n)}>
-            {NICHES[n].label}
-          </button>
+      <section className="hero">
+        <h1>Des vidéos TikTok qui se font toutes seules</h1>
+        <p>Choisis une niche. L'IA écrit, fait la voix, les images et les sous-titres. Tu valides, la vidéo part sur TikTok à l'heure que tu veux.</p>
+        <a className="go" href={INSCRIPTION}>Créer mes vidéos</a>
+        <a className="secondaire" href="#prix">Voir les prix</a>
+      </section>
+
+      <section aria-labelledby="exemples">
+        <h2 id="exemples">À quoi ça ressemble</h2>
+        <div className="exemples">
+          {EXEMPLES.map((e) => (
+            <figure key={e.niche} className="telephone" style={{ background: e.fond }}>
+              <span className="emoji" aria-hidden="true">{e.emoji}</span>
+              <span className="sous-titre">{e.accroche}</span>
+              <figcaption>{NICHES[e.niche].label}<br /><small>{e.legende}</small></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="petit">Aperçus illustratifs. Format 9:16, 30 à 60 s, voix off française, sous-titres incrustés.</p>
+      </section>
+
+      <section aria-labelledby="comment">
+        <h2 id="comment">Comment ça marche</h2>
+        <ol className="etapes">
+          <li><strong>Choisis une niche</strong> et un rythme : par exemple une vidéo par jour à 18 h.</li>
+          <li><strong>L'IA prépare la vidéo</strong> : script accrocheur, voix off, images, sous-titres, description et hashtags.</li>
+          <li><strong>Tu valides</strong> depuis ton téléphone, elle part sur TikTok à l'heure prévue.</li>
+        </ol>
+      </section>
+
+      <section id="prix" aria-labelledby="titre-prix">
+        <h2 id="titre-prix">Prix</h2>
+        <p className="petit">Sans engagement. Annulable en un clic.</p>
+        {(Object.keys(PLANS) as PlanId[]).map((id) => (
+          <article key={id} className={`carte ${id === "createur" ? "vedette" : ""}`}>
+            {id === "createur" && <span className="badge">Le plus choisi pour démarrer</span>}
+            <div className="ligne"><strong>{PLANS[id].nom}</strong><strong>{PLANS[id].prix} €/mois</strong></div>
+            <p className="petit">{PLANS[id].quota} vidéos par mois · {PLANS[id].pitch}</p>
+            <a className="go" href={`/login?suivant=${encodeURIComponent(`/facturation?plan=${id}`)}`}>Choisir {PLANS[id].nom}</a>
+          </article>
         ))}
-      </div>
+      </section>
 
-      {mesNiches.length === 0 && <p className="hint">Choisis au moins une niche ci-dessus.</p>}
-      {mesNiches.map((n) => (
-        <button key={n} className="go" onClick={() => generer(n)}>Générer : {NICHES[n].label}</button>
-      ))}
-      {msg && <p className="hint">{msg}</p>}
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions fréquentes</h2>
+        {FAQ.map(([q, r]) => (
+          <details key={q} className="faq">
+            <summary>{q}</summary>
+            <p>{r}</p>
+          </details>
+        ))}
+      </section>
 
-      <h2>Historique</h2>
-      {videos.length === 0 && <p className="hint">Aucune vidéo pour l'instant.</p>}
-      {videos.map((v) => (
-        <article key={v.id} className="carte">
-          <div className="ligne">
-            <strong>{v.script?.titre ?? NICHES[v.niche]?.label ?? v.niche}</strong>
-            <span>{LIBELLE[v.status]}</span>
-          </div>
-          <div className="petit">
-            {new Date(v.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
-            {" · "}{Number(v.cout_total_usd).toFixed(2).replace(".", ",")} $
-            {(v.status === "en_attente" || v.status === "en_cours") && ` · ${v.etape}`}
-          </div>
-          {v.erreur && <p className="err">{v.status === "erreur" ? "Erreur" : "Dernière erreur"} : {v.erreur}</p>}
-          {v.publication_status && (
-            <p className="petit">
-              {PUBLICATION[v.publication_status]}
-              {v.creneau && ["a_valider", "programmee"].includes(v.publication_status) && ` · ${heure(v.creneau)}`}
-              {v.publication_status === "echec" && v.publication_erreur && ` : ${v.publication_erreur}`}
-            </p>
-          )}
-          {v.status === "pret" && v.fichier && [null, "a_valider", "echec"].includes(v.publication_status) && (
-            <a className="go" href={`/publier/${v.id}`}>{v.publication_status === "a_valider" ? "Valider pour TikTok" : "Publier sur TikTok"}</a>
-          )}
-          {v.status === "pret" && v.fichier && ouverte?.id !== v.id && <button onClick={() => ouvrir(v)}>Voir la vidéo</button>}
-          {v.status === "pret" && !v.fichier && <p className="petit">Fichier supprimé après 30 jours.</p>}
-          {ouverte?.id === v.id && v.script && <Lecteur video={ouverte} script={v.script} />}
-        </article>
-      ))}
-
-      <button className="discret" onClick={deconnexion}>Se déconnecter</button>
+      <section className="hero">
+        <h2>Prêt à publier sans y passer tes soirées ?</h2>
+        <a className="go" href={INSCRIPTION}>Créer mon compte</a>
+      </section>
+      <Pied />
     </main>
-  );
-}
-
-function Lecteur({ video, script }: { video: { url: string; dl: string }; script: Script }) {
-  const [copie, setCopie] = useState(false);
-  const legende = `${script.description}\n\n${script.hashtags.join(" ")}`;
-  return (
-    <>
-      <video src={video.url} controls playsInline />
-      <a className="go" href={video.dl}>Télécharger la vidéo</a>
-      <textarea readOnly value={legende} rows={5} aria-label="Description et hashtags" />
-      <button onClick={() => navigator.clipboard.writeText(legende).then(() => setCopie(true))}>
-        {copie ? "Copié ✓" : "Copier description + hashtags"}
-      </button>
-    </>
   );
 }

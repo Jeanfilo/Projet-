@@ -1,9 +1,7 @@
+import { api } from "@/lib/api";
 import { checkout, origine } from "@/lib/stripe";
-import { utilisateur } from "@/lib/supabase-server";
 
-export async function POST(req: Request) {
-  const user = await utilisateur();
-  if (!user) return Response.json({ erreur: "Connecte-toi d'abord." }, { status: 401 });
+export const POST = api(async (req, user) => {
   const { plan } = (await req.json().catch(() => ({}))) as { plan?: string };
-  return Response.json(await checkout({ id: user.id, email: user.email }, plan ?? "", origine(req)));
-}
+  return checkout(user, plan ?? "", origine(req));
+});

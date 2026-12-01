@@ -1,5 +1,7 @@
 // TikTok : connexion (Login Kit) et publication (Content Posting API). Côté serveur uniquement.
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { chiffrer, dechiffrer } from "./chiffrement.ts";
+import { log } from "./log.ts";
 import { Definitive, HttpError, retry } from "./pipeline.ts";
 
 const API = "https://open.tiktokapis.com/v2";
@@ -64,8 +66,9 @@ export function urlAutorisation(state: string) {
 
 const formJetons = () => ({ client_key: process.env.TIKTOK_CLIENT_KEY!, client_secret: process.env.TIKTOK_CLIENT_SECRET! });
 const lignesJetons = (j: Jetons) => ({
-  access_token: j.access_token,
-  refresh_token: j.refresh_token, // TikTok en donne un nouveau à chaque renouvellement : on garde toujours le dernier
+  // Chiffrés en base. TikTok donne un nouveau refresh_token à chaque renouvellement : on garde toujours le dernier.
+  access_token: chiffrer(j.access_token),
+  refresh_token: chiffrer(j.refresh_token),
   expire_le: new Date(Date.now() + j.expires_in * 1000).toISOString(),
   refresh_expire_le: new Date(Date.now() + (j.refresh_expires_in ?? 365 * 86400) * 1000).toISOString(),
 });
@@ -88,9 +91,9 @@ export async function jeton(db: SupabaseClient, userId: string): Promise<string>
   const { data: c, error } = await db.from("tiktok_comptes").select("access_token, refresh_token, expire_le").eq("user_id", userId).maybeSingle();
   if (error) throw new Error(error.message);
   if (!c) throw new Definitive("Aucun compte TikTok connecté (page Séries).");
-  if (new Date(c.expire_le).getTime() > Date.now() + 5 * 60_000) return c.access_token;
+  if (new Date(c.expire_le).getTime() > Date.now() + 5 * 60_000) return dechiffrer(c.access_token);
   const j = await appel<Jetons>("/oauth/token/", null, undefined,
-    { ...formJetons(), grant_type: "refresh_token", refresh_token: c.refresh_token })
+    { ...formJetons(), grant_type: "refresh_token", refresh_token: dechiffrer(c.refresh_token) })
     .catch((e) => { throw e instanceof Definitive ? new Definitive("Connexion TikTok expirée : reconnecte ton compte (page Séries).") : e; });
   const { error: e2 } = await db.from("tiktok_comptes").update(lignesJetons(j)).eq("user_id", userId);
   if (e2) throw new Error(e2.message);
@@ -119,3 +122,11 @@ export async function envoyer(token: string, video: Buffer, post: PostInfo | nul
 
 export const statut = (token: string, publish_id: string) =>
   appel<{ status: string; fail_reason?: string }>("/post/publish/status/fetch/", token, { publish_id });
+
+// Révoque l'accès chez TikTok (déconnexion, suppression de compte). Au mieux : une erreur ici ne bloque rien.
+export async function revoquer(db: SupabaseClient, userId: string) {
+  const { data: c } = await db.from("tiktok_comptes").select("access_token").eq("user_id", userId).maybeSingle();
+  if (!c) return;
+  await appel("/oauth/revoke/", null, undefined, { ...formJetons(), token: dechiffrer(c.access_token) })
+    .catch((e) => log("warn", "tiktok_revoke", { user: userId, erreur: e }));
+}

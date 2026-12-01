@@ -2,11 +2,12 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { createClient } from "@supabase/supabase-js";
+import { chiffrer, dechiffrer } from "../lib/chiffrement.ts";
 import { postInfo, valider, verifier, type Choix } from "../lib/publication.ts";
 import { Definitive } from "../lib/pipeline.ts";
 import { connecter, envoyer, jeton, urlAutorisation, type Createur } from "../lib/tiktok.ts";
 
-Object.assign(process.env, { TIKTOK_CLIENT_KEY: "ck", TIKTOK_CLIENT_SECRET: "cs", SITE_URL: "https://site.fr" });
+Object.assign(process.env, { TIKTOK_CLIENT_KEY: "ck", TIKTOK_CLIENT_SECRET: "cs", SITE_URL: "https://site.fr", TOKENS_KEY: Buffer.alloc(32, 2).toString("base64") });
 const db = createClient("https://projet.supabase.co", "service", { auth: { persistSession: false } });
 
 let appels: { url: string; method: string; headers: Record<string, string>; body: string }[];
@@ -65,20 +66,24 @@ test("connexion : URL d'autorisation puis jetons et profil enregistrés", async 
   assert.equal(f.get("grant_type"), "authorization_code");
   assert.equal(f.get("client_secret"), "cs");
   assert.equal(compte!.display_name, "Moi");
-  assert.equal(compte!.access_token, "acc-authorization_code");
+  // Jetons chiffrés en base : jamais en clair
+  assert.ok(!JSON.stringify(compte).includes("acc-authorization_code"));
+  assert.ok(!JSON.stringify(compte).includes("nouveau-refresh"));
+  assert.equal(dechiffrer(compte!.access_token as string), "acc-authorization_code");
   assert.equal(compte!.user_id, "u1");
 });
 
 test("jeton : réutilisé s'il est valide, renouvelé sinon (nouveau refresh gardé), message clair s'il a expiré", async () => {
-  compte = { access_token: "valide", refresh_token: "r1", expire_le: new Date(Date.now() + 3600_000).toISOString() };
+  compte = { access_token: chiffrer("valide"), refresh_token: chiffrer("r1"), expire_le: new Date(Date.now() + 3600_000).toISOString() };
   assert.equal(await jeton(db, "u1"), "valide");
   assert.equal(appels.length, 1);
 
-  compte = { access_token: "vieux", refresh_token: "r1", expire_le: new Date(Date.now() + 60_000).toISOString() };
+  compte = { access_token: chiffrer("vieux"), refresh_token: chiffrer("r1"), expire_le: new Date(Date.now() + 60_000).toISOString() };
   assert.equal(await jeton(db, "u1"), "acc-refresh_token");
-  assert.equal(compte.refresh_token, "nouveau-refresh");
+  assert.equal(new URLSearchParams(appels.at(-2)!.body).get("refresh_token"), "r1"); // envoyé déchiffré à TikTok
+  assert.equal(dechiffrer(compte.refresh_token as string), "nouveau-refresh");
 
-  compte = { access_token: "vieux", refresh_token: "perime", expire_le: new Date(0).toISOString() };
+  compte = { access_token: chiffrer("vieux"), refresh_token: chiffrer("perime"), expire_le: new Date(0).toISOString() };
   await assert.rejects(jeton(db, "u1"), (e: Error) => e instanceof Definitive && /reconnecte/i.test(e.message));
   compte = null;
   await assert.rejects(jeton(db, "u1"), /Aucun compte TikTok/);

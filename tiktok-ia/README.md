@@ -14,11 +14,11 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
 1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
 2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
-   Puis une nouvelle requête avec `supabase/002-abonnements.sql` → **Run**, puis `supabase/003-series-tiktok.sql` → **Run**.
+   Puis, dans l'ordre, une requête par fichier : `002-abonnements.sql`, `003-series-tiktok.sql`, `004-sante-abus.sql`.
 3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
    La clé `service_role` donne accès à tout : elle ne va que dans le worker.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
-   Redirect URLs = `https://ton-domaine-railway/auth/callback`.
+   Redirect URLs = `https://ton-domaine-railway/auth/callback**` (les `**` gardent la page de retour après connexion).
 
 5. **Ton accès gratuit** (sans payer ta propre appli) : connecte-toi une fois, puis SQL Editor →
    `insert into abonnements (user_id, plan, quota, status, periode_debut, periode_fin) select id, 'pro', 1000, 'active', now(), now() + interval '10 years' from auth.users where email = 'ton@email.fr';`
@@ -42,7 +42,8 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 | `SUPABASE_SERVICE_ROLE_KEY` | ✓ (webhook Stripe) | ✓ |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | ✓ | |
 | `STRIPE_PRICE_DECOUVERTE`, `STRIPE_PRICE_CREATEUR`, `STRIPE_PRICE_PRO` | ✓ | |
-| `SITE_URL` (ex. `https://ton-domaine`, sans / final) | ✓ | ✓ |
+| `SITE_URL` (ex. `https://ton-domaine`, sans / final ; sert aussi à refuser les requêtes d'autres sites) | ✓ | ✓ |
+| `TOKENS_KEY` (chiffre les jetons TikTok, la même sur les 2 services) | ✓ | ✓ |
 | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | ✓ | ✓ |
 | `TIKTOK_AUDITE` = `true` seulement après l'audit TikTok | ✓ | |
 | `RESEND_API_KEY`, `RESEND_FROM` | | ✓ |
@@ -53,6 +54,10 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 
 Options du worker : `ELEVENLABS_VOICE_ID` (autre voix), `ELEVENLABS_USD_PAR_CARACTERE`
 (par défaut 0,000167 $, abonnement Starter) pour que le coût affiché colle à ton abonnement.
+
+Générer `TOKENS_KEY` (garde-la dans un gestionnaire de mots de passe) :
+`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`
+Sans Node sous la main, je peux la générer pour toi, mais elle passerait alors par la conversation.
 
 ## 3. Stripe (commence en mode Test)
 
@@ -67,8 +72,10 @@ Options du worker : `ELEVENLABS_VOICE_ID` (autre voix), `ELEVENLABS_USD_PAR_CARA
    l'annulation (« à la fin de la période ») et le changement de formule entre les 3 produits.
 6. **Paramètres → Facturation → Abonnements et e-mails** : active les **relances intelligentes** (Smart Retries)
    et les e-mails de paiement échoué. Après les relances, choisis « annuler l'abonnement ».
-7. Teste avec la carte `4242 4242 4242 4242` (date future, n'importe quel code). Carte refusée : `4000 0000 0000 0341`.
-8. Quand tout marche : refais les étapes 2 à 6 en mode Live et remplace les variables.
+7. **Paramètres → Détails publics** : URL des conditions d'utilisation = `https://ton-domaine/cgv` (obligatoire pour la case
+   « J'accepte les CGV » au paiement).
+8. Teste avec la carte `4242 4242 4242 4242` (date future, n'importe quel code). Carte refusée : `4000 0000 0000 0341`.
+9. Quand tout marche : refais les étapes 2 à 7 en mode Live et remplace les variables.
 
 Paiement échoué : la génération se met en pause tout de suite, l'utilisateur voit une alerte avec un bouton
 pour changer de carte, et Stripe relance le paiement tout seul. Annulation : l'abonnement reste actif
@@ -100,6 +107,17 @@ dans la doc TikTok : à contrôler au premier vrai post en Sandbox.
 domaine dans Resend → Domains, puis `RESEND_FROM` = `Vidéos TikTok IA <noreply@ton-domaine>`. Sans clé, l'appli marche,
 mais n'envoie pas d'emails.
 
+## 5. Pages publiques, RGPD, surveillance
+
+- `/` vitrine (exemples, prix, FAQ), `/mentions-legales`, `/cgv`, `/confidentialite` : **remplis `lib/legal.ts`** avant d'ouvrir.
+  URL de la politique de confidentialité à donner à TikTok : `https://ton-domaine/confidentialite` ; conditions : `https://ton-domaine/cgv`.
+- `/compte` : export de toutes les données (JSON) et suppression du compte (abonnement arrêté, TikTok révoqué, tout effacé).
+- `/api/sante` : 200 si la base répond et si le worker s'est signalé il y a moins de 3 min, sinon 503. Branche-le sur
+  UptimeRobot ou Better Stack (gratuits) avec une alerte par email. Ne le mets pas en « healthcheck » Railway du site :
+  une panne du worker bloquerait le déploiement du site.
+- Logs : une ligne JSON par événement dans Railway → filtre `"niveau":"error"`.
+- Audit complet et reste à faire : `AUDIT.md`.
+
 ## Prix et marge
 
 | Formule | Prix TTC | Vidéos/mois | Prix par vidéo | Marge brute si tout le quota est utilisé |
@@ -130,5 +148,8 @@ Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppre
 - `npm test` couvre aussi TikTok et les séries : jetons (renouvellement, expiration), envoi direct et brouillon,
   erreurs TikTok, règles de validation, planification SQL (fenêtre de 2 h, une seule fois par créneau, quota),
   et le vrai worker sur chaque scénario (à valider, publiée, brouillon de secours, échec, emails).
+- `npm test` couvre aussi la sécurité (accès, redirections, origine, chiffrement, logs, **aucun secret dans le code du
+  navigateur** via un build « canari ») et le RGPD (export sans jetons, suppression dans le bon ordre).
 - `npm run test:ecran` : l'écran sur iPhone virtuel avec un faux Supabase (connexion, niches, génération,
-  rafraîchissement, lecture, téléchargement, limite, facturation, séries, validation TikTok). Nécessite Playwright.
+  rafraîchissement, lecture, téléchargement, limite, facturation, séries, validation TikTok, vitrine, pages légales,
+  inscription, compte). Nécessite Playwright.

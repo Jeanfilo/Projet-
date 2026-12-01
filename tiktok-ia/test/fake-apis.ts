@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { chiffrer } from "../lib/chiffrement.ts";
 
 const tmp = mkdtempSync(path.join(os.tmpdir(), "fakes-"));
 const ff = (args: string[], out: string) => (execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args, out]), readFileSync(out));
@@ -78,7 +79,8 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
   if (url.pathname === "/rest/v1/rpc/prendre_video") return json(fakes.supabase.aPrendre.splice(0, 1));
   if (url.pathname === "/rest/v1/rpc/prendre_publication") return json(fakes.supabase.aPublier.splice(0, 1));
   if (url.pathname === "/rest/v1/rpc/creer_videos_series") return json(fakes.supabase.erreursSeries.splice(0));
-  if (url.pathname === "/rest/v1/tiktok_comptes") return json([{ access_token: "tok", refresh_token: "r", expire_le: new Date(Date.now() + 86400_000).toISOString() }]);
+  if (url.pathname === "/rest/v1/tiktok_comptes") return json([{ access_token: chiffrer("tok"), refresh_token: chiffrer("r"), expire_le: new Date(Date.now() + 86400_000).toISOString() }]);
+  if (url.pathname === "/rest/v1/sante") { console.log("BATTEMENT"); return new Response(null, { status: 201 }); }
   if (url.pathname === "/rest/v1/videos" && req.method === "PATCH" && url.searchParams.has("publication_status")) return json([]); // purge des publications bloquées
   if (url.pathname.startsWith("/storage/v1/object/") && req.method === "GET") return new Response(JPEG); // téléchargement d'une vidéo
   if (url.pathname === "/rest/v1/videos" && req.method === "PATCH") {

@@ -30,6 +30,7 @@ createServer((req, res) => {
   req.on("data", (d) => (body += d));
   req.on("end", () => {
     const p = url.pathname;
+    if (p === "/auth/v1/logout") { res.writeHead(204, cors); return res.end(); }
     if (p === "/auth/v1/user") return req.headers.authorization ? json(user) : json({ message: "no" }, 401);
     if (p === "/rest/v1/niches_choisies" && req.method === "GET") return json(etat.niches.map((niche) => ({ niche })));
     if (p === "/rest/v1/niches_choisies" && req.method === "POST") { etat.niches.push(JSON.parse(body).niche); return json(null, 201); }
@@ -87,10 +88,34 @@ const session = { access_token: jwt, token_type: "bearer", expires_in: 3600, exp
 
 const browser = await chromium.launch();
 try {
-  // Sans session : renvoyé vers la connexion
+  // --- Visiteur : vitrine, prix, FAQ, pages légales, parcours d'inscription ---
   const anonyme = await (await browser.newContext(devices["iPhone 13"])).newPage();
+  const erreursAnonyme: string[] = [];
+  anonyme.on("pageerror", (e: Error) => erreursAnonyme.push(e.message));
   await anonyme.goto(`http://localhost:${SITE}/`);
-  assert.match(anonyme.url(), /\/login$/);
+  await anonyme.getByRole("heading", { name: "Des vidéos TikTok qui se font toutes seules" }).waitFor();
+  for (const t of ["19 €/mois", "45 €/mois", "99 €/mois", "Aperçus illustratifs", "Questions fréquentes"]) await anonyme.getByText(t).first().waitFor();
+  await anonyme.getByText("Je peux annuler quand je veux ?").click();
+  await anonyme.getByText("en un clic depuis la page Facturation").waitFor();
+  const largeur = await anonyme.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  assert.ok(largeur <= 0, `pas de défilement horizontal (${largeur}px)`);
+  await anonyme.screenshot({ path: path.join(os.tmpdir(), "vitrine-iphone.png"), fullPage: true });
+  for (const [lien, titre] of [["Mentions légales", "Mentions légales"], ["CGV", "Conditions générales de vente et d'utilisation"], ["Confidentialité", "Politique de confidentialité"]]) {
+    await anonyme.goto(`http://localhost:${SITE}/`);
+    await anonyme.getByRole("link", { name: lien, exact: true }).click();
+    await anonyme.getByRole("heading", { name: titre, level: 1 }).waitFor();
+  }
+  await anonyme.getByText("Utilisation des données TikTok").waitFor(); // exigé par l'audit TikTok
+  await anonyme.goto(`http://localhost:${SITE}/`);
+  await anonyme.getByRole("link", { name: "Choisir Créateur" }).click();
+  await anonyme.getByRole("heading", { name: "Crée ton compte" }).waitFor();
+  assert.match(anonyme.url(), /\/login\?suivant=%2Ffacturation%3Fplan%3Dcreateur$/);
+  // Une page privée renvoie vers la connexion, puis y reviendra
+  await anonyme.goto(`http://localhost:${SITE}/series`);
+  assert.match(anonyme.url(), /\/login\?suivant=%2Fseries$/);
+  const api = await anonyme.request.get(`http://localhost:${SITE}/api/compte/export`);
+  assert.equal(api.status(), 401, "API privée sans session : 401");
+  assert.deepEqual(erreursAnonyme, []);
 
   const ctx = await browser.newContext(devices["iPhone 13"]);
   await ctx.addCookies([{ name: "sb-localhost-auth-token", value: `base64-${b64url(session)}`, domain: "localhost", path: "/" }]);
@@ -109,7 +134,7 @@ try {
   await page.reload();
   await page.getByText("Paiement échoué.").waitFor();
   await page.getByRole("button", { name: "Mettre à jour ma carte" }).waitFor();
-  await page.goto(`http://localhost:${SITE}/`);
+  await page.goto(`http://localhost:${SITE}/app`);
   await page.getByText("⚠️ Paiement échoué").waitFor();
 
   // Abonnement actif et annulé : reste actif jusqu'à la date, bouton de gestion
@@ -122,7 +147,7 @@ try {
   etat.abo = aboActif;
 
   await page.goto(`http://localhost:${SITE}/`);
-  assert.match(page.url(), /:\d+\/$/, "connecté : reste sur l'accueil");
+  assert.match(page.url(), /\/app$/, "connecté : l'accueil mène à l'espace");
   await page.getByText("0 / 30 vidéos ce mois-ci · Créateur").waitFor();
   await page.getByText("Choisis au moins une niche").waitFor();
 
@@ -183,7 +208,7 @@ try {
   const creneau = new Date(Date.now() + 2 * 3600_000).toISOString();
   etat.videos = [{ id: "vs", niche: "faits", status: "pret", etape: "Terminé", erreur: null, script: SCRIPT, cout_total_usd: 0.3, fichier: "u1/v.mp4",
     created_at: new Date().toISOString(), creneau, publication_status: "a_valider", publication_erreur: null }];
-  await page.goto(`http://localhost:${SITE}/`);
+  await page.goto(`http://localhost:${SITE}/app`);
   await page.getByText("🕒 À valider").waitFor();
   let envoye: Record<string, unknown> | null = null;
   await page.route("**/api/tiktok/createur", (r: { fulfill: (o: object) => void }) => r.fulfill({ json: { audite: false, createur: {
@@ -215,6 +240,23 @@ try {
   await page.getByText(/Publication programmée à \d\d:\d\d/).waitFor();
   assert.deepEqual(envoye, { video_id: "vs", titre: "Ma légende #test", privacy_level: "SELF_ONLY", commentaires: true, duo: false, stitch: false,
     commercial: false, ma_marque: false, marque_tierce: false, consentement: true });
+
+  // --- Mon compte : export et suppression ---
+  let suppression: Record<string, unknown> | null = null;
+  await page.route("**/api/compte/supprimer", (r: { request: () => { postDataJSON: () => Record<string, unknown> }; fulfill: (o: object) => void }) => {
+    suppression = r.request().postDataJSON();
+    r.fulfill({ json: { ok: true } });
+  });
+  await page.goto(`http://localhost:${SITE}/compte`);
+  await page.getByText("moi@test.fr").waitFor();
+  assert.equal(await page.getByRole("link", { name: "Exporter mes données" }).getAttribute("href"), "/api/compte/export");
+  const supprimer = page.getByRole("button", { name: "Supprimer définitivement mon compte" });
+  assert.equal(await supprimer.isDisabled(), true);
+  await page.getByLabel("Tape SUPPRIMER pour confirmer").fill("SUPPRIMER");
+  await page.screenshot({ path: path.join(os.tmpdir(), "compte-iphone.png"), fullPage: true });
+  await supprimer.click();
+  await page.waitForURL(`http://localhost:${SITE}/`);
+  assert.deepEqual(suppression, { confirmation: "SUPPRIMER" });
 
   assert.deepEqual(erreurs, [], "aucune erreur JavaScript");
   console.log("ÉCRAN OK — capture :", path.join(os.tmpdir(), "ecran-iphone.png"));

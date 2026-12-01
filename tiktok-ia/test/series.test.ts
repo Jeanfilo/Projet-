@@ -15,7 +15,7 @@ function worker(env: Record<string, string>, fin: RegExp, delai = 60_000): Promi
     const p = spawn("node", ["--import", "./test/fake-apis.ts", "worker.ts"], {
       cwd: root,
       env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: "https://projet.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service",
-        ANTHROPIC_API_KEY: "t", ELEVENLABS_API_KEY: "t", FAL_KEY: "t", RESEND_API_KEY: "re_test", SITE_URL: "https://site.fr", ...env },
+        ANTHROPIC_API_KEY: "t", ELEVENLABS_API_KEY: "t", FAL_KEY: "t", RESEND_API_KEY: "re_test", SITE_URL: "https://site.fr", TOKENS_KEY: Buffer.alloc(32, 1).toString("base64"), ...env },
     });
     let out = "";
     const t = setTimeout(() => { p.kill(); reject(new Error(`Délai dépassé :\n${out}`)); }, delai);
@@ -47,7 +47,7 @@ test("série : vidéo prête → à valider + email avec le lien de validation",
 test("vidéo hors série : prête, sans validation demandée ni email", { timeout: 120_000 }, async () => {
   const out = await worker({
     FAKE_VIDEO: JSON.stringify({ id: "v2", user_id: U, niche: "faits", tentatives: 1, couts: [], serie_id: null, creneau: null }),
-  }, /prête v2/);
+  }, /"evt":"video_prete","id":"v2"/);
   assert.equal(majs(out).find((m) => m.status === "pret")!.publication_status, undefined);
   assert.equal(emails(out).length, 0);
 });
@@ -55,10 +55,11 @@ test("vidéo hors série : prête, sans validation demandée ni email", { timeou
 test("publication validée : envoi direct avec les choix de l'utilisateur, puis publiée", { timeout: 60_000 }, async () => {
   const out = await worker({
     FAKE_PUBLICATION: JSON.stringify({ id: "v3", user_id: U, fichier: "u1/v3.mp4", publication_status: "en_publication", publication: POST }),
-  }, /publiée v3/);
+  }, /"evt":"publiee","id":"v3"/);
   const init = out.split("\n").find((l) => l.startsWith("TIKTOK /v2/post/publish/video/init/"))!;
   assert.deepEqual(JSON.parse(init.split(" ").slice(2).join(" ")).post_info, POST);
   assert.match(out, /PUT bytes 0-\d+\/\d+/);
+  assert.match(out, /BATTEMENT/); // le worker se signale vivant
   assert.equal(majs(out).at(-1)!.publication_status, "publiee");
   assert.equal(emails(out).length, 0);
 });

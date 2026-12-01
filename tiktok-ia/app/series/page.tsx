@@ -47,7 +47,7 @@ export default function Series() {
 
   return (
     <main>
-      <a href="/" className="retour">← Mes vidéos</a>
+      <a href="/app" className="retour">← Mes vidéos</a>
       <h1>Séries</h1>
       {msg && <p className="hint">{msg}</p>}
 

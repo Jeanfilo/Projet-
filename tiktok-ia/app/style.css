@@ -39,3 +39,29 @@ select { padding: 14px; border-radius: 14px; border: 1px solid #333; background:
 .case input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; }
 .case a, .petit a { color: #fe2c55; }
 legend { margin-bottom: 4px; }
+/* Vitrine et pages légales */
+.vitrine section { margin: 40px 0; }
+.entete { display: flex; justify-content: space-between; align-items: center; }
+.entete a, .pied a, .texte a { color: #fe2c55; }
+.hero { text-align: center; }
+.hero h1 { font-size: 34px; line-height: 1.15; margin: 24px 0 12px; }
+.hero p { color: #bbb; font-size: 17px; }
+.secondaire { display: block; text-align: center; color: #bbb; padding: 10px; }
+.exemples { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.telephone { flex: 0 0 62%; max-width: 220px; aspect-ratio: 9 / 16; border-radius: 22px; margin: 0; position: relative;
+  scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.telephone .emoji { font-size: 72px; }
+.telephone .sous-titre { position: absolute; bottom: 20%; left: 8px; right: 8px; text-align: center; font-weight: 800; font-size: 17px;
+  text-shadow: 0 0 4px #000, 0 2px 0 #000; }
+.telephone figcaption { position: absolute; bottom: 12px; left: 12px; right: 12px; font-size: 13px; }
+.etapes { padding-left: 20px; } .etapes li { margin: 10px 0; }
+.vedette { border-color: #fe2c55; }
+.badge { display: inline-block; font-size: 12px; background: #fe2c55; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.faq { border-bottom: 1px solid #262626; padding: 14px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { color: #bbb; margin: 8px 0 0; }
+.pied { margin-top: 48px; padding-top: 16px; border-top: 1px solid #262626; color: #777; font-size: 14px; text-align: center; }
+.pied nav { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.texte h2 { font-size: 18px; margin-top: 28px; } .texte p, .texte li { color: #ccc; }
+.danger { border: 1px solid #ff6b6b; border-radius: 16px; padding: 14px; margin-top: 24px; }
+.danger .go { background: #c62828; }

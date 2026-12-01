@@ -65,7 +65,7 @@ export default function Publier({ params }: { params: Promise<{ id: string }> })
 
   return (
     <main>
-      <a href="/" className="retour">← Mes vidéos</a>
+      <a href="/app" className="retour">← Mes vidéos</a>
       <h1>Publier sur TikTok</h1>
       {msg && <p className="hint" role="status">{msg}</p>}
       {video.publication_erreur && video.publication_status === "echec" && <p className="err">Dernier essai : {video.publication_erreur}</p>}

@@ -124,6 +124,9 @@ test("checkout : crée la session, mais jamais un 2e abonnement", async () => {
   assert.equal(p.get("client_reference_id"), "u1");
   assert.equal(p.get("subscription_data[metadata][user_id]"), "u1");
   assert.equal(p.get("success_url"), "https://site/facturation?ok=1");
+  // CGV + renonciation au délai de rétractation : case obligatoire
+  assert.equal(p.get("consent_collection[terms_of_service]"), "required");
+  assert.match(p.get("custom_text[terms_of_service_acceptance][message]")!, /\(https:\/\/site\/cgv\).*commence immédiatement/);
 
   // Ancien client qui se réabonne : on réutilise sa fiche Stripe
   lignes.u1 = { stripe_customer_id: "cus_1", status: "canceled" };
