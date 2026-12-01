@@ -8,8 +8,14 @@ import { chargerAbonnement, supabase, type Abonnement } from "@/lib/supabase";
 type Video = {
   id: string; niche: NicheId; status: "en_attente" | "en_cours" | "pret" | "erreur"; etape: string;
   erreur: string | null; script: Script | null; cout_total_usd: number; fichier: string | null; created_at: string;
+  creneau: string | null; publication_status: string | null; publication_erreur: string | null;
 };
 const LIBELLE = { en_attente: "⏳ En attente", en_cours: "⚙️ En cours", pret: "✅ Prête", erreur: "❌ Échec" };
+const PUBLICATION: Record<string, string> = {
+  a_valider: "🕒 À valider", programmee: "📅 Programmée", en_publication: "📤 Envoi à TikTok…", brouillon_en_cours: "📤 Envoi en brouillon…",
+  publiee: "🎉 Publiée sur TikTok", brouillon_envoye: "📥 En brouillon dans ton TikTok", echec: "⚠️ Publication échouée",
+};
+const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
 
 export default function Home() {
   const [mesNiches, setMesNiches] = useState<NicheId[]>([]);
@@ -20,7 +26,7 @@ export default function Home() {
 
   const charger = useCallback(async () => {
     const { data } = await supabase().from("videos")
-      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at")
+      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at, creneau, publication_status, publication_erreur")
       .order("created_at", { ascending: false }).limit(30);
     setVideos((data as Video[]) ?? []);
     chargerAbonnement().then(setAbo);
@@ -73,6 +79,7 @@ export default function Home() {
   return (
     <main>
       <h1>Vidéos TikTok IA</h1>
+      <nav className="chips"><a className="lien" href="/series">📅 Séries</a><a className="lien" href="/facturation">💳 Facturation</a></nav>
       <a href="/facturation" className="bandeau">
         {!abo ? "…" : abo.ab && ["active", "trialing"].includes(abo.ab.status)
           ? `${abo.utilisees} / ${abo.ab.quota} vidéos ce mois-ci · ${abo.ab.plan ? PLANS[abo.ab.plan].nom : ""}`
@@ -110,6 +117,16 @@ export default function Home() {
             {(v.status === "en_attente" || v.status === "en_cours") && ` · ${v.etape}`}
           </div>
           {v.erreur && <p className="err">{v.status === "erreur" ? "Erreur" : "Dernière erreur"} : {v.erreur}</p>}
+          {v.publication_status && (
+            <p className="petit">
+              {PUBLICATION[v.publication_status]}
+              {v.creneau && ["a_valider", "programmee"].includes(v.publication_status) && ` · ${heure(v.creneau)}`}
+              {v.publication_status === "echec" && v.publication_erreur && ` : ${v.publication_erreur}`}
+            </p>
+          )}
+          {v.status === "pret" && v.fichier && [null, "a_valider", "echec"].includes(v.publication_status) && (
+            <a className="go" href={`/publier/${v.id}`}>{v.publication_status === "a_valider" ? "Valider pour TikTok" : "Publier sur TikTok"}</a>
+          )}
           {v.status === "pret" && v.fichier && ouverte?.id !== v.id && <button onClick={() => ouvrir(v)}>Voir la vidéo</button>}
           {v.status === "pret" && !v.fichier && <p className="petit">Fichier supprimé après 30 jours.</p>}
           {ouverte?.id === v.id && v.script && <Lecteur video={ouverte} script={v.script} />}

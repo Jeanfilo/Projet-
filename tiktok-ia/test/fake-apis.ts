@@ -28,7 +28,7 @@ export const fakes = {
   elevenlabsEchecs: 0, // nombre de 503 à renvoyer avant de répondre
   elevenlabsStatus: 503,
   appels: [] as { url: string; method: string; headers: Record<string, string>; body?: string }[],
-  supabase: { aPrendre: [] as unknown[], majs: [] as Record<string, unknown>[], uploads: [] as { path: string; taille: number }[] },
+  supabase: { aPrendre: [] as unknown[], aPublier: [] as unknown[], erreursSeries: [] as unknown[], majs: [] as Record<string, unknown>[], uploads: [] as { path: string; taille: number }[] },
 };
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -63,8 +63,24 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
   if (url.hostname === "fal.run") return json({ images: [{ url: "https://images.test/x.jpg" }] });
   if (url.hostname === "images.test") return new Response(JPEG, { headers: { "Content-Type": "image/jpeg" } });
 
+  // TikTok, emails (worker)
+  if (url.hostname === "open.tiktokapis.com") {
+    console.log("TIKTOK", url.pathname, texte ?? "");
+    const ok = (data: unknown) => json({ data, error: { code: "ok", message: "" } });
+    if (url.pathname.endsWith("/video/init/")) return ok({ publish_id: "pub1", upload_url: "https://upload.tiktok.test/u" });
+    if (url.pathname === "/v2/post/publish/status/fetch/") return ok({ status: process.env.FAKE_TIKTOK_STATUT ?? "PUBLISH_COMPLETE", fail_reason: "picture_size_check_failed" });
+  }
+  if (url.hostname === "upload.tiktok.test") { console.log("PUT", req.headers.get("content-range")); return new Response(null, { status: 201 }); }
+  if (url.hostname === "api.resend.com") { console.log("EMAIL", texte); return json({ id: "e1" }); }
+  if (url.pathname.startsWith("/auth/v1/admin/users/")) return json({ id: url.pathname.split("/").pop(), email: "moi@test.fr" });
+
   // Supabase (worker)
   if (url.pathname === "/rest/v1/rpc/prendre_video") return json(fakes.supabase.aPrendre.splice(0, 1));
+  if (url.pathname === "/rest/v1/rpc/prendre_publication") return json(fakes.supabase.aPublier.splice(0, 1));
+  if (url.pathname === "/rest/v1/rpc/creer_videos_series") return json(fakes.supabase.erreursSeries.splice(0));
+  if (url.pathname === "/rest/v1/tiktok_comptes") return json([{ access_token: "tok", refresh_token: "r", expire_le: new Date(Date.now() + 86400_000).toISOString() }]);
+  if (url.pathname === "/rest/v1/videos" && req.method === "PATCH" && url.searchParams.has("publication_status")) return json([]); // purge des publications bloquées
+  if (url.pathname.startsWith("/storage/v1/object/") && req.method === "GET") return new Response(JPEG); // téléchargement d'une vidéo
   if (url.pathname === "/rest/v1/videos" && req.method === "PATCH") {
     const maj = JSON.parse(texte!);
     fakes.supabase.majs.push(maj);
@@ -83,4 +99,6 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
 
 // En préchargement du worker : une vidéo à fabriquer, fournie par la variable FAKE_VIDEO.
 if (process.env.FAKE_VIDEO) fakes.supabase.aPrendre.push(JSON.parse(process.env.FAKE_VIDEO));
+if (process.env.FAKE_PUBLICATION) fakes.supabase.aPublier.push(JSON.parse(process.env.FAKE_PUBLICATION));
+if (process.env.FAKE_SERIE_ERREUR) fakes.supabase.erreursSeries.push({ r_serie_id: "s1", r_user_id: "00000000-0000-0000-0000-0000000000a1", r_erreur: process.env.FAKE_SERIE_ERREUR });
 if (process.env.FAKE_ELEVENLABS_ECHECS) fakes.elevenlabsEchecs = Number(process.env.FAKE_ELEVENLABS_ECHECS);

@@ -12,11 +12,15 @@ sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 10
 - Stripe (`lib/stripe.ts`) : Checkout, portail client, webhook `/api/stripe/webhook` qui relit l'abonnement chez Stripe
   et l'écrit dans la table `abonnements` (`supabase/002-abonnements.sql`). Le quota est vérifié par le trigger `limite_videos`.
   Formules dans `lib/plans.ts` : 19 € / 10, 45 € / 30, 99 € / 70 (calculées sur 0,60 € par vidéo).
-- `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, et schéma SQL sur un Postgres jetable.
+- Séries + TikTok (`supabase/003-series-tiktok.sql`, `lib/tiktok.ts`, `lib/publication.ts`, `lib/email.ts`) : choix de l'utilisateur = option A
+  avec C en secours. Vidéo créée 2 h avant le créneau, email « à valider », publication directe à l'heure après validation
+  (écran `/publier/[id]` conforme aux règles TikTok), sinon brouillon dans la boîte TikTok. Emails Resend sur chaque échec.
+  Jetons TikTok lisibles par le serveur seulement. `TIKTOK_AUDITE` débloque les visibilités publiques. Champ `is_aigc` non vérifié.
+- `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, TikTok, séries, et schéma SQL sur un Postgres jetable.
   `npm run test:ecran` : iPhone virtuel avec un faux Supabase.
 - Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
   par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,
-  régénération d'une scène 3) TikTok Login Kit + Content Posting (posts privés tant que l'appli n'est pas auditée, compte TikTok privé obligatoire).
+  régénération d'une scène (PAS ENCORE FAIT) 3) TikTok (fait, avec les séries).
 
 ## Site Alchimi Deauville (`alchimi/`)
 

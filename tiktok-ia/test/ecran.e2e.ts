@@ -16,7 +16,7 @@ execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsr
 
 // --- Faux Supabase ---
 const user = { id: "u1", aud: "authenticated", role: "authenticated", email: "moi@test.fr", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
-const etat = { niches: [] as string[], videos: [] as Record<string, unknown>[], appels: [] as string[], abo: null as Record<string, unknown> | null };
+const etat = { series: [] as Record<string, unknown>[], tiktok: null as Record<string, unknown> | null, niches: [] as string[], videos: [] as Record<string, unknown>[], appels: [] as string[], abo: null as Record<string, unknown> | null };
 const aboActif = { plan: "createur", quota: 30, status: "active", periode_debut: "2026-01-01T00:00:00Z", periode_fin: "2099-12-15T00:00:00Z", annulation_le: null };
 const SCRIPT = { titre: "Le secret de la fraise", scenes: [], description: "La fraise n'est pas une baie.", hashtags: ["#fraise", "#science"] };
 
@@ -37,6 +37,22 @@ createServer((req, res) => {
       etat.niches = etat.niches.filter((n) => `eq.${n}` !== url.searchParams.get("niche")); return json(null, 204);
     }
     if (p === "/rest/v1/abonnements") return json(etat.abo ? [etat.abo] : []);
+    if (p === "/rest/v1/tiktok_comptes") return json(etat.tiktok ? [etat.tiktok] : []);
+    if (p === "/rest/v1/series" && req.method === "GET") return json(etat.series);
+    if (p === "/rest/v1/series" && req.method === "POST") {
+      etat.series.push({ id: `s${etat.series.length}`, active: true, derniere_erreur: null, ...JSON.parse(body), heure: `${JSON.parse(body).heure}:00` });
+      return json(null, 201);
+    }
+    if (p === "/rest/v1/series" && req.method === "PATCH") {
+      const s = etat.series.find((x) => `eq.${x.id}` === url.searchParams.get("id"));
+      Object.assign(s!, JSON.parse(body)); return json(null, 204);
+    }
+    if (p === "/rest/v1/series" && req.method === "DELETE") {
+      etat.series = etat.series.filter((x) => `eq.${x.id}` !== url.searchParams.get("id")); return json(null, 204);
+    }
+    if (p === "/rest/v1/videos" && req.method === "GET" && url.searchParams.has("id")) {
+      return json(etat.videos.filter((v) => `eq.${v.id}` === url.searchParams.get("id")));
+    }
     if (p === "/rest/v1/videos" && req.method === "HEAD") {
       res.writeHead(200, { ...cors, "Content-Range": `*/${etat.videos.filter((v) => v.status !== "erreur").length}` });
       return res.end();
@@ -140,6 +156,65 @@ try {
   for (let i = 0; i < 4; i++) etat.videos.push({ ...etat.videos[0], id: `x${i}` });
   await page.getByRole("button", { name: /Générer : .*Faits insolites/ }).click();
   await page.getByText(/Limite atteinte/).waitFor();
+
+  // --- Séries ---
+  page.on("dialog", (d: { accept: () => void }) => d.accept());
+  await page.goto(`http://localhost:${SITE}/series?tiktok=ok`);
+  await page.getByText("Compte TikTok connecté ✓").waitFor();
+  assert.equal(await page.getByRole("link", { name: "Connecter mon compte TikTok" }).getAttribute("href"), "/api/tiktok/connexion");
+  await page.getByText("doit être en mode privé").waitFor();
+  await page.getByLabel("Niche").selectOption("histoire");
+  await page.getByLabel(/Heure de publication/).fill("18:30");
+  await page.getByRole("button", { name: "Créer la série" }).click();
+  await page.getByText("▶︎ Tous les jours à 18:30").waitFor();
+  assert.deepEqual([etat.series[0].niche, etat.series[0].heure], ["histoire", "18:30:00"]);
+  await page.getByRole("button", { name: "Mettre en pause" }).click();
+  await page.getByText("⏸ En pause").waitFor();
+  etat.series[0].derniere_erreur = "Quota atteint : 30 vidéos sur cette période.";
+  etat.tiktok = { display_name: "Moi sur TikTok", avatar_url: null };
+  await page.reload();
+  await page.getByText("Dernier créneau sauté : Quota atteint").waitFor();
+  await page.getByText("Moi sur TikTok").waitFor();
+  await page.screenshot({ path: path.join(os.tmpdir(), "series-iphone.png"), fullPage: true });
+  await page.getByRole("button", { name: "Supprimer" }).click();
+  await page.getByText("Aucune série pour l'instant.").waitFor();
+
+  // --- Validation d'une vidéo de série (à valider pour 18:30) ---
+  const creneau = new Date(Date.now() + 2 * 3600_000).toISOString();
+  etat.videos = [{ id: "vs", niche: "faits", status: "pret", etape: "Terminé", erreur: null, script: SCRIPT, cout_total_usd: 0.3, fichier: "u1/v.mp4",
+    created_at: new Date().toISOString(), creneau, publication_status: "a_valider", publication_erreur: null }];
+  await page.goto(`http://localhost:${SITE}/`);
+  await page.getByText("🕒 À valider").waitFor();
+  let envoye: Record<string, unknown> | null = null;
+  await page.route("**/api/tiktok/createur", (r: { fulfill: (o: object) => void }) => r.fulfill({ json: { audite: false, createur: {
+    creator_nickname: "Moi sur TikTok", creator_username: "moi", creator_avatar_url: "", max_video_post_duration_sec: 600,
+    privacy_level_options: ["PUBLIC_TO_EVERYONE", "SELF_ONLY"], comment_disabled: false, duet_disabled: true, stitch_disabled: false } } }));
+  await page.route("**/api/tiktok/valider", (r: { request: () => { postDataJSON: () => Record<string, unknown> }; fulfill: (o: object) => void }) => {
+    envoye = r.request().postDataJSON();
+    r.fulfill({ json: { ok: true, publier_le: creneau } });
+  });
+  await page.getByRole("link", { name: "Valider pour TikTok" }).click();
+  await page.getByText("Publié sur le compte").waitFor();
+  await page.locator("video").waitFor();
+  assert.match(await page.getByLabel("Légende").inputValue(), /La fraise n'est pas une baie\.\s+#fraise #science/);
+  // Pas audité : seule « Moi uniquement » est proposée, et rien n'est choisi par défaut
+  const options = await page.getByLabel("Qui peut voir cette vidéo ?").locator("option:not([disabled])").allTextContents();
+  assert.deepEqual(options, ["Moi uniquement"]);
+  const bouton = page.getByRole("button", { name: /Valider pour \d\d:\d\d/ });
+  assert.equal(await bouton.isDisabled(), true, "désactivé tant que visibilité et consentement manquent");
+  assert.equal(await page.getByLabel("Duo (désactivé dans tes réglages TikTok)").isDisabled(), true);
+  assert.equal(await page.getByLabel("Commentaires").isChecked(), false, "interactions décochées par défaut");
+  await page.getByLabel("Qui peut voir cette vidéo ?").selectOption("SELF_ONLY");
+  await page.getByLabel("Commentaires").check();
+  await page.getByText("contenu généré par IA").waitFor();
+  assert.equal(await bouton.isDisabled(), true);
+  await page.getByRole("checkbox", { name: /J'accepte que cette vidéo soit publiée/ }).check();
+  await page.getByLabel("Légende").fill("Ma légende #test");
+  await page.screenshot({ path: path.join(os.tmpdir(), "publier-iphone.png"), fullPage: true });
+  await bouton.click();
+  await page.getByText(/Publication programmée à \d\d:\d\d/).waitFor();
+  assert.deepEqual(envoye, { video_id: "vs", titre: "Ma légende #test", privacy_level: "SELF_ONLY", commentaires: true, duo: false, stitch: false,
+    commercial: false, ma_marque: false, marque_tierce: false, consentement: true });
 
   assert.deepEqual(erreurs, [], "aucune erreur JavaScript");
   console.log("ÉCRAN OK — capture :", path.join(os.tmpdir(), "ecran-iphone.png"));

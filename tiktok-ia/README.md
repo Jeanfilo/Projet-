@@ -14,7 +14,7 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
 1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
 2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
-   Puis une nouvelle requête avec `supabase/002-abonnements.sql` → **Run**.
+   Puis une nouvelle requête avec `supabase/002-abonnements.sql` → **Run**, puis `supabase/003-series-tiktok.sql` → **Run**.
 3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
    La clé `service_role` donne accès à tout : elle ne va que dans le worker.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
@@ -42,6 +42,10 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 | `SUPABASE_SERVICE_ROLE_KEY` | ✓ (webhook Stripe) | ✓ |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | ✓ | |
 | `STRIPE_PRICE_DECOUVERTE`, `STRIPE_PRICE_CREATEUR`, `STRIPE_PRICE_PRO` | ✓ | |
+| `SITE_URL` (ex. `https://ton-domaine`, sans / final) | ✓ | ✓ |
+| `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | ✓ | ✓ |
+| `TIKTOK_AUDITE` = `true` seulement après l'audit TikTok | ✓ | |
+| `RESEND_API_KEY`, `RESEND_FROM` | | ✓ |
 | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `FAL_KEY` | | ✓ |
 
 - **Site** : le service existant. Supprime l'ancienne variable `APP_PASSWORD`. Networking → Generate Domain.
@@ -70,6 +74,32 @@ Paiement échoué : la génération se met en pause tout de suite, l'utilisateur
 pour changer de carte, et Stripe relance le paiement tout seul. Annulation : l'abonnement reste actif
 jusqu'à la fin de la période payée.
 
+## 4. TikTok et séries
+
+**Portail développeur** (developers.tiktok.com → Manage apps) :
+1. Crée une appli Web. Renseigne l'URL du site, les URL des CGU et de la politique de confidentialité (pages à créer).
+2. Ajoute **Login Kit** avec l'URL de redirection `https://ton-domaine/api/tiktok/callback` (exactement `SITE_URL` + ce chemin).
+3. Ajoute **Content Posting API** et active **Direct Post**. Autorisations : `user.info.basic`, `video.publish`, `video.upload`.
+4. **Sandbox** : ajoute ton compte TikTok comme utilisateur de test, pour tester avant l'audit.
+5. Copie Client key et Client secret dans `TIKTOK_CLIENT_KEY` et `TIKTOK_CLIENT_SECRET`.
+
+**Avant l'audit** : les posts sont forcément en « Moi uniquement », ton compte TikTok doit être **privé**,
+et 5 utilisateurs maximum peuvent publier par 24 h. L'appli ne propose donc que « Moi uniquement ».
+Après l'audit, mets `TIKTOK_AUDITE=true` : toutes les visibilités deviennent possibles.
+
+**Comment marche une série** : une vidéo par jour à l'heure choisie (heure de Paris).
+1. 2 h avant, le worker crée la vidéo (quota et abonnement vérifiés ; sinon, email « créneau sauté »).
+2. Vidéo prête : email « valide-la » avec le lien vers l'écran de validation (aperçu, légende, visibilité, consentement).
+3. Validée : publiée à l'heure pile. Pas validée à temps : envoyée en **brouillon** dans la boîte TikTok, plus un email.
+4. Échec de génération ou de publication : email avec le lien pour réessayer.
+
+Toutes les vidéos sont marquées « contenu généré par IA » (`is_aigc`). Ce nom de champ n'a pas pu être vérifié
+dans la doc TikTok : à contrôler au premier vrai post en Sandbox.
+
+**Emails** : resend.com → API Keys → `RESEND_API_KEY`. Pour écrire à d'autres adresses que la tienne, ajoute ton
+domaine dans Resend → Domains, puis `RESEND_FROM` = `Vidéos TikTok IA <noreply@ton-domaine>`. Sans clé, l'appli marche,
+mais n'envoie pas d'emails.
+
 ## Prix et marge
 
 | Formule | Prix TTC | Vidéos/mois | Prix par vidéo | Marge brute si tout le quota est utilisé |
@@ -97,5 +127,8 @@ Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppre
   (chacun ne voit que ses données, limite quotidienne, file d'attente).
 - `npm test` couvre aussi Stripe : signature des webhooks, paiement, changement de formule, annulation,
   échec de paiement, événements dans le désordre, panne de la base, refus d'un 2e abonnement.
+- `npm test` couvre aussi TikTok et les séries : jetons (renouvellement, expiration), envoi direct et brouillon,
+  erreurs TikTok, règles de validation, planification SQL (fenêtre de 2 h, une seule fois par créneau, quota),
+  et le vrai worker sur chaque scénario (à valider, publiée, brouillon de secours, échec, emails).
 - `npm run test:ecran` : l'écran sur iPhone virtuel avec un faux Supabase (connexion, niches, génération,
-  rafraîchissement, lecture, téléchargement, limite, facturation). Nécessite Playwright.
+  rafraîchissement, lecture, téléchargement, limite, facturation, séries, validation TikTok). Nécessite Playwright.
