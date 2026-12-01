@@ -6,6 +6,15 @@
     <title>Chez Vika | Épicerie fine slave à Touques, près de Deauville</title>
     <meta name="description" content="Chez Vika, épicerie fine slave au 16 place Lemercier à Touques : conserves, charcuteries, fromages, épices, douceurs, thés et boissons d'Europe de l'Est. Dégustation sur la terrasse." />
     <meta name="theme-color" content="#F5F0E7" />
+    <script>
+      // avant l'affichage : JS actif, animations autorisées, 3D disponible (sinon, mise en page classique)
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+        try { var c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) d.classList.add('webgl'); } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://www.chezvika.fr/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Footer, Header, MobileBar } from './components/Layout';
-import { Hero } from './sections/Hero';
+import { Scrolly } from './sections/Scrolly';
 import { Story } from './sections/Story';
-import { Specialties } from './sections/Specialties';
+import { Cursor, Marquee, useMagnetic } from './components/Fx';
 import { Experience } from './sections/Experience';
 import { Gallery } from './sections/Gallery';
 import { Info } from './sections/Info';
@@ -17,6 +17,7 @@ const route = (h: string): LegalPage | null => {
 
 export function App({ initialHash = '' }: { initialHash?: string }) {
   const [page, setPage] = useState<LegalPage | null>(route(initialHash));
+  useMagnetic();
 
   useEffect(() => {
     const onHash = () => {
@@ -32,7 +33,6 @@ export function App({ initialHash = '' }: { initialHash?: string }) {
 
   // apparitions au défilement, relancées à chaque changement de page
   useEffect(() => {
-    document.documentElement.classList.add('js');
     const els = document.querySelectorAll('.reveal:not(.is-in)');
     if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -48,9 +48,9 @@ export function App({ initialHash = '' }: { initialHash?: string }) {
       <Header />
       {page ? <Legal page={page} /> : (
         <main id="contenu">
-          <Hero />
+          <Scrolly />
+          <Marquee />
           <Story />
-          <Specialties />
           <Experience />
           <Gallery />
           <Info />
@@ -59,6 +59,8 @@ export function App({ initialHash = '' }: { initialHash?: string }) {
       )}
       <Footer />
       <MobileBar />
+      <Cursor />
+      <div className="grain" aria-hidden="true" />
     </>
   );
 }

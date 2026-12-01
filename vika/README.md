@@ -15,17 +15,19 @@ Stack : React 18 + TypeScript + Tailwind CSS 3 + Vite 5. Accueil pré-généré 
 - **Photos** : Pexels (licence libre, usage commercial autorisé). À remplacer par les photos de la boutique.
 - **Aucun** prix, produit précis inventé, avis client ni certification.
 
-## Ce que fait le site
-- Accueil : composition de 3 photos, titre, boutons « Découvrir la boutique » et « Nous trouver ». Mot d'accueil en biélorusse.
-- Touche slave discrète : bande de broderie biélorusse (рушнік) en point de croix entre les sections, 3 matriochkas dessinées
-  aux couleurs du site qui se balancent quand on les touche. Rien d'autre : pas de surcharge.
-- Spécialités (5 catégories en mosaïque), L'esprit, L'expérience (découverte, conseils, dégustation, terrasse).
-- Galerie avec visionneuse plein écran (flèches, clavier, glisser au doigt).
-- Infos pratiques : statut « Ouvert / Fermé » calculé à l'heure de Paris, jour courant mis en avant, itinéraire,
-  carte Google chargée seulement sur clic (pas de cookie tiers sans accord).
+## Ce que fait le site (version 2 : 3D et animations)
+- **Le concept : les poupées gigognes.** Six matriochkas laquées en 3D (Three.js, peintes en code : visage, foulard, tablier fleuri,
+  liserés dorés). Au défilement, la grande poupée « Chez Vika » s'ouvre, la suivante en sort, et ainsi de suite :
+  chaque poupée révèle une spécialité, avec sa photo en arche. La caméra se rapproche à chaque fois, le fond change de teinte.
+  Navigation par poupée en bas de l'écran. La poupée suit la souris, tourne au glisser (souris ou doigt), se balance au toucher.
+- Titre qui apparaît mot à mot, bandeau défilant (mots biélorusses et français), broderie рушнік qui se « brode » à l'écran,
+  matriochkas 2D qui se balancent, curseur maison (« Tourner », « Voir », « Glisser »), boutons aimantés, grain de papier.
+- L'expérience : la photo de la terrasse passe d'une arche au plein écran au défilement, puis les 4 promesses apparaissent dessus.
+- Galerie : défilement horizontal piloté par le défilement vertical (ordinateur), au doigt sur mobile ; visionneuse plein écran.
+- Infos pratiques : statut « Ouvert / Fermé » en direct (aussi dans l'en-tête), jour courant, itinéraire, carte Google sur clic.
 - Contact : bouton d'appel, formulaire validé (Netlify Forms), barre « Appeler / Itinéraire » fixe sur mobile.
-- Pages : mentions légales, confidentialité, cookies (champs entre crochets à compléter, rien d'inventé).
-- Signature « Site réalisé par KL STUDIO » dans le pied de page.
+- Accessibilité : avec « réduire les animations » ou sans WebGL, le site passe en mise en page classique, tout le contenu reste là.
+- Pages légales (champs entre crochets à compléter) et signature « Site réalisé par KL STUDIO ».
 
 ## Commandes
 ```bash
@@ -45,6 +47,6 @@ python3 scripts/images.py   # après avoir remplacé une photo dans photos-sourc
 3. Domaine : chezvika.fr existe déjà. Le pointer vers Netlify (la balise canonical, robots.txt et sitemap.xml l'utilisent).
 
 ## Fichiers envoyés (`envoi/`)
-- `Chez-Vika.html` : tout le site en un fichier (800 Ko), formulaire en démonstration.
+- `Chez-Vika.html` : tout le site en un fichier (1,3 Mo, 3D incluse, marche sans internet), formulaire en démonstration.
 - `Chez-Vika-site.zip` : le dossier `dist/` prêt à publier.
 - `Email-Chez-Vika.txt` : mail de prospection.

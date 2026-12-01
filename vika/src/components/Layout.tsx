@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { mapsUrl, shop } from '../content';
+import { hours, mapsUrl, shop } from '../content';
+import { openStatus } from '../lib/hours';
 import { Close, Phone, Pin } from './Icons';
 import { Ornament } from './Ornament';
 import { Matryoshkas } from './Matryoshka';
@@ -17,7 +18,7 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#accueil" className="group inline-flex flex-col leading-none" aria-label="Chez Vika, retour à l’accueil">
       <span className={`font-serif text-[1.85rem] font-semibold italic tracking-tight ${light ? 'text-lait' : 'text-brun'}`}>Chez Vika</span>
-      <span className={`mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.32em] ${light ? 'text-lait/60' : 'text-olive-dark'}`}>Épicerie fine slave · Touques</span>
+      <span className={`mt-1 whitespace-nowrap text-[0.62rem] font-semibold uppercase tracking-[0.32em] ${light ? 'text-lait/60' : 'text-olive-dark'}`}>Épicerie fine slave · Touques</span>
     </a>
   );
 }
@@ -25,6 +26,8 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [status, setStatus] = useState<{ open: boolean; label: string } | null>(null);
+  useEffect(() => { const tick = () => setStatus(openStatus(hours)); tick(); const t = setInterval(tick, 60_000); return () => clearInterval(t); }, []);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -39,8 +42,8 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`sticky top-0 z-50 transition-shadow ${scrolled ? 'shadow-[0_1px_0_rgba(64,52,43,.12)]' : ''}`}>
-      <div className="absolute inset-0 -z-10 bg-lait/85 backdrop-blur-md" />
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className={`absolute inset-0 -z-10 transition duration-500 ${scrolled ? 'bg-lait/75 shadow-[0_1px_0_rgba(64,52,43,.1)] backdrop-blur-xl' : ''}`} />
       <div className="container-page flex h-[76px] items-center gap-6">
         <Logo />
         <nav aria-label="Navigation principale" className="ml-auto hidden lg:block">
@@ -50,7 +53,12 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <a href={`tel:${shop.phoneIntl}`} className="btn-dark ml-auto hidden !min-h-[46px] !px-5 sm:inline-flex lg:ml-0">
+        {status && (
+          <span className="hidden items-center gap-2 rounded-full border border-brun/15 bg-lait/60 px-3.5 py-2 text-[0.8rem] font-medium backdrop-blur 2xl:inline-flex" role="status">
+            <span className={`h-2 w-2 rounded-full ${status.open ? 'animate-pulse bg-olive' : 'bg-brun-soft'}`} aria-hidden="true" />{status.label}
+          </span>
+        )}
+        <a href={`tel:${shop.phoneIntl}`} className="btn-dark ml-auto hidden !min-h-[46px] !px-5 sm:inline-flex lg:ml-0" data-magnetic>
           <Phone className="h-[18px] w-[18px]" /> {shop.phone}
         </a>
         <button
@@ -88,11 +96,11 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-brun pb-28 pt-0 text-lait/75 sm:pb-12">
+    <footer className="overflow-hidden bg-brun pb-28 pt-0 text-lait/75 sm:pb-12" data-dark>
       <Ornament color="#F5F0E7" opacity={0.35} />
+      <p className="container-page select-none pt-12 font-serif text-[22vw] font-medium italic leading-[0.8] tracking-[-0.04em] text-lait/90 lg:text-[15.5rem]" aria-hidden="true">Chez Vika</p>
       <div className="container-page grid gap-10 pt-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="grid content-start gap-5">
-          <Logo light />
           <p className="max-w-[34ch] text-[0.95rem]">Un voyage gourmand au cœur de l’Europe de l’Est, place Lemercier.</p>
           <Matryoshkas className="mt-2 opacity-90 [&_button]:!w-[46px] [&_button:nth-child(2)]:!w-[36px] [&_button:nth-child(3)]:!w-[27px]" />
         </div>

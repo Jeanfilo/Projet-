@@ -61,12 +61,12 @@ export const story = {
   image: { src: histoire, alt: 'Poupée russe peinte à la main posée près de livres en cyrillique', w: 1000, h: 1500 } satisfies Img,
 };
 
-export const specialties: { title: string; text: string; img: Img }[] = [
-  { title: 'Épicerie salée', text: 'Épices, plats traditionnels et incontournables du quotidien venus de l’Est.', img: { src: specSalee, alt: 'Assiette de pelmeni, raviolis russes, parsemés d’aneth', w: 820, h: 547 } },
-  { title: 'Spécialités sucrées', text: 'Douceurs, gâteaux et confiseries pour les amateurs de saveurs d’ailleurs.', img: { src: specSucree, alt: 'Part de gâteau à étages au miel', w: 820, h: 1230 } },
-  { title: 'Fromages et charcuteries', text: 'Charcuteries, fromages et tartinables d’Europe de l’Est.', img: { src: specFromages, alt: 'Saucisson sec tranché sur une planche en bois', w: 820, h: 547 } },
-  { title: 'Conserves et produits traditionnels', text: 'Les fameux cornichons Malossol, les sprats et bien d’autres conserves.', img: { src: specConserves, alt: 'Boîte de sprats ouverte garnie de ciboulette', w: 820, h: 820 } },
-  { title: 'Thés, cafés et boissons', text: 'Thés, cafés, limonades et bières, à emporter ou à savourer sur place.', img: { src: specBoissons, alt: 'Thé versé dans un verre depuis une théière en cuivre', w: 820, h: 1230 } },
+export const specialties: { title: string; short: string; text: string; img: Img }[] = [
+  { title: 'Épicerie salée', short: 'Salé', text: 'Épices, plats traditionnels et incontournables du quotidien venus de l’Est.', img: { src: specSalee, alt: 'Assiette de pelmeni, raviolis russes, parsemés d’aneth', w: 820, h: 547 } },
+  { title: 'Spécialités sucrées', short: 'Sucré', text: 'Douceurs, gâteaux et confiseries pour les amateurs de saveurs d’ailleurs.', img: { src: specSucree, alt: 'Part de gâteau à étages au miel', w: 820, h: 1230 } },
+  { title: 'Fromages et charcuteries', short: 'Fromages', text: 'Charcuteries, fromages et tartinables d’Europe de l’Est.', img: { src: specFromages, alt: 'Saucisson sec tranché sur une planche en bois', w: 820, h: 547 } },
+  { title: 'Conserves et produits traditionnels', short: 'Conserves', text: 'Les fameux cornichons Malossol, les sprats et bien d’autres conserves.', img: { src: specConserves, alt: 'Boîte de sprats ouverte garnie de ciboulette', w: 820, h: 820 } },
+  { title: 'Thés, cafés et boissons', short: 'Boissons', text: 'Thés, cafés, limonades et bières, à emporter ou à savourer sur place.', img: { src: specBoissons, alt: 'Thé versé dans un verre depuis une théière en cuivre', w: 820, h: 1230 } },
 ];
 
 export const experience = {

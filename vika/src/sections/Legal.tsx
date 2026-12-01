@@ -72,7 +72,7 @@ const PAGES: Record<LegalPage, { title: string; body: ReactNode }> = {
 export function Legal({ page }: { page: LegalPage }) {
   const p = PAGES[page];
   return (
-    <main id="contenu" className="py-16 sm:py-24">
+    <main id="contenu" className="pb-16 pt-32 sm:pb-24 sm:pt-40">
       <div className="container-page max-w-3xl">
         <a href="#accueil" className="text-[0.9rem] font-medium underline underline-offset-4">← Retour à l’accueil</a>
         <h1 className="mt-6 font-serif text-5xl font-medium">{p.title}</h1>

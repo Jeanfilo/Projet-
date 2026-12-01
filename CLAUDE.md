@@ -88,6 +88,10 @@ Insta @optiquedesplanchesdeauville. Demande : site « grand magasin de lunettes 
 Brief détaillé de l'utilisateur, réalisé par **KL STUDIO** (signature obligatoire en pied de page). Style biélorusse discret.
 - Stack demandée : React + TypeScript + Tailwind + Vite, accueil pré-rendu (SSR au build). Contenu dans `src/content.ts`.
 - Touche slave : broderie рушнік en point de croix (`Ornament`), 3 matriochkas SVG qui se balancent au toucher, mot d'accueil biélorusse.
+- **V2 validée par l'utilisateur (« pousse la 3D et les animations, classe, tendance 2026 »)** : section `Scrolly` épinglée,
+  6 matriochkas 3D emboîtées (`src/three/dolls.ts`, Three.js 0.160.0 en dépendance npm, chargé à part) qui s'ouvrent au défilement,
+  une spécialité par poupée ; chronologie partagée `src/lib/timeline.ts`. Terrasse arche → plein écran, galerie horizontale,
+  curseur maison, grain, bandeau. Classes `motion` / `webgl` posées dans `<head>` ; sans elles, mise en page classique.
 - Palette imposée : crème #F5F0E7, brun #40342B, olive #73765B, blanc cassé #FCFAF6 (+ rouge brique #9C3D2E en touches). Cormorant Garamond + Inter.
 - Ne rien inventer : pas de prix, produits précis, avis, certifications, histoire perso. Horaires repris de chezvika.fr, à confirmer.
 - Photos Pexels (images.pexels.com autorisé), à remplacer par les vraies. Carte Google chargée sur clic seulement.

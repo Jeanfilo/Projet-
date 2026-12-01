@@ -2,12 +2,45 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { gallery } from '../content';
 import { Chevron, Close } from '../components/Icons';
 
-/* Galerie en colonnes + visionneuse plein écran (clavier, flèches, glisser au doigt). */
+/*
+ * Galerie : sur grand écran, le défilement vertical fait glisser les photos à l'horizontale (section épinglée).
+ * Sur téléphone : défilement horizontal au doigt. Visionneuse plein écran au clic (flèches, clavier, glisser).
+ */
 export function Gallery() {
+  const pin = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
   const touch = useRef<number | null>(null);
   const go = useCallback((d: number) => setIndex((i) => (i === null ? i : (i + d + gallery.length) % gallery.length)), []);
+
+  useEffect(() => {
+    const el = pin.current!, tr = track.current!;
+    const wide = matchMedia('(min-width: 1024px)');
+    if (!document.documentElement.classList.contains('motion')) return;
+    let raf = 0, x = 0, dist = 0;
+    const size = () => {
+      dist = wide.matches ? Math.max(0, tr.scrollWidth - innerWidth) : 0;
+      el.style.height = wide.matches ? `${innerHeight + dist}px` : '';
+      if (!wide.matches) tr.style.transform = '';
+    };
+    const tick = () => {
+      if (dist) {
+        const r = el.getBoundingClientRect();
+        const target = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))) * dist;
+        x += (target - x) * 0.12;
+        tr.style.transform = `translate3d(${-x.toFixed(1)}px,0,0)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    size();
+    addEventListener('resize', size);
+    wide.addEventListener('change', size);
+    // les photos chargées changent la largeur de la bande
+    tr.querySelectorAll('img').forEach((im) => im.addEventListener('load', size));
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); wide.removeEventListener('change', size); };
+  }, []);
 
   useEffect(() => {
     const el = dlg.current;
@@ -23,21 +56,25 @@ export function Gallery() {
 
   const cur = index === null ? null : gallery[index];
   return (
-    <section id="galerie" aria-labelledby="gal-title" className="bg-creme py-20 sm:py-28">
-      <div className="container-page">
-        <div className="reveal mb-12 max-w-2xl">
-          <p className="eyebrow">Galerie</p>
-          <h2 id="gal-title" className="title">Un avant-goût <em>de la boutique.</em></h2>
-        </div>
-        <ul className="columns-2 gap-3 sm:gap-4 lg:columns-4 [&>li]:mb-3 sm:[&>li]:mb-4">
-          {gallery.map((g, i) => (
-            <li key={g.src} className="reveal break-inside-avoid">
-              <button type="button" onClick={() => setIndex(i)} className="group block w-full overflow-hidden rounded-[20px] bg-brun/10" aria-label={`Agrandir : ${g.alt}`}>
-                <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" className="card-img group-hover:scale-[1.04]" />
-              </button>
+    <section id="galerie" aria-labelledby="gal-title" className="gal">
+      <div ref={pin} className="gal__pin">
+        <div className="gal__stage">
+          <ul ref={track} className="gal__track" data-cursor="Glisser">
+            <li className="gal__intro">
+              <p className="eyebrow">Galerie</p>
+              <h2 id="gal-title" className="title">Un avant-goût <em>de la boutique.</em></h2>
+              <p className="lead mt-5">Des rayons, des saveurs et une terrasse : quelques images pour vous mettre en appétit.</p>
             </li>
-          ))}
-        </ul>
+            {gallery.map((g, i) => (
+              <li key={g.src} className="gal__item" style={{ ['--ar' as string]: `${g.w} / ${g.h}` }}>
+                <button type="button" onClick={() => setIndex(i)} className="group block h-full w-full overflow-hidden rounded-[22px] bg-brun/10" aria-label={`Agrandir : ${g.alt}`} data-cursor="Voir">
+                  <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" className="card-img group-hover:scale-[1.04]" draggable={false} />
+                </button>
+                <p className="mt-3 text-[0.8rem] text-brun-soft"><span className="mr-2 font-semibold text-brique">{String(i + 1).padStart(2, '0')}</span>{g.alt}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <dialog
