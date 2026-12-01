@@ -2,6 +2,15 @@
 
 Répondre en français, tutoiement, court et direct.
 
+## Vidéos TikTok IA (`tiktok-ia/`)
+
+MVP perso d'un futur SaaS : niche → script Claude (`claude-opus-5-5`, JSON structuré) → voix ElevenLabs (with-timestamps,
+sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 1080x1920 (zoom lent + sous-titres ASS).
+- Next.js 16 (`proxy.ts` = mot de passe Basic via `APP_PASSWORD`), un seul service Docker sur Railway (Root Directory `tiktok-ia`).
+- Tâches en mémoire + fichiers dans /tmp (perdus au redéploiement). Page interroge `/api/jobs/[id]` toutes les 2 s.
+- `npm test` : teste le montage sans clé API. Images animées d'abord, vidéo IA plus tard (mon choix, pas encore confirmé par l'utilisateur).
+- Étape 2 prévue : publication TikTok (API Content Posting, audit nécessaire), comptes, Stripe.
+
 ## Site Alchimi Deauville (`alchimi/`)
 
 Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 rue Olliffe, 14800 Deauville
