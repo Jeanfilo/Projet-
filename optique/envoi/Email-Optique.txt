@@ -1,0 +1,19 @@
+Objet : Une idée de site pour L'Optique des Planches
+
+Bonjour Laurène,
+
+Je suis web designer à Deauville. En passant devant votre boutique et en regardant votre site, j'ai eu envie de vous proposer quelque chose.
+
+Je vous ai préparé une première version d'un nouveau site, à votre image : vos couleurs, vos photos, vos services, les avis de vos clients. L'idée, c'est que vos clients puissent parcourir les montures depuis leur téléphone, garder leurs préférées et réserver un essayage chez vous.
+
+Pour le voir, il suffit d'ouvrir le fichier joint « Optique-des-Planches.html » (double-clic, ça s'ouvre dans le navigateur, sur ordinateur comme sur téléphone).
+
+Les marques, modèles et prix présentés sont des exemples : tout s'adapte à vos vraies collections.
+
+Si ça vous plaît, je serais ravi de passer vous le montrer en boutique, quand ça vous arrange.
+
+Belle journée,
+
+[Ton prénom]
+Web designer à Deauville
+[Ton téléphone]
