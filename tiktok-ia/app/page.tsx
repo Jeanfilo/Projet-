@@ -96,7 +96,7 @@ export default function Home() {
           </div>
           <div className="petit">
             {new Date(v.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
-            {" · "}{Number(v.cout_total_usd).toFixed(2)} $
+            {" · "}{Number(v.cout_total_usd).toFixed(2).replace(".", ",")} $
             {(v.status === "en_attente" || v.status === "en_cours") && ` · ${v.etape}`}
           </div>
           {v.erreur && <p className="err">{v.status === "erreur" ? "Erreur" : "Dernière erreur"} : {v.erreur}</p>}

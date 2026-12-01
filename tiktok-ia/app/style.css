@@ -13,7 +13,7 @@ button:disabled { opacity: .6; }
 .err { color: #ff6b6b; word-break: break-word; }
 video { width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; }
 textarea { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid #333; background: #1c1c1c;
-  color: inherit; font: 16px/1.4 inherit; margin: 6px 0 10px; }
+  color: inherit; font: inherit; line-height: 1.4; margin: 6px 0 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .chips button { width: auto; margin: 0; padding: 10px 14px; border-radius: 999px; }
 .chips button.on { border-color: #fe2c55; background: #2a1118; }

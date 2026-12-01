@@ -49,7 +49,8 @@ export async function retry<T>(fn: () => Promise<T>, attente = 2000): Promise<T>
 }
 
 async function post(url: string, headers: Record<string, string>, body: unknown): Promise<Response> {
-  const r = await fetch(url, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(url, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body),
+    signal: AbortSignal.timeout(120_000) }); // sans limite, un appel bloqué figerait le worker
   if (r.ok) return r;
   const msg = `${new URL(url).hostname} ${r.status} : ${(await r.text()).slice(0, 300)}`;
   throw r.status === 401 || r.status === 403 ? new Definitive(msg) : new HttpError(r.status, msg);
@@ -143,7 +144,7 @@ async function image(prompt: string, file: string, ctx: Ctx) {
       { prompt, image_size: "portrait_16_9", num_images: 1 });
     ctx.cout({ api: "fal", detail: "1 image FLUX schnell", usd: FAL_USD_PAR_IMAGE });
     const { images } = (await r.json()) as { images: { url: string }[] };
-    const img = await fetch(images[0].url);
+    const img = await fetch(images[0].url, { signal: AbortSignal.timeout(60_000) });
     if (!img.ok) throw new HttpError(img.status, `Téléchargement d'image impossible (${img.status})`);
     await writeFile(file, Buffer.from(await img.arrayBuffer()));
   });

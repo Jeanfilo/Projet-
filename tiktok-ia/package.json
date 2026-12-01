@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test test/*.test.ts",
-    "worker": "node worker.ts"
+    "worker": "node worker.ts",
+    "test:ecran": "node test/ecran.e2e.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

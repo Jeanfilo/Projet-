@@ -19,6 +19,10 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
    Redirect URLs = `https://ton-domaine-railway/auth/callback`.
 
+5. **Important tant qu'il n'y a pas d'abonnement payant** : Authentication → Sign In / Providers →
+   décoche **Allow new users to sign up** une fois ton propre compte créé. Sinon, n'importe qui trouvant l'URL
+   peut créer des comptes et dépenser tes crédits API (5 vidéos par jour et par compte).
+
 ### Connexion Google (optionnel, 10 min)
 
 1. console.cloud.google.com → crée un projet → **APIs & Services → OAuth consent screen** (External, ton email).
@@ -49,7 +53,10 @@ Le coût Claude est calculé à partir des tokens vraiment consommés. ElevenLab
 à partir des caractères et des images vraiment produits × le tarif. Environ 0,25 $ par vidéo, échecs compris.
 Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppression après 30 jours).
 
-## Tests
+## Tests (sans clé ni frais : les API sont simulées)
 
-`npm test` : montage FFmpeg, relances, calcul des coûts et, si Postgres est installé,
-le schéma Supabase (chacun ne voit que ses données, limite quotidienne, file d'attente).
+- `npm test` : montage FFmpeg, relances, coûts, pipeline complet, worker complet (prise en file, envoi,
+  remise en file après panne, abandon), et si Postgres est installé le schéma Supabase
+  (chacun ne voit que ses données, limite quotidienne, file d'attente).
+- `npm run test:ecran` : l'écran sur iPhone virtuel avec un faux Supabase (connexion, niches, génération,
+  rafraîchissement, lecture, téléchargement, limite). Nécessite Playwright.
