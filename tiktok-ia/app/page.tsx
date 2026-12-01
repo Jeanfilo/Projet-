@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { NICHES, type NicheId } from "@/lib/niches";
 import type { Script } from "@/lib/pipeline";
-import { supabase } from "@/lib/supabase";
+import { PLANS } from "@/lib/plans";
+import { chargerAbonnement, supabase, type Abonnement } from "@/lib/supabase";
 
 type Video = {
   id: string; niche: NicheId; status: "en_attente" | "en_cours" | "pret" | "erreur"; etape: string;
@@ -15,12 +16,14 @@ export default function Home() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [ouverte, setOuverte] = useState<{ id: string; url: string; dl: string } | null>(null);
   const [msg, setMsg] = useState("");
+  const [abo, setAbo] = useState<{ ab: Abonnement | null; utilisees: number } | null>(null);
 
   const charger = useCallback(async () => {
     const { data } = await supabase().from("videos")
       .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at")
       .order("created_at", { ascending: false }).limit(30);
     setVideos((data as Video[]) ?? []);
+    chargerAbonnement().then(setAbo);
   }, []);
 
   useEffect(() => {
@@ -70,6 +73,13 @@ export default function Home() {
   return (
     <main>
       <h1>Vidéos TikTok IA</h1>
+      <a href="/facturation" className="bandeau">
+        {!abo ? "…" : abo.ab && ["active", "trialing"].includes(abo.ab.status)
+          ? `${abo.utilisees} / ${abo.ab.quota} vidéos ce mois-ci · ${abo.ab.plan ? PLANS[abo.ab.plan].nom : ""}`
+          : abo.ab && ["past_due", "unpaid"].includes(abo.ab.status) ? "⚠️ Paiement échoué : mets à jour ta carte"
+          : "Choisis une formule pour générer des vidéos"}
+        <span>Facturation →</span>
+      </a>
 
       <h2>Mes niches</h2>
       <div className="chips">

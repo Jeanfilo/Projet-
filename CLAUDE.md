@@ -9,7 +9,11 @@ sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 10
 - Next.js 16 + Supabase (auth email/Google, `proxy.ts` rafraîchit la session). Base : `supabase/schema.sql`
   (RLS par utilisateur, colonnes écrites par le worker seul, limite 5/24 h par trigger, file `prendre_video()` en skip locked).
 - 2 services Railway, même Dockerfile : site (`npm start`) et worker (`npm run worker`, relances, coûts, purge à 30 jours).
-- `npm test` : montage, relances, coûts, et schéma SQL sur un Postgres jetable.
+- Stripe (`lib/stripe.ts`) : Checkout, portail client, webhook `/api/stripe/webhook` qui relit l'abonnement chez Stripe
+  et l'écrit dans la table `abonnements` (`supabase/002-abonnements.sql`). Le quota est vérifié par le trigger `limite_videos`.
+  Formules dans `lib/plans.ts` : 19 € / 10, 45 € / 30, 99 € / 70 (calculées sur 0,60 € par vidéo).
+- `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, et schéma SQL sur un Postgres jetable.
+  `npm run test:ecran` : iPhone virtuel avec un faux Supabase.
 - Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
   par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,
   régénération d'une scène 3) TikTok Login Kit + Content Posting (posts privés tant que l'appli n'est pas auditée, compte TikTok privé obligatoire).

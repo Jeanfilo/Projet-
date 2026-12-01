@@ -16,13 +16,14 @@ execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsr
 
 // --- Faux Supabase ---
 const user = { id: "u1", aud: "authenticated", role: "authenticated", email: "moi@test.fr", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
-const etat = { niches: [] as string[], videos: [] as Record<string, unknown>[], appels: [] as string[] };
+const etat = { niches: [] as string[], videos: [] as Record<string, unknown>[], appels: [] as string[], abo: null as Record<string, unknown> | null };
+const aboActif = { plan: "createur", quota: 30, status: "active", periode_debut: "2026-01-01T00:00:00Z", periode_fin: "2099-12-15T00:00:00Z", annulation_le: null };
 const SCRIPT = { titre: "Le secret de la fraise", scenes: [], description: "La fraise n'est pas une baie.", hashtags: ["#fraise", "#science"] };
 
 createServer((req, res) => {
   const url = new URL(req.url!, `http://localhost:${SUPA}`);
   etat.appels.push(`${req.method} ${url.pathname}${url.search}`);
-  const cors = { "Access-Control-Allow-Origin": req.headers.origin ?? "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Expose-Headers": "*" };
+  const cors = { "Access-Control-Allow-Origin": req.headers.origin ?? "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "GET,HEAD,POST,PATCH,DELETE,OPTIONS", "Access-Control-Expose-Headers": "*" };
   const json = (data: unknown, status = 200) => { res.writeHead(status, { ...cors, "Content-Type": "application/json" }); res.end(JSON.stringify(data)); };
   if (req.method === "OPTIONS") return json({});
   let body = "";
@@ -34,6 +35,11 @@ createServer((req, res) => {
     if (p === "/rest/v1/niches_choisies" && req.method === "POST") { etat.niches.push(JSON.parse(body).niche); return json(null, 201); }
     if (p === "/rest/v1/niches_choisies" && req.method === "DELETE") {
       etat.niches = etat.niches.filter((n) => `eq.${n}` !== url.searchParams.get("niche")); return json(null, 204);
+    }
+    if (p === "/rest/v1/abonnements") return json(etat.abo ? [etat.abo] : []);
+    if (p === "/rest/v1/videos" && req.method === "HEAD") {
+      res.writeHead(200, { ...cors, "Content-Range": `*/${etat.videos.filter((v) => v.status !== "erreur").length}` });
+      return res.end();
     }
     if (p === "/rest/v1/videos" && req.method === "GET") {
       const out = structuredClone(etat.videos);
@@ -75,8 +81,33 @@ try {
   const page = await ctx.newPage();
   const erreurs: string[] = [];
   page.on("pageerror", (e: Error) => erreurs.push(e.message));
+  // Sans abonnement : la facturation propose les 3 formules ; sans Stripe configuré, le choix renvoie une erreur propre
+  await page.goto(`http://localhost:${SITE}/facturation`);
+  for (const t of ["Découverte", "19 €/mois", "Créateur", "45 €/mois", "Pro", "99 €/mois", "70 vidéos par mois"]) await page.getByText(t, { exact: false }).first().waitFor();
+  await page.screenshot({ path: path.join(os.tmpdir(), "facturation-iphone.png"), fullPage: true });
+  await page.getByRole("button", { name: "Choisir Créateur" }).click();
+  await page.getByText("Formule inconnue.").waitFor();
+
+  // Paiement échoué : alerte sur la facturation et bandeau sur l'accueil
+  etat.abo = { ...aboActif, status: "past_due" };
+  await page.reload();
+  await page.getByText("Paiement échoué.").waitFor();
+  await page.getByRole("button", { name: "Mettre à jour ma carte" }).waitFor();
+  await page.goto(`http://localhost:${SITE}/`);
+  await page.getByText("⚠️ Paiement échoué").waitFor();
+
+  // Abonnement actif et annulé : reste actif jusqu'à la date, bouton de gestion
+  etat.abo = { ...aboActif, annulation_le: "2099-12-15T00:00:00Z" };
+  await page.goto(`http://localhost:${SITE}/facturation`);
+  await page.getByText("Formule Créateur").waitFor();
+  await page.getByText("l'abonnement s'arrête le 15 décembre").waitFor();
+  await page.getByRole("button", { name: /Gérer mon abonnement/ }).waitFor();
+  assert.equal(await page.getByRole("button", { name: /Choisir/ }).count(), 0);
+  etat.abo = aboActif;
+
   await page.goto(`http://localhost:${SITE}/`);
   assert.match(page.url(), /:\d+\/$/, "connecté : reste sur l'accueil");
+  await page.getByText("0 / 30 vidéos ce mois-ci · Créateur").waitFor();
   await page.getByText("Choisis au moins une niche").waitFor();
 
   // Choisir une niche, la retirer, la remettre
@@ -91,6 +122,7 @@ try {
   await page.getByText("Ajoutée à la file").waitFor();
   await page.getByText("⏳ En attente").waitFor();
   await page.getByText("✅ Prête").waitFor({ timeout: 8000 });
+  await page.getByText("1 / 30 vidéos ce mois-ci").waitFor();
   await page.getByText("Le secret de la fraise").waitFor();
   await page.getByText("0,26 $").waitFor();
 

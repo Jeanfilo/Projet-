@@ -24,3 +24,10 @@ input { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #333;
 .ligne span { flex-shrink: 0; }
 .petit { color: #999; font-size: 14px; margin: 4px 0 8px; }
 .discret { background: none; border: none; color: #999; margin-top: 24px; }
+.bandeau { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #1c1c1c;
+  color: inherit; text-decoration: none; font-size: 15px; margin-bottom: 8px; }
+.bandeau span, .retour { color: #fe2c55; flex-shrink: 0; }
+.retour { display: inline-block; text-decoration: none; margin-bottom: 12px; }
+.alerte { border: 1px solid #ff6b6b; background: #2a1414; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.jauge { height: 8px; border-radius: 4px; background: #262626; overflow: hidden; margin-bottom: 8px; }
+.jauge div { height: 100%; background: #fe2c55; }

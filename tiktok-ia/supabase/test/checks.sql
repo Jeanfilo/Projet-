@@ -1,6 +1,9 @@
 -- Vérifie la sécurité, la limite quotidienne et la file d'attente. Chaque bloc lève une erreur si un test échoue.
 \set ON_ERROR_STOP on
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
+-- A et B ont un abonnement large : ici on teste la sécurité, la limite par 24 h et la file
+insert into abonnements (user_id, plan, quota, status, periode_debut, periode_fin)
+select id, 'pro', 100, 'active', now() - interval '1 day', now() + interval '29 days' from auth.users;
 
 -- Utilisateur A
 set role authenticated;

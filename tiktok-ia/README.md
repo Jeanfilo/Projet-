@@ -14,14 +14,15 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
 1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
 2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
+   Puis une nouvelle requête avec `supabase/002-abonnements.sql` → **Run**.
 3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
    La clé `service_role` donne accès à tout : elle ne va que dans le worker.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
    Redirect URLs = `https://ton-domaine-railway/auth/callback`.
 
-5. **Important tant qu'il n'y a pas d'abonnement payant** : Authentication → Sign In / Providers →
-   décoche **Allow new users to sign up** une fois ton propre compte créé. Sinon, n'importe qui trouvant l'URL
-   peut créer des comptes et dépenser tes crédits API (5 vidéos par jour et par compte).
+5. **Ton accès gratuit** (sans payer ta propre appli) : connecte-toi une fois, puis SQL Editor →
+   `insert into abonnements (user_id, plan, quota, status, periode_debut, periode_fin) select id, 'pro', 1000, 'active', now(), now() + interval '10 years' from auth.users where email = 'ton@email.fr';`
+   Sans abonnement actif, personne ne peut générer de vidéo : les inscriptions peuvent rester ouvertes.
 
 ### Connexion Google (optionnel, 10 min)
 
@@ -38,7 +39,9 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | ✓ | ✓ |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✓ | |
-| `SUPABASE_SERVICE_ROLE_KEY` | | ✓ |
+| `SUPABASE_SERVICE_ROLE_KEY` | ✓ (webhook Stripe) | ✓ |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | ✓ | |
+| `STRIPE_PRICE_DECOUVERTE`, `STRIPE_PRICE_CREATEUR`, `STRIPE_PRICE_PRO` | ✓ | |
 | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `FAL_KEY` | | ✓ |
 
 - **Site** : le service existant. Supprime l'ancienne variable `APP_PASSWORD`. Networking → Generate Domain.
@@ -46,6 +49,40 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 
 Options du worker : `ELEVENLABS_VOICE_ID` (autre voix), `ELEVENLABS_USD_PAR_CARACTERE`
 (par défaut 0,000167 $, abonnement Starter) pour que le coût affiché colle à ton abonnement.
+
+## 3. Stripe (commence en mode Test)
+
+1. dashboard.stripe.com → active le **mode Test** (interrupteur en haut).
+2. **Catalogue de produits** → crée 3 produits, chacun avec un prix **récurrent mensuel en EUR** :
+   Découverte 19 €, Créateur 45 €, Pro 99 €. Copie chaque identifiant `price_…` dans la variable correspondante.
+3. **Développeurs → Clés API** : la clé secrète `sk_test_…` → `STRIPE_SECRET_KEY`.
+4. **Développeurs → Webhooks → Ajouter une destination** : URL `https://ton-domaine/api/stripe/webhook`, événements
+   `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
+   `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Le secret `whsec_…` → `STRIPE_WEBHOOK_SECRET`.
+5. **Paramètres → Facturation → Portail client** : active la mise à jour de la carte, l'historique des factures,
+   l'annulation (« à la fin de la période ») et le changement de formule entre les 3 produits.
+6. **Paramètres → Facturation → Abonnements et e-mails** : active les **relances intelligentes** (Smart Retries)
+   et les e-mails de paiement échoué. Après les relances, choisis « annuler l'abonnement ».
+7. Teste avec la carte `4242 4242 4242 4242` (date future, n'importe quel code). Carte refusée : `4000 0000 0000 0341`.
+8. Quand tout marche : refais les étapes 2 à 6 en mode Live et remplace les variables.
+
+Paiement échoué : la génération se met en pause tout de suite, l'utilisateur voit une alerte avec un bouton
+pour changer de carte, et Stripe relance le paiement tout seul. Annulation : l'abonnement reste actif
+jusqu'à la fin de la période payée.
+
+## Prix et marge
+
+| Formule | Prix TTC | Vidéos/mois | Prix par vidéo | Marge brute si tout le quota est utilisé |
+|---|---|---|---|---|
+| Découverte | 19 € | 10 | 1,90 € | 59 % |
+| Créateur | 45 € | 30 | 1,50 € | 49 % |
+| Pro | 99 € | 70 | 1,41 € | 47 % |
+
+Hypothèses : coût de 0,60 € par vidéo (qualité option A, environ 0,55 $, plus les relances), TVA 20 % retirée,
+frais Stripe d'environ 1,5 % + 0,25 €. En pratique, la plupart des abonnés n'utilisent pas tout leur quota : la marge réelle
+est plutôt de 60 à 70 %. Les vidéos en échec ne sont pas décomptées du quota. La limite de 5 vidéos par 24 h reste en place
+contre les abus. Les coûts fixes (Railway, Supabase Pro à 25 $ quand le stockage gratuit ne suffit plus) sont couverts
+à partir de 2 ou 3 abonnés.
 
 ## Coût par vidéo
 
@@ -58,5 +95,7 @@ Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppre
 - `npm test` : montage FFmpeg, relances, coûts, pipeline complet, worker complet (prise en file, envoi,
   remise en file après panne, abandon), et si Postgres est installé le schéma Supabase
   (chacun ne voit que ses données, limite quotidienne, file d'attente).
+- `npm test` couvre aussi Stripe : signature des webhooks, paiement, changement de formule, annulation,
+  échec de paiement, événements dans le désordre, panne de la base, refus d'un 2e abonnement.
 - `npm run test:ecran` : l'écran sur iPhone virtuel avec un faux Supabase (connexion, niches, génération,
-  rafraîchissement, lecture, téléchargement, limite). Nécessite Playwright.
+  rafraîchissement, lecture, téléchargement, limite, facturation). Nécessite Playwright.

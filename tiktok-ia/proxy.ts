@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
     },
   });
   const { data: { user } } = await supabase.auth.getUser();
-  const publique = ["/login", "/auth"].some((p) => request.nextUrl.pathname.startsWith(p));
+  const publique = ["/login", "/auth", "/api/stripe/webhook"].some((p) => request.nextUrl.pathname.startsWith(p));
   if (!user && !publique) return NextResponse.redirect(new URL("/login", request.url));
   return response;
 }

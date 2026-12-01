@@ -22,8 +22,9 @@ test("schéma Supabase", { skip: !existsSync(`${bin}/initdb`) && "Postgres absen
     const psql = (file: string) => as("psql", ["-h", dir, "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-q", "-f", file]);
     psql(path.join(root, "supabase/test/stubs.sql"));
     psql(path.join(root, "supabase/schema.sql"));
-    const out = psql(path.join(root, "supabase/test/checks.sql"));
-    if (!out.includes("TOUS LES TESTS SQL PASSENT")) throw new Error(out);
+    psql(path.join(root, "supabase/002-abonnements.sql"));
+    const out = psql(path.join(root, "supabase/test/checks.sql")) + psql(path.join(root, "supabase/test/abonnements-checks.sql"));
+    if (!out.includes("TOUS LES TESTS SQL PASSENT") || !out.includes("TESTS ABONNEMENTS OK")) throw new Error(out);
   } finally {
     as(`${bin}/pg_ctl`, ["-D", data, "-m", "immediate", "stop"]);
   }
