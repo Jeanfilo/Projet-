@@ -24,7 +24,9 @@ sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 10
   `npm run test:ecran` : iPhone virtuel avec un faux Supabase.
 - Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
   par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,
-  régénération d'une scène (PAS ENCORE FAIT) 3) TikTok (fait, avec les séries).
+  régénération d'une scène (FAIT : `005-qualite.sql`, template par niche dans `lib/niches.ts`, personnage par user+niche dans la table
+  `personnages`, Kontext avec repli sur schnell, sous-titres karaoké, accroche 2 s, musique du bucket `musique`, `refaire_scene()` 5 fois max)
+  3) TikTok (fait, avec les séries).
 
 ## Site Alchimi Deauville (`alchimi/`)
 

@@ -16,7 +16,7 @@ let abo: Record<string, unknown> | null;
 beforeEach(() => {
   journal = [];
   stripeEnPanne = false;
-  fichiers = ["v1.mp4", "v2.mp4"];
+  fichiers = [`${U}/v1.mp4`, `${U}/v1/scene-0.jpg`, `${U}/v1/voix.mp3`, `${U}/personnages/fruits.jpg`];
   abo = { stripe_subscription_id: "sub_1", status: "active" };
 });
 
@@ -45,11 +45,20 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
   if (t === "series") return json([{ id: "s1", niche: "faits" }]);
   if (t === "videos") return json([{ id: "v1", fichier: `${U}/v1.mp4`, script: { titre: "x" } }, { id: "v2", fichier: null }]);
   if (url.pathname.startsWith("/storage/v1/object/sign/")) return json({ signedURL: "/object/sign/videos/x?token=t" });
-  if (url.pathname === `/storage/v1/object/list/videos`) return json(fichiers.map((name) => ({ name })));
+  if (url.pathname === `/storage/v1/object/list/videos`) {
+    // Imite le stockage : fichiers directs (avec id) et sous-dossiers (id null) du dossier demandé
+    const { prefix } = JSON.parse(body);
+    const noms = new Map<string, boolean>();
+    for (const f of fichiers.filter((f) => f.startsWith(`${prefix}/`))) {
+      const reste = f.slice(prefix.length + 1).split("/");
+      noms.set(reste[0], reste.length === 1);
+    }
+    return json([...noms].map(([name, fichier]) => ({ name, id: fichier ? "id" : null })));
+  }
   if (url.pathname === "/storage/v1/object/videos" && req.method === "DELETE") {
     const { prefixes } = JSON.parse(body);
     assert.ok(prefixes.every((p: string) => p.startsWith(`${U}/`)), "ne supprime que les fichiers de l'utilisateur");
-    fichiers = [];
+    fichiers = fichiers.filter((f) => !prefixes.includes(f));
     return json([]);
   }
   if (url.pathname === `/auth/v1/admin/users/${U}`) return json({ id: U });
@@ -76,14 +85,14 @@ test("suppression : Stripe d'abord, puis TikTok, fichiers, compte", async () => 
   const etapes = journal.filter((l) => /stripe|tiktok |object\/videos|admin\/users/.test(l) && !l.startsWith("GET")).map((l) => l.split(" ").slice(0, 2).join(" "));
   assert.deepEqual(etapes, ["DELETE stripe", "POST tiktok", "DELETE supabase", "DELETE supabase"]);
   assert.ok(journal.indexOf(`DELETE supabase /auth/v1/admin/users/${U}`) > journal.indexOf("DELETE supabase /storage/v1/object/videos"));
-  assert.deepEqual(fichiers, []);
+  assert.deepEqual(fichiers, [], "tous les fichiers, sous-dossiers compris");
 });
 
 test("suppression : si Stripe ne répond pas, on n'efface RIEN (pas de prélèvement sans compte)", async () => {
   stripeEnPanne = "panne";
   await assert.rejects(supprimer(db, U));
   assert.ok(!journal.some((l) => l.includes("admin/users")), "compte non supprimé");
-  assert.equal(fichiers.length, 2, "fichiers gardés");
+  assert.equal(fichiers.length, 4, "fichiers gardés");
 });
 
 test("suppression : abonnement déjà absent chez Stripe ou résilié → on continue", async () => {

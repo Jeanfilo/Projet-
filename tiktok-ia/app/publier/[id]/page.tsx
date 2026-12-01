@@ -2,13 +2,15 @@
 // Écran de validation avant publication, conforme aux exigences TikTok :
 // pseudo du compte, aperçu, légende modifiable, visibilité sans valeur par défaut, interactions,
 // déclaration de contenu commercial, consentement juste avant le bouton.
-import { use, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import type { Script } from "@/lib/pipeline";
 import { supabase } from "@/lib/supabase";
 import type { Createur } from "@/lib/tiktok";
 
-type Video = { id: string; status: string; fichier: string | null; script: Script | null; creneau: string | null;
-  publication_status: string | null; publication_erreur: string | null };
+type Video = { id: string; status: string; etape: string; erreur: string | null; fichier: string | null; script: Script | null;
+  creneau: string | null; publication_status: string | null; publication_erreur: string | null;
+  rendu: { images: string[] } | null; regenerations: number; scene_a_refaire: number | null };
+const MAX_CHANGEMENTS = 5;
 const VISIBILITES: Record<string, string> = {
   PUBLIC_TO_EVERYONE: "Tout le monde", MUTUAL_FOLLOW_FRIENDS: "Amis", FOLLOWER_OF_CREATOR: "Abonnés", SELF_ONLY: "Moi uniquement",
 };
@@ -28,18 +30,40 @@ export default function Publier({ params }: { params: Promise<{ id: string }> })
   const [consentement, setConsentement] = useState(false);
   const [msg, setMsg] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [vignettes, setVignettes] = useState<string[]>([]);
+
+  // Recharge la vidéo, son lien de lecture et les vignettes des scènes (liens signés, privés).
+  const charger = useCallback(async (premier = false) => {
+    const db = supabase();
+    const { data } = await db.from("videos")
+      .select("id, status, etape, erreur, fichier, script, creneau, publication_status, publication_erreur, rendu, regenerations, scene_a_refaire")
+      .eq("id", id).maybeSingle();
+    const v = data as Video | null;
+    setVideo(v);
+    if (premier && v?.script) setTitre(`${v.script.description}\n\n${v.script.hashtags.join(" ")}`);
+    if (v?.status !== "pret") return;
+    if (v.fichier) setUrl((await db.storage.from("videos").createSignedUrl(v.fichier, 3600)).data?.signedUrl ?? "");
+    if (v.rendu) setVignettes(((await db.storage.from("videos").createSignedUrls(v.rendu.images, 3600)).data ?? []).map((x) => x.signedUrl ?? ""));
+  }, [id]);
 
   useEffect(() => {
-    const db = supabase();
-    db.from("videos").select("id, status, fichier, script, creneau, publication_status, publication_erreur").eq("id", id).maybeSingle()
-      .then(async ({ data }) => {
-        const v = data as Video | null;
-        setVideo(v);
-        if (v?.script) setTitre(`${v.script.description}\n\n${v.script.hashtags.join(" ")}`);
-        if (v?.fichier) setUrl((await db.storage.from("videos").createSignedUrl(v.fichier, 3600)).data?.signedUrl ?? "");
-      });
+    charger(true);
     fetch("/api/tiktok/createur").then((r) => r.json()).then(setInfo).catch(() => setInfo({ erreur: "Réseau indisponible." }));
-  }, [id]);
+  }, [charger]);
+
+  // Pendant qu'une scène est refaite, on suit l'avancement.
+  useEffect(() => {
+    if (!video || video.status === "pret" || video.status === "erreur") return;
+    const t = setInterval(() => charger(), 3000);
+    return () => clearInterval(t);
+  }, [video, charger]);
+
+  async function refaire(scene: number) {
+    setMsg("");
+    const { error } = await supabase().rpc("refaire_scene", { p_video: id, p_scene: scene });
+    if (error) return setMsg(error.message);
+    charger();
+  }
 
   if (!video) return <main><p className="hint">Chargement…</p></main>;
   const c = info?.createur;
@@ -69,8 +93,22 @@ export default function Publier({ params }: { params: Promise<{ id: string }> })
       <h1>Publier sur TikTok</h1>
       {msg && <p className="hint" role="status">{msg}</p>}
       {video.publication_erreur && video.publication_status === "echec" && <p className="err">Dernier essai : {video.publication_erreur}</p>}
-      {video.status !== "pret" && <p className="err">Cette vidéo n'est pas encore prête.</p>}
-      {url && <video src={url} controls playsInline />}
+      {video.status !== "pret" && <p className="hint" role="status">⚙️ {video.etape}</p>}
+      {video.status === "pret" && video.erreur && <p className="err">{video.erreur}</p>}
+      {url && video.status === "pret" && <video key={url} src={url} controls playsInline />}
+
+      {video.status === "pret" && video.rendu && video.script && !deja && (
+        <details className="scenes">
+          <summary>Modifier une image ({MAX_CHANGEMENTS - video.regenerations} changement{MAX_CHANGEMENTS - video.regenerations > 1 ? "s" : ""} restant{MAX_CHANGEMENTS - video.regenerations > 1 ? "s" : ""})</summary>
+          {video.script.scenes.map((s, i) => (
+            <div key={i} className="scene">
+              {vignettes[i] && <img src={vignettes[i]} alt={`Scène ${i + 1}`} width={72} height={128} />}
+              <p className="petit">{i + 1}. {s.texte}</p>
+              <button disabled={video.regenerations >= MAX_CHANGEMENTS} onClick={() => refaire(i)} aria-label={`Nouvelle image pour la scène ${i + 1}`}>🔄</button>
+            </div>
+          ))}
+        </details>
+      )}
 
       {info?.erreur && (
         <div className="alerte">{info.erreur} <a className="go" href="/series">Aller à Séries</a></div>

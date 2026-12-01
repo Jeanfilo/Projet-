@@ -1,32 +1,12 @@
 // Le vrai worker, avec les fausses API : séries, validation, publication à l'heure, secours brouillon, emails.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import path from "node:path";
 import { test } from "node:test";
+import { worker } from "./outils-worker.ts";
 
-const root = path.resolve(import.meta.dirname, "..");
 const U = "00000000-0000-0000-0000-0000000000a1"; // Supabase exige un UUID
 const POST = { title: "Légende #fraise", privacy_level: "SELF_ONLY", disable_comment: false, disable_duet: true, disable_stitch: true,
   brand_content_toggle: false, brand_organic_toggle: false, is_aigc: true };
 
-// Lance le worker jusqu'à ce que la sortie contienne `fin`, puis l'arrête et renvoie la sortie.
-function worker(env: Record<string, string>, fin: RegExp, delai = 60_000): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const p = spawn("node", ["--import", "./test/fake-apis.ts", "worker.ts"], {
-      cwd: root,
-      env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: "https://projet.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "service",
-        ANTHROPIC_API_KEY: "t", ELEVENLABS_API_KEY: "t", FAL_KEY: "t", RESEND_API_KEY: "re_test", SITE_URL: "https://site.fr", TOKENS_KEY: Buffer.alloc(32, 1).toString("base64"), ...env },
-    });
-    let out = "";
-    const t = setTimeout(() => { p.kill(); reject(new Error(`Délai dépassé :\n${out}`)); }, delai);
-    const lire = (d: Buffer) => {
-      out += d;
-      if (fin.test(out)) { clearTimeout(t); p.kill(); resolve(out); }
-    };
-    p.stdout.on("data", lire);
-    p.stderr.on("data", lire);
-  });
-}
 const emails = (out: string) => out.split("\n").filter((l) => l.startsWith("EMAIL ")).map((l) => JSON.parse(l.slice(6)));
 const majs = (out: string) => out.split("\n").filter((l) => l.startsWith("MAJ ")).map((l) => JSON.parse(l.slice(4)));
 

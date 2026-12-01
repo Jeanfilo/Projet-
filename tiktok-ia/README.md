@@ -14,7 +14,7 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
 1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
 2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
-   Puis, dans l'ordre, une requête par fichier : `002-abonnements.sql`, `003-series-tiktok.sql`, `004-sante-abus.sql`.
+   Puis, dans l'ordre, une requête par fichier : `002-abonnements.sql`, `003-series-tiktok.sql`, `004-sante-abus.sql`, `005-qualite.sql`.
 3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
    La clé `service_role` donne accès à tout : elle ne va que dans le worker.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
@@ -118,6 +118,31 @@ mais n'envoie pas d'emails.
 - Logs : une ligne JSON par événement dans Railway → filtre `"niveau":"error"`.
 - Audit complet et reste à faire : `AUDIT.md`.
 
+## 6. Qualité vidéo
+
+Chaque niche a son template (`lib/niches.ts`) : ton du script, style des images, personnage récurrent, couleur des
+sous-titres, vitesse du zoom.
+
+- **Personnage récurrent** : à la 1re vidéo d'une niche, l'appli crée l'image de référence du personnage (Fraisy,
+  Professeur Hibou, Clio). Ensuite, chaque scène où il apparaît est générée à partir de cette image, pour qu'il reste
+  le même d'une vidéo à l'autre. Pour changer de personnage, supprime sa ligne dans la table `personnages` :
+  un nouveau sera créé à la vidéo suivante.
+- **Accroche** : une 1re phrase de 10 mots au plus, sans « Bonjour », et 3 à 6 mots en grand à l'écran pendant 2 s.
+  Le zoom est plus rapide sur la 1re scène.
+- **Sous-titres animés** : 3 mots à la fois, le mot prononcé s'allume avec un petit effet « pop ».
+- **Musique** : Supabase → Storage → bucket `musique` → crée un dossier `commun` (toutes les niches) ou du nom d'une
+  niche (`fruits`, `faits`, `histoire`), puis dépose des MP3. Un morceau est tiré au hasard, mis en boucle, et baisse
+  automatiquement quand la voix parle. Sans MP3, la vidéo se fait sans musique.
+  ⚠️ Licence : prends des morceaux dont la licence autorise l'usage commercial sur les réseaux sociaux (vérifie
+  chaque morceau, par exemple sur Pixabay Music). La bibliothèque audio de YouTube n'est autorisée que sur YouTube.
+- **Modifier une image** : sur l'écran Publier, chaque scène a un bouton 🔄. Une nouvelle image est générée et la vidéo
+  remontée, sans refaire le script ni la voix. 5 changements par vidéo, avant l'envoi sur TikTok. Si ça échoue, la
+  vidéo d'avant est gardée.
+
+Non vérifié (doc fal.ai bloquée depuis l'environnement de développement) : le nom exact et le prix du modèle d'édition
+d'images `flux-pro/kontext`. Si fal.ai refuse ses paramètres, l'appli retombe automatiquement sur une image sans
+référence (personnage moins fidèle), et le log affiche `image_reference_refusee`.
+
 ## Prix et marge
 
 | Formule | Prix TTC | Vidéos/mois | Prix par vidéo | Marge brute si tout le quota est utilisé |
@@ -135,7 +160,9 @@ contre les abus. Les coûts fixes (Railway, Supabase Pro à 25 $ quand le stocka
 ## Coût par vidéo
 
 Le coût Claude est calculé à partir des tokens vraiment consommés. ElevenLabs et fal.ai sont calculés
-à partir des caractères et des images vraiment produits × le tarif. Environ 0,25 $ par vidéo, échecs compris.
+à partir des caractères et des images vraiment produits × le tarif. Environ 0,40 $ par vidéo avec le personnage
+(script ~0,06 $, voix ~0,15 $, ~4 images Kontext ~0,16 $ à confirmer, ~4 images schnell ~0,01 $), + ~0,04 $ par image refaite.
+Les prix des formules sont calculés sur 0,60 € par vidéo : la marge tient.
 Fixe : Railway ~5 $/mois, Supabase gratuit (1 Go ≈ 70 vidéos, d'où la suppression après 30 jours).
 
 ## Tests (sans clé ni frais : les API sont simulées)

@@ -25,8 +25,10 @@ test("mots et durées de scènes", () => {
   assert.ok(Math.abs(d[0] - 2.7) < 1e-9, `scène 1 = ${d[0]}`); // 26 caractères + 1 espace : la scène 2 commence au caractère 27
   assert.ok(Math.abs(d[0] + d[1] - total) < 1e-9);
   const ass = buildAss(words, total);
-  assert.match(ass, /Dialogue: 0,0:00:00\.00,0:00:00\.70,Main,,0,0,0,,SALUT,/);
-  assert.match(ass, /JE SUIS UNE/);
+  assert.match(ass, /Dialogue: 0,0:00:00\.00,0:00:00\.70,Main,,0,0,0,,\{\\c&H[0-9A-F]+&[^}]*\}SALUT,\{\\r\}$/m);
+  // Groupe « JE SUIS UNE » : une ligne par mot, le mot prononcé surligné, les autres affichés
+  assert.match(ass, /0:00:00\.70,0:00:01\.00,Main,,0,0,0,,\{[^}]*\}JE\{\\r\} SUIS UNE$/m);
+  assert.match(ass, /0:00:01\.00,0:00:01\.50,Main,,0,0,0,,JE \{[^}]*\}SUIS\{\\r\} UNE$/m);
 });
 
 test("montage FFmpeg en 1080x1920 avec son", { timeout: 180_000 }, async () => {

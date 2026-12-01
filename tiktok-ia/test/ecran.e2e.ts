@@ -52,7 +52,10 @@ createServer((req, res) => {
       etat.series = etat.series.filter((x) => `eq.${x.id}` !== url.searchParams.get("id")); return json(null, 204);
     }
     if (p === "/rest/v1/videos" && req.method === "GET" && url.searchParams.has("id")) {
-      return json(etat.videos.filter((v) => `eq.${v.id}` === url.searchParams.get("id")));
+      const out = structuredClone(etat.videos.filter((v) => `eq.${v.id}` === url.searchParams.get("id")));
+      // Le « worker » termine la scène refaite entre deux rafraîchissements
+      for (const v of etat.videos) if (v.status === "en_cours" && v.rendu) Object.assign(v, { status: "pret", etape: "Terminé" });
+      return json(out);
     }
     if (p === "/rest/v1/videos" && req.method === "HEAD") {
       res.writeHead(200, { ...cors, "Content-Range": `*/${etat.videos.filter((v) => v.status !== "erreur").length}` });
@@ -61,6 +64,7 @@ createServer((req, res) => {
     if (p === "/rest/v1/videos" && req.method === "GET") {
       const out = structuredClone(etat.videos);
       // Le « worker » termine la vidéo en attente entre deux rafraîchissements
+      for (const v of etat.videos) if (v.status === "en_cours" && v.rendu) Object.assign(v, { status: "pret", etape: "Terminé" });
       for (const v of etat.videos) if (v.status === "en_attente") Object.assign(v, { status: "pret", etape: "Terminé", fichier: "u1/v.mp4", script: SCRIPT, cout_total_usd: 0.26 });
       return json(out);
     }
@@ -68,6 +72,15 @@ createServer((req, res) => {
       if (etat.videos.length >= 5) return json({ code: "P0001", message: "Limite atteinte : 5 vidéos par 24 h. Réessaie plus tard.", details: null, hint: null }, 400);
       etat.videos.unshift({ id: `v${etat.videos.length}`, niche: JSON.parse(body).niche, status: "en_attente", etape: "En file d'attente", erreur: null, script: null, cout_total_usd: 0, fichier: null, created_at: new Date().toISOString() });
       return json(null, 201);
+    }
+    if (p === "/storage/v1/object/sign/videos" && req.method === "POST") {
+      return json(JSON.parse(body).paths.map((x: string) => ({ path: x, signedURL: `/object/sign/videos/${x}?token=t`, error: null })));
+    }
+    if (p === "/rest/v1/rpc/refaire_scene") {
+      const v = etat.videos.find((x) => x.id === JSON.parse(body).p_video)!;
+      etat.appels.push(`refaire ${JSON.parse(body).p_scene}`);
+      Object.assign(v, { status: "en_cours", etape: "Nouvelle image…", regenerations: (v.regenerations as number) + 1 });
+      return json(null, 204);
     }
     if (p.startsWith("/storage/v1/object/sign/videos/") && req.method === "POST") return json({ signedURL: `/object/sign/videos/u1/v.mp4?token=t` });
     if (p.startsWith("/storage/v1/object/sign/videos/")) { res.writeHead(200, { ...cors, "Content-Type": "video/mp4" }); return res.end(readFileSync(mp4)); }
@@ -206,7 +219,9 @@ try {
 
   // --- Validation d'une vidéo de série (à valider pour 18:30) ---
   const creneau = new Date(Date.now() + 2 * 3600_000).toISOString();
-  etat.videos = [{ id: "vs", niche: "faits", status: "pret", etape: "Terminé", erreur: null, script: SCRIPT, cout_total_usd: 0.3, fichier: "u1/v.mp4",
+  etat.videos = [{ id: "vs", niche: "faits", status: "pret", etape: "Terminé", erreur: null, cout_total_usd: 0.3, fichier: "u1/v.mp4",
+    script: { ...SCRIPT, scenes: [{ texte: "Le poulpe a trois cœurs.", prompt_image: "", avec_personnage: true }, { texte: "Et son sang est bleu.", prompt_image: "", avec_personnage: false }] },
+    rendu: { images: ["u1/vs/scene-0.jpg", "u1/vs/scene-1.jpg"] }, regenerations: 3, scene_a_refaire: null,
     created_at: new Date().toISOString(), creneau, publication_status: "a_valider", publication_erreur: null }];
   await page.goto(`http://localhost:${SITE}/app`);
   await page.getByText("🕒 À valider").waitFor();
@@ -221,6 +236,13 @@ try {
   await page.getByRole("link", { name: "Valider pour TikTok" }).click();
   await page.getByText("Publié sur le compte").waitFor();
   await page.locator("video").waitFor();
+  // Modifier une image : 2 changements restants, vignettes, puis suivi jusqu'à la nouvelle version
+  await page.getByText("Modifier une image (2 changements restants)").click();
+  await page.getByRole("img", { name: "Scène 2" }).waitFor();
+  await page.getByRole("button", { name: "Nouvelle image pour la scène 2" }).click();
+  await page.getByText("⚙️ Nouvelle image…").waitFor();
+  assert.ok(etat.appels.includes("refaire 1"));
+  await page.getByText("Modifier une image (1 changement restant)").waitFor({ timeout: 10_000 });
   assert.match(await page.getByLabel("Légende").inputValue(), /La fraise n'est pas une baie\.\s+#fraise #science/);
   // Pas audité : seule « Moi uniquement » est proposée, et rien n'est choisi par défaut
   const options = await page.getByLabel("Qui peut voir cette vidéo ?").locator("option:not([disabled])").allTextContents();

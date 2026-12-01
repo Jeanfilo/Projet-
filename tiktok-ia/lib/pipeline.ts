@@ -3,15 +3,20 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { NICHES, type NicheId } from "./niches.ts";
+import { log } from "./log.ts";
+import { NICHES, type NicheId, type Template } from "./niches.ts";
 import { buildAss, render, sceneDurations, wordsFrom, type Alignment } from "./render.ts";
 
+export type Scene = { texte: string; prompt_image: string; avec_personnage: boolean };
 export type Script = {
   titre: string;
-  scenes: { texte: string; prompt_image: string }[];
+  accroche: string;
+  scenes: Scene[];
   description: string;
   hashtags: string[];
 };
+// Personnage récurrent : sa description et le lien (signé) vers son image de référence.
+export type Personnage = { description: string; url: string | null };
 export type Cout = { api: string; detail: string; usd: number };
 type Ctx = { dir: string; etape: (texte: string) => unknown; cout: (c: Cout) => void };
 
@@ -23,6 +28,8 @@ const CLAUDE_USD_PAR_MTOK: Record<string, [number, number]> = {
 // ElevenLabs facture au caractère selon ton abonnement : Starter = 5 $ / 30 000 caractères.
 const ELEVENLABS_USD_PAR_CARACTERE = Number(process.env.ELEVENLABS_USD_PAR_CARACTERE ?? 5 / 30_000);
 const FAL_USD_PAR_IMAGE = 0.003; // FLUX schnell, 576x1024
+// shortcut: prix et paramètres de FLUX Kontext (édition à partir de l'image de référence) non vérifiés, la doc fal.ai étant bloquée ici
+const FAL_USD_PAR_IMAGE_REF = 0.04;
 
 // Erreur qui ne sert à rien de relancer (clé invalide, sujet refusé, niche inconnue…).
 export class Definitive extends Error {}
@@ -59,16 +66,17 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["titre", "scenes", "description", "hashtags"],
+  required: ["titre", "accroche", "scenes", "description", "hashtags"],
   properties: {
     titre: { type: "string" },
+    accroche: { type: "string" },
     scenes: {
       type: "array",
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["texte", "prompt_image"],
-        properties: { texte: { type: "string" }, prompt_image: { type: "string" } },
+        required: ["texte", "prompt_image", "avec_personnage"],
+        properties: { texte: { type: "string" }, prompt_image: { type: "string" }, avec_personnage: { type: "boolean" } },
       },
     },
     description: { type: "string" },
@@ -105,14 +113,22 @@ async function writeScript(niche: NicheId, ctx: Ctx): Promise<Script> {
       role: "user",
       content: `Écris le script d'une vidéo TikTok verticale en français.
 Niche : ${n.label}. ${n.brief}
+Personnage récurrent de la chaîne : ${n.nomPersonnage}. Il revient dans chaque vidéo, toujours le même.
 Choisis toi-même un sujet original et précis.
 
 Règles :
 - Voix off de 100 à 140 mots au total (30 à 60 secondes), découpée en 6 à 9 scènes.
-- La première phrase doit accrocher en moins de 3 secondes. Phrases courtes, ton oral et vivant.
+- Les 2 premières secondes décident de tout. La 1re scène fait 10 mots au plus et entre directement dans le vif :
+  question intrigante, chiffre choc ou contradiction. Jamais « Bonjour », « Salut », ni « Dans cette vidéo ».
+- "accroche" : 3 à 6 mots affichés en grand pendant les 2 premières secondes. Elle donne envie de rester,
+  sans mentir sur le contenu.
+- Phrases courtes, ton oral et vivant, une relance de curiosité au milieu, une chute qui donne envie de partager.
 - Uniquement des faits vrais. Pas d'emoji ni de didascalie dans "texte" : il est lu tel quel.
+- "avec_personnage" : true quand ${n.nomPersonnage} apparaît à l'image. Mets-le au moins dans la 1re et la dernière scène,
+  et dans environ la moitié des scènes.
 - "prompt_image" : en anglais, une image verticale qui illustre la scène, sans aucun texte dans l'image.
-  Garde le même personnage et le même style d'une scène à l'autre. Style : ${n.style}.
+  Quand le personnage apparaît, décris seulement son action, sa pose, son expression et le décor, pas son apparence
+  (elle est fournie à part).
 - "description" : 1 ou 2 phrases accrocheuses pour TikTok.
 - "hashtags" : 5 à 8 hashtags pertinents, avec le #.`,
     }],
@@ -138,11 +154,10 @@ async function speak(text: string, ctx: Ctx): Promise<{ audio: string; alignment
   return { audio, alignment: data.alignment };
 }
 
-async function image(prompt: string, file: string, ctx: Ctx) {
+async function imageFal(modele: string, body: Record<string, unknown>, usd: number, file: string, ctx: Ctx) {
   await retry(async () => {
-    const r = await post("https://fal.run/fal-ai/flux/schnell", { Authorization: `Key ${process.env.FAL_KEY ?? ""}` },
-      { prompt, image_size: "portrait_16_9", num_images: 1 });
-    ctx.cout({ api: "fal", detail: "1 image FLUX schnell", usd: FAL_USD_PAR_IMAGE });
+    const r = await post(`https://fal.run/fal-ai/${modele}`, { Authorization: `Key ${process.env.FAL_KEY ?? ""}` }, body);
+    ctx.cout({ api: "fal", detail: `1 image ${modele}`, usd });
     const { images } = (await r.json()) as { images: { url: string }[] };
     const img = await fetch(images[0].url, { signal: AbortSignal.timeout(60_000) });
     if (!img.ok) throw new HttpError(img.status, `Téléchargement d'image impossible (${img.status})`);
@@ -150,23 +165,59 @@ async function image(prompt: string, file: string, ctx: Ctx) {
   });
 }
 
-// Produit la vidéo dans ctx.dir et renvoie le script et le chemin du MP4.
-export async function produire(niche: string, ctx: Ctx): Promise<{ script: Script; video: string }> {
+// Image de référence du personnage, créée une fois par utilisateur et par niche.
+export const creerPersonnage = (n: Template, file: string, ctx: Ctx) => imageFal("flux/schnell", {
+  prompt: `${n.personnage}, character reference sheet, full body, centered, facing camera, plain light background, ${n.style}`,
+  image_size: "portrait_16_9", num_images: 1,
+}, FAL_USD_PAR_IMAGE, file, ctx);
+
+// Image d'une scène. Avec le personnage : générée à partir de son image de référence, pour qu'il reste identique.
+export async function imageScene(scene: Scene, n: Template, perso: Personnage | null | undefined, file: string, ctx: Ctx) {
+  const prompt = `${scene.prompt_image}. ${n.style}. No text, no letters, no watermark.`;
+  if (scene.avec_personnage && perso?.url) {
+    try {
+      return await imageFal("flux-pro/kontext", {
+        prompt: `Keep this exact same character, same look and colors (${perso.description}). New scene: ${prompt}`,
+        image_url: perso.url, aspect_ratio: "9:16",
+      }, FAL_USD_PAR_IMAGE_REF, file, ctx);
+    } catch (e) {
+      // Paramètres refusés : on garde la vidéo, avec une image sans référence (personnage moins fidèle)
+      if (!(e instanceof Definitive || (e instanceof HttpError && e.status < 500 && e.status !== 429))) throw e;
+      log("warn", "image_reference_refusee", { erreur: e });
+    }
+  }
+  const avec = scene.avec_personnage && perso ? `${perso.description}, ` : "";
+  return imageFal("flux/schnell", { prompt: avec + prompt, image_size: "portrait_16_9", num_images: 1 }, FAL_USD_PAR_IMAGE, file, ctx);
+}
+
+export type Rendu = { textes: string[]; images: string[]; audio: string; alignment: Alignment; accroche: string; musique?: string | null };
+
+// Monte la vidéo à partir des éléments déjà prêts (sert aussi à refaire une seule scène).
+export async function monter(niche: NicheId, r: Rendu, ctx: Ctx) {
+  await ctx.etape("Montage de la vidéo…");
+  const n = NICHES[niche];
+  const total = r.alignment.character_end_times_seconds.at(-1)! + 0.6;
+  const video = path.join(ctx.dir, "video.mp4");
+  await render(ctx.dir, r.images, sceneDurations(r.textes, r.alignment, total), r.audio,
+    buildAss(wordsFrom(r.alignment), total, { surlignage: n.surlignage, accroche: r.accroche }), video,
+    { musique: r.musique, zoom: n.zoom });
+  return video;
+}
+
+// Produit la vidéo dans ctx.dir : script, voix, images, montage.
+export async function produire(niche: string, ctx: Ctx, opts: { personnage?: Personnage | null; musique?: string | null } = {}) {
   if (!(niche in NICHES)) throw new Definitive(`Niche inconnue : ${niche}`);
+  const n = NICHES[niche as NicheId];
   await ctx.etape("Claude écrit le script…");
   const script = await writeScript(niche as NicheId, ctx);
-  const texts = script.scenes.map((s) => s.texte.trim());
+  const textes = script.scenes.map((s) => s.texte.trim());
 
   await ctx.etape("Voix off et images en cours…");
-  const files = texts.map((_, i) => path.join(ctx.dir, `scene-${i}.jpg`));
+  const images = textes.map((_, i) => path.join(ctx.dir, `scene-${i}.jpg`));
   const [{ audio, alignment }] = await Promise.all([
-    speak(texts.join(" "), ctx),
-    ...script.scenes.map((s, i) => image(s.prompt_image, files[i], ctx)),
+    speak(textes.join(" "), ctx),
+    ...script.scenes.map((s, i) => imageScene(s, n, opts.personnage, images[i], ctx)),
   ]);
-
-  await ctx.etape("Montage de la vidéo…");
-  const total = alignment.character_end_times_seconds.at(-1)! + 0.6;
-  const video = path.join(ctx.dir, "video.mp4");
-  await render(ctx.dir, files, sceneDurations(texts, alignment, total), audio, buildAss(wordsFrom(alignment), total), video);
-  return { script, video };
+  const rendu: Rendu = { textes, images, audio, alignment, accroche: script.accroche, musique: opts.musique };
+  return { script, rendu, video: await monter(niche as NicheId, rendu, ctx) };
 }

@@ -9,8 +9,11 @@ export default function Facturation() {
   const [etat, setEtat] = useState<{ ab: Abonnement | null; utilisees: number } | null>(null);
   const [msg, setMsg] = useState("");
   const [attente, setAttente] = useState(false);
+  const [choisi, setChoisi] = useState<string | null>(null);
 
   useEffect(() => {
+    // Formule choisie sur la page d'accueil : mise en avant ici
+    setChoisi(new URLSearchParams(location.search).get("plan"));
     if (location.search.includes("ok=1")) setMsg("Paiement reçu, merci ! Ton abonnement s'active dans quelques secondes.");
     chargerAbonnement().then(setEtat);
     // Après le paiement, le webhook peut arriver quelques secondes après le retour sur la page.
@@ -63,7 +66,7 @@ export default function Facturation() {
         <>
           <p className="hint">{etat ? "Choisis une formule pour générer des vidéos. Sans engagement, annulable à tout moment." : "Chargement…"}</p>
           {(Object.keys(PLANS) as PlanId[]).map((id) => (
-            <section key={id} className="carte">
+            <section key={id} className={`carte ${id === choisi ? "vedette" : ""}`} aria-current={id === choisi || undefined}>
               <div className="ligne"><strong>{PLANS[id].nom}</strong><strong>{PLANS[id].prix} €/mois</strong></div>
               <p className="petit">{PLANS[id].quota} vidéos par mois · {PLANS[id].pitch}</p>
               <button className="go" disabled={attente || !etat} onClick={() => aller("/api/stripe/checkout", { plan: id })}>

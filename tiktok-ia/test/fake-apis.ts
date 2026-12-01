@@ -12,10 +12,11 @@ const JPEG = ff(["-f", "lavfi", "-i", "testsrc=s=576x1024", "-frames:v", "1"], p
 
 export const SCRIPT = {
   titre: "Le secret de la fraise",
+  accroche: "Pas une baie !",
   scenes: [
-    { texte: "Tu crois connaître la fraise ?", prompt_image: "a strawberry" },
-    { texte: "Ce n'est pas une baie.", prompt_image: "a strawberry, closeup" },
-    { texte: "Ses vrais fruits, ce sont les petits grains.", prompt_image: "strawberry seeds" },
+    { texte: "Tu crois connaître la fraise ?", prompt_image: "Fraisy winks at the camera", avec_personnage: true },
+    { texte: "Ce n'est pas une baie.", prompt_image: "a strawberry, closeup", avec_personnage: false },
+    { texte: "Ses vrais fruits, ce sont les petits grains.", prompt_image: "Fraisy points at her seeds", avec_personnage: true },
   ],
   description: "La fraise n'est pas ce que tu crois.",
   hashtags: ["#fraise", "#lesaviezvous"],
@@ -61,7 +62,12 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
       },
     });
   }
-  if (url.hostname === "fal.run") return json({ images: [{ url: "https://images.test/x.jpg" }] });
+  if (url.hostname === "fal.run") {
+    console.log("FAL", url.pathname, texte);
+    if (process.env.FAKE_FAL_401) return json({ detail: "clé invalide" }, 401);
+    if (url.pathname.includes("kontext") && process.env.FAKE_KONTEXT_REFUSE) return json({ detail: "bad params" }, 422);
+    return json({ images: [{ url: "https://images.test/x.jpg" }] });
+  }
   if (url.hostname === "images.test") return new Response(JPEG, { headers: { "Content-Type": "image/jpeg" } });
 
   // TikTok, emails (worker)
@@ -82,7 +88,18 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
   if (url.pathname === "/rest/v1/tiktok_comptes") return json([{ access_token: chiffrer("tok"), refresh_token: chiffrer("r"), expire_le: new Date(Date.now() + 86400_000).toISOString() }]);
   if (url.pathname === "/rest/v1/sante") { console.log("BATTEMENT"); return new Response(null, { status: 201 }); }
   if (url.pathname === "/rest/v1/videos" && req.method === "PATCH" && url.searchParams.has("publication_status")) return json([]); // purge des publications bloquées
-  if (url.pathname.startsWith("/storage/v1/object/") && req.method === "GET") return new Response(JPEG); // téléchargement d'une vidéo
+  if (url.pathname === "/rest/v1/personnages" && req.method === "GET") return json(process.env.FAKE_PERSONNAGE ? [{ description: "Fraisy", fichier: "x/personnages/fruits.jpg" }] : []);
+  if (url.pathname === "/rest/v1/personnages") { console.log("PERSONNAGE", texte); return new Response(null, { status: 201 }); }
+  if (url.pathname.startsWith("/storage/v1/object/sign/")) return json({ signedURL: "/object/sign/videos/ref.jpg?token=t" });
+  if (url.pathname.startsWith("/storage/v1/object/list/musique")) {
+    const { prefix } = JSON.parse(texte!);
+    return json(process.env.FAKE_MUSIQUE && prefix === "commun" ? [{ name: "theme.mp3", id: "1" }, { name: "lisezmoi.txt", id: "2" }] : []);
+  }
+  // Téléchargements : sons en MP3, le reste en image
+  if (url.pathname.startsWith("/storage/v1/object/") && req.method === "GET") {
+    console.log("DOWNLOAD", url.pathname);
+    return new Response(/\.mp3$/.test(url.pathname) ? MP3 : JPEG);
+  }
   if (url.pathname === "/rest/v1/videos" && req.method === "PATCH") {
     const maj = JSON.parse(texte!);
     fakes.supabase.majs.push(maj);

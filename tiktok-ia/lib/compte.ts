@@ -43,14 +43,27 @@ export async function supprimer(db: SupabaseClient, userId: string) {
     }
   }
   await revoquer(db, userId);
-  for (;;) {
-    const { data: fichiers, error } = await db.storage.from("videos").list(userId, { limit: 1000 });
+  // Tous les fichiers du dossier de l'utilisateur, sous-dossiers compris (scènes, personnages).
+  const fichiers = await lister(db, userId);
+  for (let i = 0; i < fichiers.length; i += 1000) {
+    const { error } = await db.storage.from("videos").remove(fichiers.slice(i, i + 1000));
     if (error) throw new Error(`Stockage : ${error.message}`);
-    if (!fichiers?.length) break;
-    const { error: e2 } = await db.storage.from("videos").remove(fichiers.map((f) => `${userId}/${f.name}`));
-    if (e2) throw new Error(`Stockage : ${e2.message}`);
   }
   const { error } = await db.auth.admin.deleteUser(userId);
   if (error) throw new Error(`Suppression du compte : ${error.message}`);
   log("info", "compte_supprime", { user: userId });
+}
+
+// Liste récursive d'un dossier du stockage (un élément sans id est un sous-dossier).
+async function lister(db: SupabaseClient, dossier: string): Promise<string[]> {
+  const out: string[] = [];
+  for (let page = 0; ; page++) {
+    const { data, error } = await db.storage.from("videos").list(dossier, { limit: 1000, offset: page * 1000 });
+    if (error) throw new Error(`Stockage : ${error.message}`);
+    for (const f of data ?? []) {
+      if (f.id === null) out.push(...(await lister(db, `${dossier}/${f.name}`)));
+      else out.push(`${dossier}/${f.name}`);
+    }
+    if ((data?.length ?? 0) < 1000) return out;
+  }
 }
