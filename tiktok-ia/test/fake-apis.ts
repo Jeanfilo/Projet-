@@ -75,7 +75,16 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
     console.log("TIKTOK", url.pathname, texte ?? "");
     const ok = (data: unknown) => json({ data, error: { code: "ok", message: "" } });
     if (url.pathname.endsWith("/video/init/")) return ok({ publish_id: "pub1", upload_url: "https://upload.tiktok.test/u" });
-    if (url.pathname === "/v2/post/publish/status/fetch/") return ok({ status: process.env.FAKE_TIKTOK_STATUT ?? "PUBLISH_COMPLETE", fail_reason: "picture_size_check_failed" });
+    if (url.pathname === "/v2/post/publish/status/fetch/") {
+      // Comme TikTok : l'identifiant est un grand nombre brut dans le JSON (pas une chaîne)
+      const corps = JSON.stringify({ data: { status: process.env.FAKE_TIKTOK_STATUT ?? "PUBLISH_COMPLETE", fail_reason: "picture_size_check_failed",
+        ...(process.env.FAKE_POST_ID ? { publicaly_available_post_id: ["ID"] } : {}) }, error: { code: "ok", message: "" } });
+      return new Response(corps.replace('["ID"]', `[${process.env.FAKE_POST_ID}]`), { headers: { "Content-Type": "application/json" } });
+    }
+    if (url.pathname === "/v2/video/query/") {
+      const ids: string[] = JSON.parse(texte!).filters.video_ids;
+      return ok({ videos: ids.map((id, i) => ({ id, view_count: 1000 * (i + 1), like_count: 50, comment_count: 4, share_count: 2 })) });
+    }
   }
   if (url.hostname === "upload.tiktok.test") { console.log("PUT", req.headers.get("content-range")); return new Response(null, { status: 201 }); }
   if (url.hostname === "api.resend.com") { console.log("EMAIL", texte); return json({ id: "e1" }); }
@@ -105,6 +114,9 @@ globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => 
     fakes.supabase.majs.push(maj);
     console.log("MAJ", JSON.stringify(maj));
     return new Response(null, { status: 204 });
+  }
+  if (url.pathname === "/rest/v1/videos" && req.method === "GET" && url.searchParams.has("tiktok_video_id")) {
+    return json(process.env.FAKE_STATS ? JSON.parse(process.env.FAKE_STATS) : []);
   }
   if (url.pathname === "/rest/v1/videos" && req.method === "GET") return json([]);
   if (url.pathname.startsWith("/storage/v1/object/videos/")) {

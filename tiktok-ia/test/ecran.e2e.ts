@@ -225,6 +225,7 @@ try {
     created_at: new Date().toISOString(), creneau, publication_status: "a_valider", publication_erreur: null }];
   await page.goto(`http://localhost:${SITE}/app`);
   await page.getByText("🕒 À valider").waitFor();
+  assert.equal(await page.getByText("👁").count(), 0, "pas de stats affichées sans données");
   let envoye: Record<string, unknown> | null = null;
   await page.route("**/api/tiktok/createur", (r: { fulfill: (o: object) => void }) => r.fulfill({ json: { audite: false, createur: {
     creator_nickname: "Moi sur TikTok", creator_username: "moi", creator_avatar_url: "", max_video_post_duration_sec: 600,
@@ -262,6 +263,32 @@ try {
   await page.getByText(/Publication programmée à \d\d:\d\d/).waitFor();
   assert.deepEqual(envoye, { video_id: "vs", titre: "Ma légende #test", privacy_level: "SELF_ONLY", commentaires: true, duo: false, stitch: false,
     commercial: false, ma_marque: false, marque_tierce: false, consentement: true });
+
+  // --- Statistiques sur l'historique ---
+  Object.assign(etat.videos[0], { publication_status: "publiee", vues: 12345, likes: 678, commentaires: 9, partages: 3 });
+  await page.goto(`http://localhost:${SITE}/app`);
+  await page.getByText("👁 12 345 · ❤️ 678 · 💬 9 · 🔁 3").waitFor();
+
+  // --- Tableau de bord admin ---
+  const par_jour = Array.from({ length: 30 }, (_, i) => ({ jour: new Date(Date.UTC(2026, 10, 2 + i)).toISOString(), videos: i % 3, cout_usd: (i % 3) * 0.41 }));
+  await page.route("**/api/admin/stats", (r: { fulfill: (o: object) => void }) => r.fulfill({ json: {
+    utilisateurs: 120, nouveaux_7j: 9, nouveaux_30j: 31, abonnes: { decouverte: 10, createur: 6, pro: 2 }, impayes: 1, annulations_prevues: 2,
+    videos_30j: { pret: 380, erreur: 20 }, publications_30j: { publiee: 300 }, cout_30j_usd: 160.4, vues_30j: 450000, par_jour,
+    top_couts: [{ email: "tres.long.email.de.test@exemple-de-domaine.fr", plan: "pro", videos: 70, cout_usd: 28.1 }],
+    mrr_ttc: 658, encaisse_30j_ttc: 640, cout_30j_eur: 147.57, marge_30j_eur: 385.76, marge_base: "encaisse" } }));
+  await page.goto(`http://localhost:${SITE}/admin`);
+  for (const t of ["658,00 €", "640,00 €", "147,57 €", "385,76 €", "18 abonnés actifs", "15 %", "5 %", "450 000"]) await page.getByText(t).first().waitFor();
+  await page.getByRole("button", { name: /^2 nov\. : / }).focus();
+  await page.getByText(/^2 nov\. · 0 vidéo · 0,00 \$$/).waitFor();
+  await page.getByRole("button", { name: /^3 nov\. : / }).click();
+  await page.getByText(/^3 nov\. · 1 vidéo · 0,41 \$$/).waitFor();
+  const deborde = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  assert.ok(deborde <= 0, `pas de défilement horizontal (${deborde}px)`);
+  await page.screenshot({ path: path.join(os.tmpdir(), "admin-iphone.png"), fullPage: true });
+  await page.unroute("**/api/admin/stats");
+  await page.route("**/api/admin/stats", (r: { fulfill: (o: object) => void }) => r.fulfill({ status: 403, json: { erreur: "Réservé à l'administrateur." } }));
+  await page.reload();
+  await page.getByText("Réservé à l'administrateur.").waitFor();
 
   // --- Mon compte : export et suppression ---
   let suppression: Record<string, unknown> | null = null;

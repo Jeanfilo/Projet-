@@ -26,11 +26,13 @@ test("schéma Supabase", { skip: !existsSync(`${bin}/initdb`) && "Postgres absen
     psql(path.join(root, "supabase/003-series-tiktok.sql"));
     psql(path.join(root, "supabase/004-sante-abus.sql"));
     psql(path.join(root, "supabase/005-qualite.sql"));
+    psql(path.join(root, "supabase/006-stats-admin.sql"));
     const out = psql(path.join(root, "supabase/test/checks.sql")) + psql(path.join(root, "supabase/test/abonnements-checks.sql"))
       + psql(path.join(root, "supabase/test/series-checks.sql"))
       + psql(path.join(root, "supabase/test/sante-checks.sql"))
-      + psql(path.join(root, "supabase/test/qualite-checks.sql"));
-    if (!out.includes("TOUS LES TESTS SQL PASSENT") || !out.includes("TESTS ABONNEMENTS OK") || !out.includes("TESTS SERIES OK") || !out.includes("TESTS SANTE OK") || !out.includes("TESTS QUALITE OK")) throw new Error(out);
+      + psql(path.join(root, "supabase/test/qualite-checks.sql"))
+      + psql(path.join(root, "supabase/test/stats-checks.sql"));
+    if (!out.includes("TOUS LES TESTS SQL PASSENT") || !out.includes("TESTS ABONNEMENTS OK") || !out.includes("TESTS SERIES OK") || !out.includes("TESTS SANTE OK") || !out.includes("TESTS QUALITE OK") || !out.includes("TESTS STATS OK")) throw new Error(out);
   } finally {
     as(`${bin}/pg_ctl`, ["-D", data, "-m", "immediate", "stop"]);
   }

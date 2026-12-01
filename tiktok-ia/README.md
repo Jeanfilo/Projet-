@@ -14,7 +14,7 @@ Tu peux fermer la page. Chaque utilisateur ne voit que ses vidéos.
 
 1. supabase.com → New project (région Europe, garde le mot de passe de la base quelque part).
 2. **SQL Editor** → New query → colle tout `supabase/schema.sql` → **Run**.
-   Puis, dans l'ordre, une requête par fichier : `002-abonnements.sql`, `003-series-tiktok.sql`, `004-sante-abus.sql`, `005-qualite.sql`.
+   Puis, dans l'ordre, une requête par fichier : `002-abonnements.sql`, `003-series-tiktok.sql`, `004-sante-abus.sql`, `005-qualite.sql`, `006-stats-admin.sql`.
 3. **Project Settings → API** : note l'URL du projet, la clé `anon` / publishable et la clé `service_role` / secret.
    La clé `service_role` donne accès à tout : elle ne va que dans le worker.
 4. **Authentication → URL Configuration** : Site URL = `https://ton-domaine-railway`,
@@ -47,6 +47,7 @@ Pour **chaque** service : Settings → Root Directory = `tiktok-ia`, Branch = la
 | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | ✓ | ✓ |
 | `TIKTOK_AUDITE` = `true` seulement après l'audit TikTok | ✓ | |
 | `RESEND_API_KEY`, `RESEND_FROM` | | ✓ |
+| `ADMIN_EMAILS` (tes emails, séparés par des virgules : accès à `/admin`) | ✓ | |
 | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `FAL_KEY` | | ✓ |
 
 - **Site** : le service existant. Supprime l'ancienne variable `APP_PASSWORD`. Networking → Generate Domain.
@@ -142,6 +143,18 @@ sous-titres, vitesse du zoom.
 Non vérifié (doc fal.ai bloquée depuis l'environnement de développement) : le nom exact et le prix du modèle d'édition
 d'images `flux-pro/kontext`. Si fal.ai refuse ses paramètres, l'appli retombe automatiquement sur une image sans
 référence (personnage moins fidèle), et le log affiche `image_reference_refusee`.
+
+## 7. Statistiques et tableau de bord
+
+- **Vues par vidéo** : le worker relève chaque heure les vues, likes, commentaires et partages des vidéos publiées
+  (30 derniers jours) et les affiche dans l'historique. Il faut l'autorisation `video.list` : ajoute-la dans le portail
+  TikTok, puis chaque utilisateur doit **reconnecter TikTok** une fois. Seules les vidéos **publiques** ont des
+  statistiques : rien avant l'audit TikTok.
+- **Tableau de bord** : `https://ton-domaine/admin`, réservé aux emails de `ADMIN_EMAILS`. Il affiche les utilisateurs
+  (total, nouveaux, conversion), les revenus (récurrent, encaissé Stripe sur 30 jours), les coûts API, la marge estimée,
+  les vidéos (échecs, coût moyen), les vues, les coûts par jour, et les plus gros consommateurs (pour repérer un abus).
+  Taux $→€ fixe (`EUR_PAR_USD`, 0,92 par défaut) ; marge calculée avec 20 % de TVA.
+- **Audit TikTok** : tout le dossier (textes à coller, vidéo de démo, liste de contrôle) est dans `AUDIT-TIKTOK.md`.
 
 ## Prix et marge
 

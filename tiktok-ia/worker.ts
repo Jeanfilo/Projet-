@@ -11,7 +11,7 @@ import { log } from "./lib/log.ts";
 import { NICHES, type NicheId } from "./lib/niches.ts";
 import { creerPersonnage, Definitive, imageScene, monter, produire, type Cout, type Personnage, type Script } from "./lib/pipeline.ts";
 import type { Alignment } from "./lib/render.ts";
-import { envoyer, jeton, statut, type PostInfo } from "./lib/tiktok.ts";
+import { envoyer, jeton, statsVideos, statut, type PostInfo } from "./lib/tiktok.ts";
 
 const MAX_TENTATIVES = 3;
 const RELANCE_MIN = [1, 5]; // délai avant la 2e puis la 3e tentative
@@ -185,14 +185,16 @@ async function publier(v: Video) {
     const publishId = await envoyer(token, Buffer.from(await data.arrayBuffer()), brouillon ? null : v.publication);
     await maj({ tiktok_publish_id: publishId });
     // shortcut: suivi de 2 min au plus, bloquant pour les autres publications ; à paralléliser au-delà de quelques dizaines par minute.
-    let s = { status: "" } as { status: string; fail_reason?: string };
+    let s = { status: "" } as Awaited<ReturnType<typeof statut>>;
     for (let i = 0; i < 12; i++) {
       s = await statut(token, publishId);
       if (["PUBLISH_COMPLETE", "SEND_TO_USER_INBOX", "FAILED"].includes(s.status)) break;
       await sleep(10_000);
     }
     if (s.status === "FAILED") throw new Error(`TikTok a refusé la vidéo : ${s.fail_reason ?? "raison inconnue"}`);
-    await maj({ publication_status: brouillon ? "brouillon_envoye" : "publiee", publication_erreur: null });
+    const postPublic = s.publicaly_available_post_id?.[0];
+    await maj({ publication_status: brouillon ? "brouillon_envoye" : "publiee", publication_erreur: null,
+      ...(postPublic ? { tiktok_video_id: String(postPublic) } : {}) });
     log("info", brouillon ? "brouillon_envoye" : "publiee", { id: v.id, statut_tiktok: s.status });
     if (brouillon) {
       await prevenir(db, v.user_id, "Vidéo envoyée en brouillon dans ton TikTok",
@@ -249,16 +251,46 @@ async function nettoyer() {
   if (!error) await db.from("videos").update({ fichier: null, rendu: null }).in("id", data.map((d) => d.id));
 }
 
+// Statistiques TikTok des vidéos publiques des 30 derniers jours, une fois par heure.
+async function releverStats() {
+  const depuis = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const { data, error } = await db.from("videos").select("id, user_id, tiktok_video_id")
+    .not("tiktok_video_id", "is", null).gt("created_at", depuis).limit(2000);
+  if (error) return log("error", "stats", { erreur: error.message });
+  const parUtilisateur = new Map<string, { id: string; tiktok_video_id: string }[]>();
+  for (const v of data ?? []) parUtilisateur.set(v.user_id, [...(parUtilisateur.get(v.user_id) ?? []), v]);
+  for (const [userId, videos] of parUtilisateur) {
+    try {
+      const stats = await statsVideos(await jeton(db, userId), videos.map((v) => v.tiktok_video_id));
+      for (const st of stats) {
+        const v = videos.find((x) => x.tiktok_video_id === String(st.id));
+        if (!v) continue;
+        await db.from("videos").update({ vues: st.view_count ?? null, likes: st.like_count ?? null, commentaires: st.comment_count ?? null,
+          partages: st.share_count ?? null, stats_le: new Date().toISOString() }).eq("id", v.id);
+      }
+      log("info", "stats_relevees", { user: userId, videos: stats.length });
+    } catch (e) {
+      // Ex. compte déconnecté ou autorisation video.list pas encore donnée : on réessaiera dans une heure
+      log("warn", "stats", { user: userId, erreur: e });
+    }
+  }
+}
+
 // Une erreur imprévue est journalisée sans arrêter le worker ; un vrai plantage est relancé par Railway.
 process.on("unhandledRejection", (e) => log("error", "promesse_non_geree", { erreur: e }));
 
 let dernierNettoyage = 0;
+let dernieresStats = 0;
 log("info", "worker_demarre");
 void boucleSeriesEtPublications();
 for (;;) {
   if (Date.now() - dernierNettoyage > 3_600_000) {
     dernierNettoyage = Date.now();
     await nettoyer().catch((e) => log("error", "nettoyage", { erreur: e }));
+  }
+  if (Date.now() - dernieresStats > 3_600_000) {
+    dernieresStats = Date.now();
+    void releverStats().catch((e) => log("error", "stats", { erreur: e })); // en parallèle : ne retarde pas les vidéos
   }
   const { data, error } = await db.rpc("prendre_video");
   if (error) {

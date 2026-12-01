@@ -9,7 +9,9 @@ type Video = {
   id: string; niche: NicheId; status: "en_attente" | "en_cours" | "pret" | "erreur"; etape: string;
   erreur: string | null; script: Script | null; cout_total_usd: number; fichier: string | null; created_at: string;
   creneau: string | null; publication_status: string | null; publication_erreur: string | null;
+  vues: number | null; likes: number | null; commentaires: number | null; partages: number | null;
 };
+const nb = (n: number | null) => (n ?? 0).toLocaleString("fr-FR");
 const LIBELLE = { en_attente: "⏳ En attente", en_cours: "⚙️ En cours", pret: "✅ Prête", erreur: "❌ Échec" };
 const PUBLICATION: Record<string, string> = {
   a_valider: "🕒 À valider", programmee: "📅 Programmée", en_publication: "📤 Envoi à TikTok…", brouillon_en_cours: "📤 Envoi en brouillon…",
@@ -26,7 +28,7 @@ export default function Home() {
 
   const charger = useCallback(async () => {
     const { data } = await supabase().from("videos")
-      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at, creneau, publication_status, publication_erreur")
+      .select("id, niche, status, etape, erreur, script, cout_total_usd, fichier, created_at, creneau, publication_status, publication_erreur, vues, likes, commentaires, partages")
       .order("created_at", { ascending: false }).limit(30);
     setVideos((data as Video[]) ?? []);
     chargerAbonnement().then(setAbo);
@@ -122,6 +124,11 @@ export default function Home() {
               {PUBLICATION[v.publication_status]}
               {v.creneau && ["a_valider", "programmee"].includes(v.publication_status) && ` · ${heure(v.creneau)}`}
               {v.publication_status === "echec" && v.publication_erreur && ` : ${v.publication_erreur}`}
+            </p>
+          )}
+          {v.vues != null && (
+            <p className="stats" aria-label={`${nb(v.vues)} vues, ${nb(v.likes)} j'aime, ${nb(v.commentaires)} commentaires, ${nb(v.partages)} partages`}>
+              👁 {nb(v.vues)} · ❤️ {nb(v.likes)} · 💬 {nb(v.commentaires)} · 🔁 {nb(v.partages)}
             </p>
           )}
           {v.status === "pret" && v.fichier && [null, "a_valider", "echec"].includes(v.publication_status) && (

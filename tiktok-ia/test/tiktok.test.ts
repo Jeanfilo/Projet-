@@ -59,7 +59,7 @@ test("connexion : URL d'autorisation puis jetons et profil enregistrés", async 
   assert.equal(u.origin + u.pathname, "https://www.tiktok.com/v2/auth/authorize/");
   assert.equal(u.searchParams.get("redirect_uri"), "https://site.fr/api/tiktok/callback");
   assert.equal(u.searchParams.get("state"), "etat123");
-  assert.equal(u.searchParams.get("scope"), "user.info.basic,video.publish,video.upload");
+  assert.equal(u.searchParams.get("scope"), "user.info.basic,video.publish,video.upload,video.list");
 
   await connecter(db, "u1", "code1");
   const f = new URLSearchParams(appels[0].body);

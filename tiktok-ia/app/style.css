@@ -70,3 +70,20 @@ legend { margin-bottom: 4px; }
 .scene img { border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 .scene p { flex: 1; margin: 0; }
 .scene button { width: 48px; height: 48px; margin: 0; padding: 0; flex-shrink: 0; }
+/* Tableau de bord admin */
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tuile { background: #1c1c1c; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tuile strong { font-size: 22px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tuile .petit { margin: 0; }
+.liste { padding-left: 18px; color: #ccc; }
+.graphique { margin: 16px 0; }
+.barres { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid #333; margin-top: 8px; }
+.barre { flex: 1; height: 100%; margin: 0; padding: 0; border: none; background: none; display: flex; align-items: flex-end; border-radius: 0; min-width: 0; }
+.barre span { display: block; width: 100%; background: #fe2c55; border-radius: 4px 4px 0 0; opacity: .75; }
+.barre.active span, .barre:hover span, .barre:focus-visible span { opacity: 1; }
+.axe { display: flex; justify-content: space-between; margin: 4px 0; }
+.tableau { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tableau th, .tableau td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #262626; }
+.tableau td:not(:first-child), .tableau th:not(:first-child) { text-align: right; }
+.coupe { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stats { color: #bbb; font-size: 14px; margin: 4px 0; font-variant-numeric: tabular-nums; }

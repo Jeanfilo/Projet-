@@ -5,8 +5,8 @@ import { log } from "./log.ts";
 import { Definitive, HttpError, retry } from "./pipeline.ts";
 
 const API = "https://open.tiktokapis.com/v2";
-// video.upload sert au secours « brouillon » quand l'utilisateur n'a pas validé à temps.
-export const SCOPES = "user.info.basic,video.publish,video.upload";
+// video.upload sert au secours « brouillon » quand l'utilisateur n'a pas validé à temps ; video.list aux statistiques.
+export const SCOPES = "user.info.basic,video.publish,video.upload,video.list";
 export const AUDITE = () => process.env.TIKTOK_AUDITE === "true";
 export const redirectUri = () => `${process.env.SITE_URL}/api/tiktok/callback`;
 
@@ -44,7 +44,8 @@ async function appel<T>(chemin: string, token: string | null, body?: unknown, fo
       body: form ? new URLSearchParams(form) : body ? JSON.stringify(body) : undefined,
       signal: AbortSignal.timeout(60_000),
     });
-    const json = await r.json().catch(() => ({}));
+    // Les identifiants TikTok (19 chiffres) dépassent la précision des nombres JavaScript : on les lit comme du texte.
+    const json = await r.text().then((t) => JSON.parse(t.replace(/([:[,]\s*)(\d{16,})(?=\s*[,\]}])/g, '$1"$2"'))).catch(() => ({}));
     // 2 formats d'erreur : { error: "...", error_description } (OAuth) ou { error: { code, message } } (API)
     const code: string | undefined = typeof json.error === "string" ? json.error : json.error?.code;
     if (code && code !== "ok") {
@@ -120,8 +121,22 @@ export async function envoyer(token: string, video: Buffer, post: PostInfo | nul
   return publish_id;
 }
 
+// shortcut: le champ de l'identifiant public (orthographié « publicaly » chez TikTok) n'a pas pu être vérifié dans la doc ;
+// s'il manque, la vidéo n'a simplement pas de statistiques.
 export const statut = (token: string, publish_id: string) =>
-  appel<{ status: string; fail_reason?: string }>("/post/publish/status/fetch/", token, { publish_id });
+  appel<{ status: string; fail_reason?: string; publicaly_available_post_id?: (string | number)[] }>("/post/publish/status/fetch/", token, { publish_id });
+
+export type StatsVideo = { id: string; view_count?: number; like_count?: number; comment_count?: number; share_count?: number };
+// Statistiques des vidéos publiques de l'utilisateur, 20 identifiants par appel au plus.
+export async function statsVideos(token: string, ids: string[]): Promise<StatsVideo[]> {
+  const out: StatsVideo[] = [];
+  for (let i = 0; i < ids.length; i += 20) {
+    const { videos } = await appel<{ videos: StatsVideo[] }>("/video/query/?fields=id,view_count,like_count,comment_count,share_count",
+      token, { filters: { video_ids: ids.slice(i, i + 20) } });
+    out.push(...(videos ?? []));
+  }
+  return out;
+}
 
 // Révoque l'accès chez TikTok (déconnexion, suppression de compte). Au mieux : une erreur ici ne bloque rien.
 export async function revoquer(db: SupabaseClient, userId: string) {
