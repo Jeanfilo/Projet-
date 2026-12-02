@@ -25,6 +25,9 @@ sert aussi aux sous-titres) → images fal.ai FLUX schnell → montage FFmpeg 10
   Dossier d'audit TikTok prêt : `AUDIT-TIKTOK.md`. Champs `publicaly_available_post_id` et `view_count` non vérifiés (doc bloquée).
 - `npm test` : montage, relances, coûts, pipeline et worker complets, Stripe, TikTok, séries, sécurité (dont build canari), RGPD, stats, admin, et SQL sur Postgres jetable.
   `npm run test:ecran` : iPhone virtuel avec un faux Supabase.
+- Supabase en ligne : projet « TikTok vidéo automatique » (ref `ehqpkpnltdnjnyopqtzc`, eu-west-1). Migrations 001 à 006 appliquées
+  et vérifiées le 2/12/2026 (RLS, buckets privés, droits des fonctions). Reste : site_url et redirections (attend le domaine Railway),
+  SMTP Resend (limite par défaut : 2 emails/h), Google. Jeton d'accès Supabase passé par le chat : à supprimer après usage.
 - Plan validé, dans l'ordre : 1) socle (fait) 2) qualité vidéo, avec personnages via image de référence (option A, choisie
   par l'utilisateur, ~0,55 $/vidéo), sous-titres animés, musique (MP3 déposés dans Supabase), accroche, template par niche,
   régénération d'une scène (FAIT : `005-qualite.sql`, template par niche dans `lib/niches.ts`, personnage par user+niche dans la table
