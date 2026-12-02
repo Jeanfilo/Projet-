@@ -45,3 +45,11 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Catégorie Enfant présente dans Collections alors qu'aucun article enfant au shop : à confirmer.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
+
+## Site conciergerie / gardiennage (`conciergerie/`)
+
+Maquette v1, nom provisoire « Clé Fleurie » (inventé), Deauville / Trouville / Côte Fleurie. Un seul fichier `conciergerie/index.html`.
+- Hero : villa normande 3D en diorama (Three.js 0.160.0 via importmap), le scroll fait passer du jour à la nuit (fenêtres allumées).
+- Sections : Services (conciergerie / gardiennage / entretien), rapport de visite animé, méthode en 3 étapes, secteur (défilé des communes), contact (formulaire → mailto).
+- Style sobre : Fraunces + Inter, fond `#f4f1ea`, encre `#16213a`, accent `#2f5d62`.
+- À remplacer : nom, téléphone `06 00 00 00 00`, email `contact@exemple.fr`.

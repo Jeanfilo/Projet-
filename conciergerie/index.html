@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clé Fleurie — Conciergerie & gardiennage à Deauville et Trouville</title>
+<meta name="description" content="Conciergerie pour locations saisonnières et gardiennage de résidences secondaires à Deauville, Trouville-sur-Mer et sur la Côte Fleurie.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f4f1ea;--paper:#fbfaf6;--ink:#16213a;--muted:#5d6577;--line:#e2ddd2;--sea:#2f5d62;--sand:#c8a46a;--night:#121b2e;--ok:#3f7d5a;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1 em,h2 em{font-style:italic;color:var(--sea)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sea)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font:500 15px var(--sans);border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background-color .3s,color .3s,border-color .3s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+@media (hover:hover){.btn-dark:hover{background:var(--sea)}.btn:hover svg{transform:translateX(3px)}}
+
+/* Navigation */
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:rgba(251,250,246,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(22,33,58,.08);box-shadow:0 6px 24px -12px rgba(22,33,58,.25)}
+.brand{display:flex;align-items:center;gap:10px;font:500 18px var(--serif)}
+.brand svg{width:28px;height:28px;flex:none}
+.nav ul{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.nav ul a{transition:color .2s}.nav ul a:hover{color:var(--ink)}
+.nav .btn{height:40px;padding:0 18px;font-size:14px}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* Hero : scène 3D collante, le défilement fait passer du jour à la nuit */
+#hero{position:relative;height:260vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);transition:background-color .8s,color .8s}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;pointer-events:none}
+.hero-copy>*{max-width:520px}
+.hero-copy a{pointer-events:auto}
+.hero-copy h1{font-size:clamp(42px,6.4vw,84px)}
+.hero-copy p.lead{font-size:18px;max-width:440px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.phases{position:absolute;right:max(20px,calc((100% - 1120px)/2));bottom:34px;z-index:1;text-align:right;font-size:14px}
+.phase{transition:opacity .6s,transform .6s var(--ease)}
+.phase.night{position:absolute;right:0;top:0;white-space:nowrap;opacity:0;transform:translateY(8px)}
+.dial{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.dial i{position:relative;width:120px;height:2px;background:currentColor;opacity:.25;border-radius:2px}
+.dial b{position:absolute;left:0;top:-2px;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translateX(calc(var(--p,0) * 114px))}
+.stage.is-night{background:var(--night);color:#f1ede4}
+.stage.is-night .muted{color:rgba(241,237,228,.72)}
+.stage.is-night h1 em,.stage.is-night .eyebrow{color:#9cc7c4}
+.stage.is-night .btn-dark{background:#f1ede4;color:var(--ink)}
+.stage.is-night .phase.day{opacity:0;transform:translateY(-8px)}
+.stage.is-night .phase.night{opacity:1;transform:none}
+@media (max-width:760px){
+  .hero-copy{justify-content:flex-end;gap:16px;padding-bottom:110px}
+  .hero-copy h1{font-size:40px}
+  .hero-copy p.lead{font-size:16px}
+  .lead .more{display:none}
+  .cta .btn{height:46px;padding:0 18px;font-size:14px}
+  .phase{font-size:13px}
+  .phases{left:20px;right:20px;bottom:28px;text-align:left}
+  .phase.night{left:0;right:auto}
+  .dial{justify-content:flex-start}
+}
+
+/* Sections */
+.sec{scroll-margin-top:70px;padding:clamp(80px,12vw,150px) 0}
+.sec h2{font-size:clamp(34px,4.6vw,58px);max-width:720px;margin-top:14px}
+.sec .intro{max-width:560px;margin-top:18px;font-size:17px}
+.reveal{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal:not(.in){opacity:0;transform:translateY(28px)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 28px 32px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .9s var(--ease)}
+@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(22,33,58,.35)}}
+.card .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg);color:var(--sea)}
+.card .ico svg{width:24px;height:24px}
+.card h3{font-size:26px;margin:22px 0 14px}
+.card li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+
+/* Rapport de visite */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:44px}}
+.report{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 40px 80px -50px rgba(22,33,58,.45);max-width:460px;justify-self:center;width:100%}
+.report header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.report header b{font:500 20px var(--serif)}
+.report header small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.report .live{font-size:12px;font-weight:600;color:var(--ok);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.report .live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.checks li{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+.checks .tick{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:background-color .4s,border-color .4s}
+.checks .tick svg{width:12px;height:12px;stroke:#fff;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .45s var(--ease) .15s}
+.checks li.done .tick{background:var(--ok);border-color:var(--ok)}
+.checks li.done .tick svg{stroke-dashoffset:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.shots span{aspect-ratio:1;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:500;color:#fff;opacity:0;transform:scale(.9);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.shots span:nth-child(1){background:linear-gradient(160deg,#c9b79a,#8a7558)}
+.shots span:nth-child(2){background:linear-gradient(160deg,#a9bfa0,#5f7a5c)}
+.shots span:nth-child(3){background:linear-gradient(160deg,#9db3c0,#4f6676)}
+.report.in .shots span{opacity:1;transform:none}
+.report.in .shots span:nth-child(2){transition-delay:.12s}.report.in .shots span:nth-child(3){transition-delay:.24s}
+.verdict{margin-top:16px;padding:12px 16px;border-radius:14px;background:#e7f0ea;color:var(--ok);font-weight:500;font-size:14px;display:flex;justify-content:space-between}
+
+/* Méthode */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;position:relative}
+.steps:before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:var(--ink);opacity:.18;transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease)}
+.steps.in:before{transform:none}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);display:grid;place-items:center;font:500 15px var(--serif);position:relative}
+.step h3{font-size:24px;margin:22px 0 8px}
+.step p{color:var(--muted);font-size:15px;max-width:300px}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:34px}.steps:before{display:none}}
+
+/* Zone */
+#zone{background:var(--ink);color:var(--paper)}
+#zone .eyebrow{color:#9cc7c4}
+#zone h2 em{color:#9cc7c4}
+#zone .intro{color:rgba(251,250,246,.7)}
+.marquee{overflow:hidden;margin-top:60px;border-block:1px solid rgba(251,250,246,.14);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee div{display:flex;width:max-content;animation:slide 40s linear infinite}
+.marquee span{font:400 clamp(28px,4vw,48px) var(--serif);padding:22px 28px;white-space:nowrap}
+.marquee span:after{content:"·";margin-left:56px;opacity:.35}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:40px}}
+.coords{margin-top:32px;display:grid;gap:14px;font-size:16px}
+.coords a{display:flex;gap:12px;align-items:center}
+.coords svg{width:20px;height:20px;color:var(--sea);flex:none}
+form{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+input,select,textarea{font:400 16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(47,93,98,.15)}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+form .btn{justify-self:start;margin-top:6px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="#hero" aria-label="Clé Fleurie, accueil">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 14 16 5l11 9v13H5z"/><circle cx="16" cy="17" r="3"/><path d="M16 20v4"/></svg>
+    Clé Fleurie
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gardiennage">Gardiennage</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#zone">Secteur</a></li>
+  </ul>
+  <a class="btn btn-dark" href="#contact">Devis</a>
+</nav>
+
+<main>
+<section id="hero">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Deauville · Trouville · Côte Fleurie</p>
+      <h1>Votre maison,<br><em>entre de bonnes mains.</em></h1>
+      <p class="lead muted">Conciergerie pour vos locations et gardiennage de vos résidences secondaires.<span class="more"> On s'occupe de tout, que vous soyez là ou non.</span></p>
+      <div class="cta">
+        <a class="btn btn-dark" href="#contact">Demander un devis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-ghost" href="#services">Nos services</a>
+      </div>
+    </div>
+    <div class="phases" aria-hidden="true">
+      <p class="phase day">Le jour : accueil des voyageurs, ménage, linge.</p>
+      <p class="phase night">La nuit : on veille sur votre maison.</p>
+      <div class="dial">Jour <i><b></b></i> Nuit</div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nos services</p>
+    <h2 class="reveal">Deux métiers, <em>un seul interlocuteur.</em></h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div>
+        <h3>Conciergerie</h3>
+        <ul><li>Accueil des voyageurs et remise des clés</li><li>Ménage, linge de maison, blanchisserie</li><li>Gestion des annonces et des réservations</li><li>Petites interventions entre deux séjours</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Gardiennage</h3>
+        <ul><li>Visites régulières, hebdo ou à la carte</li><li>Rapport photo après chaque passage</li><li>Aération, chauffage, eau, courrier</li><li>Passage après tempête ou alerte</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg></div>
+        <h3>Entretien</h3>
+        <ul><li>Jardin et extérieurs</li><li>Coordination des artisans</li><li>Ouverture et fermeture de saison</li><li>Courses avant votre arrivée</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gardiennage" class="sec" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow reveal">Gardiennage</p>
+      <h2 class="reveal">Vous êtes loin, <em>on vous raconte la maison.</em></h2>
+      <p class="intro muted reveal">Après chaque passage, un compte rendu clair avec photos arrive sur votre téléphone. Vous savez exactement ce qui a été vérifié, et quand.</p>
+    </div>
+    <div class="report reveal" id="report">
+      <header>
+        <div><b>Rapport de visite</b><small>Villa à Trouville-sur-Mer · mardi 9 h 40</small></div>
+        <span class="live">Envoyé</span>
+      </header>
+      <ul class="checks">
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Volets et ouvertures vérifiés</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Aération 20 minutes</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Eau, chauffage, compteurs</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Courrier relevé (3 lettres)</li>
+        <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span>Jardin après le coup de vent</li>
+      </ul>
+      <div class="shots"><span>Salon</span><span>Jardin</span><span>Compteur</span></div>
+      <div class="verdict">Tout est en ordre <span>5/5</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Méthode</p>
+    <h2 class="reveal">Simple, <em>en trois temps.</em></h2>
+    <div class="steps reveal">
+      <div class="step"><span class="n">01</span><h3>On se rencontre</h3><p>Visite du bien sur place, on note vos habitudes et vos attentes.</p></div>
+      <div class="step"><span class="n">02</span><h3>On vous propose une formule</h3><p>Sur mesure, selon la fréquence et les services dont vous avez besoin.</p></div>
+      <div class="step"><span class="n">03</span><h3>On prend le relais</h3><p>Remise des clés, puis un compte rendu après chaque passage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zone" class="sec">
+  <div class="wrap">
+    <p class="eyebrow reveal">Secteur</p>
+    <h2 class="reveal">Deauville, Trouville <em>et alentours.</em></h2>
+    <p class="intro reveal">Un peu plus loin dans le Pays d'Auge ? Demandez quand même, on trouve souvent une solution.</p>
+  </div>
+  <div class="marquee" aria-label="Communes desservies">
+    <div id="towns"></div>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Parlons de <em>votre maison.</em></h2>
+      <p class="intro muted reveal">Réponse sous 24 h. Premier rendez-vous sur place, sans engagement.</p>
+      <div class="coords reveal">
+        <a href="tel:+33600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 00 00 00 00</a>
+        <a href="mailto:contact@exemple.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@exemple.fr</a>
+      </div>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <div class="row2">
+        <label>Nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <div class="row2">
+        <label>Besoin<select name="besoin"><option>Conciergerie</option><option>Gardiennage</option><option>Les deux</option></select></label>
+        <label>Commune<input name="commune" placeholder="Deauville"></label>
+      </div>
+      <label>Message<textarea name="message" placeholder="Type de bien, fréquence souhaitée…"></textarea></label>
+      <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Clé Fleurie · Conciergerie & gardiennage</span>
+    <span>Deauville · Trouville-sur-Mer · Côte Fleurie</span>
+  </div>
+</footer>
+
+<!-- Contenu et animations : script classique, tout reste lisible si la 3D ne charge pas -->
+<script>
+(function(){
+  var TOWNS=['Deauville','Trouville-sur-Mer','Tourgéville','Bénerville-sur-Mer','Blonville-sur-Mer','Villers-sur-Mer','Touques','Saint-Arnoult','Honfleur','Pont-l’Évêque','Houlgate','Cabourg'];
+  var t=TOWNS.map(function(n){return '<span>'+n+'</span>'}).join('');
+  document.getElementById('towns').innerHTML=t+t; // doublé pour la boucle sans couture
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Apparitions au défilement
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');io.unobserve(e.target);
+      if(e.target.id==='report')tickReport();
+    })},{threshold:.18,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e,i){
+      var sib=e.parentNode.querySelectorAll(':scope > .reveal');
+      e.style.transitionDelay=(Array.prototype.indexOf.call(sib,e)*80)+'ms';
+      io.observe(e);
+    });
+    document.querySelectorAll('.cards .card').forEach(function(c,i){c.style.transitionDelay=(i*120)+'ms'});
+  }
+  function tickReport(){
+    document.querySelectorAll('.checks li').forEach(function(li,i){setTimeout(function(){li.classList.add('done')},400+i*380)});
+  }
+
+  // Progression du hero (0 = jour, 1 = nuit), lue aussi par la 3D
+  var hero=document.getElementById('hero'),stage=hero.querySelector('.stage');
+  window.heroP=0;
+  function onScroll(){
+    var r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+    var p=Math.min(1,Math.max(0,-r.top/span));
+    window.heroP=p;
+    stage.style.setProperty('--p',p.toFixed(3));
+    stage.classList.toggle('is-night',p>.5);
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  // Maquette : pas de serveur, on ouvre le client mail pré-rempli
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target;
+    if(!f.reportValidity())return;
+    var d=new FormData(f),body='';
+    d.forEach(function(v,k){body+=k+' : '+v+'\n'});
+    location.href='mailto:contact@exemple.fr?subject='+encodeURIComponent('Demande de devis — '+d.get('besoin'))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+
+<!-- Scène 3D : villa normande en diorama, du jour à la nuit -->
+<script type="module">
+import * as THREE from 'three';
+
+const canvas=document.getElementById('scene'),stage=canvas.parentNode;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const world=new THREE.Group();scene.add(world);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
+const add=(g,m,x=0,y=0,z=0,p=world)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+
+// Socle : terre devant, mer derrière
+const R=3.4,A=.7*Math.PI;
+add(new THREE.CylinderGeometry(R,R,.5,80,1,false,-A,2*A),M('#e6dcc8'),0,-.25,0);
+add(new THREE.CylinderGeometry(R-.25,R-.25,.04,80,1,false,-A,2*A),M('#b7c3a4'),0,.02,0);
+const seaMat=M('#8fb3b3',{roughness:.3});
+const sea=add(new THREE.CylinderGeometry(R,R,.34,48,1,false,A,2*Math.PI-2*A),seaMat,0,-.33,0);
+add(new THREE.BoxGeometry(.5,.03,1.9),M('#e6dcc8'),-.3,.05,2);
+
+// Villa : volume principal, colombages, tour à toit pyramidal
+const wall=M('#f7f3ea'),beam=M('#4a4644'),roof=M('#4b5160');
+const glass=new THREE.MeshStandardMaterial({color:'#2a3347',emissive:'#ffb45e',emissiveIntensity:0,roughness:.3});
+const house=new THREE.Group();house.position.set(-.3,0,0);world.add(house);
+add(new THREE.BoxGeometry(2.6,1.5,1.6),wall,0,.75,0,house);
+const tri=new THREE.Shape([new THREE.Vector2(-.8,0),new THREE.Vector2(.8,0),new THREE.Vector2(0,1.05)]);
+const gable=new THREE.ExtrudeGeometry(tri,{depth:2.6,bevelEnabled:false});gable.translate(0,0,-1.3);gable.rotateY(Math.PI/2);
+add(gable,wall,0,1.5,0,house);
+const a=Math.atan2(1.05,.8),slope=Math.hypot(.8,1.05);
+add(new THREE.BoxGeometry(2.85,.08,slope+.22),roof,0,1.5+.525+.03,.4+.03,house).rotation.x=a;
+add(new THREE.BoxGeometry(2.85,.08,slope+.22),roof,0,1.5+.525+.03,-.4-.03,house).rotation.x=-a;
+add(new THREE.BoxGeometry(.22,.7,.22),M('#9a7b62'),-.8,2.4,-.25,house);
+const Z=.81;
+add(new THREE.BoxGeometry(2.6,.06,.04),beam,0,.8,Z,house);
+add(new THREE.BoxGeometry(2.6,.06,.04),beam,0,1.47,Z,house);
+for(const x of[-1.27,-.6,0,.6,1.27])add(new THREE.BoxGeometry(.06,.67,.04),beam,x,1.135,Z,house);
+for(const s of[-1,1])add(new THREE.BoxGeometry(.05,.8,.04),beam,s*.93,1.135,Z,house).rotation.z=s*.75;
+const win=(w,h,x,y,z,ry=0)=>{add(new THREE.PlaneGeometry(w,h),glass,x,y,z,house).rotation.y=ry};
+for(const x of[-.85,.85])win(.4,.5,x,.42,Z);
+for(const x of[-.3,.3])win(.3,.4,x,1.13,Z);
+add(new THREE.BoxGeometry(.42,.72,.03),M('#5d6a7a'),0,.36,Z,house);
+win(.4,.45,1.31,1.1,-.3,Math.PI/2);
+add(new THREE.BoxGeometry(.9,2.1,.9),wall,1.55,1.05,.3,house);
+add(new THREE.ConeGeometry(.75,1,4),roof,1.55,2.6,.3,house).rotation.y=Math.PI/4;
+win(.28,.4,1.55,1.6,.76);win(.28,.4,1.55,.6,.76);win(.28,.4,2.01,1.6,.3,Math.PI/2);
+
+// Arbres
+const trunk=M('#8b6f55'),leaf=M('#8ea58a',{flatShading:true});
+for(const[x,z,s]of[[-2.3,-.6,1],[-2,1.5,.75],[2.4,1,.85],[1.4,-1.5,.7]]){
+  add(new THREE.CylinderGeometry(.05,.07,.6*s,6),trunk,x,.3*s,z);
+  add(new THREE.IcosahedronGeometry(.45*s,0),leaf,x,.75*s,z);
+}
+
+// Ciel : nuages le jour, lune la nuit
+const cloudMat=M('#ffffff',{transparent:true});
+const clouds=new THREE.Group();scene.add(clouds);
+for(const[x,y,z]of[[-3.4,3.5,-2.5],[3.2,3.1,-3.5]]){
+  const c=new THREE.Group();c.position.set(x,y,z);clouds.add(c);
+  for(const[dx,r]of[[-.4,.35],[0,.5],[.45,.32]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),cloudMat);m.position.x=dx;c.add(m);}
+}
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.28,24,16),new THREE.MeshBasicMaterial({color:'#f6f0dc',transparent:true,opacity:0}));
+moon.position.set(-2.6,4.6,-4);scene.add(moon);
+
+// Lumières
+const hemi=new THREE.HemisphereLight('#ffffff','#d8cbb0',1.5);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff2dc',2.6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:30});
+sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun);
+const lamp=new THREE.PointLight('#ffb45e',0,6,2);lamp.position.set(-.3,1,1.5);scene.add(lamp);
+
+const C=c=>new THREE.Color(c),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const DAY={bg:C('#f4f1ea'),hemi:C('#ffffff'),ground:C('#d8cbb0'),sun:C('#fff2dc'),sea:C('#8fb3b3'),pos:V(5,8,4)};
+const NIGHT={bg:C('#121b2e'),hemi:C('#5f72a0'),ground:C('#1d2638'),sun:C('#9fb4ff'),sea:C('#2b4560'),pos:V(-4,6,-2)};
+const tmp=new THREE.Color();
+
+let w=0,h=0,mx=0,my=0,p=0;
+function resize(){
+  w=stage.clientWidth;h=stage.clientHeight;
+  renderer.setSize(w,h,false);cam.aspect=w/h;
+  // Ordinateur : maison à droite du texte. Mobile : maison en haut, texte en bas.
+  if(w/h>1)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.25,w,h);
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+  if(stage.getBoundingClientRect().bottom<=0)return; // hero sorti de l'écran : on ne calcule rien
+  const t=still?0:clock.getElapsedTime();
+  p+=(window.heroP-p)*.08;
+  const n=ss(.2,.8,p);
+
+  renderer.setClearColor(tmp.copy(DAY.bg).lerp(NIGHT.bg,n));
+  hemi.color.copy(DAY.hemi).lerp(NIGHT.hemi,n);hemi.groundColor.copy(DAY.ground).lerp(NIGHT.ground,n);
+  hemi.intensity=1.5-1.05*n;
+  sun.color.copy(DAY.sun).lerp(NIGHT.sun,n);sun.intensity=2.6-2*n;sun.position.lerpVectors(DAY.pos,NIGHT.pos,n);
+  seaMat.color.copy(DAY.sea).lerp(NIGHT.sea,n);
+  glass.emissiveIntensity=2.2*n;lamp.intensity=5*n;
+  moon.material.opacity=n;cloudMat.opacity=1-n;clouds.visible=n<.99;
+  clouds.position.x=Math.sin(t*.12)*.6;
+  sea.position.y=-.33+Math.sin(t*1.2)*.015;
+
+  const r=cam.aspect<1?13+(1-cam.aspect)*13:12;
+  const ang=-.6+p*1.1+Math.sin(t*.2)*.04+mx*.12;
+  cam.position.set(Math.sin(ang)*r,3.8+p*1.4-my*.6,Math.cos(ang)*r);
+  cam.lookAt(0,.9,0);
+  renderer.render(scene,cam);
+});
+</script>
+</body>
+</html>
