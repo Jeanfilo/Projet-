@@ -292,6 +292,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <label>Commune<input name="commune" placeholder="Deauville"></label>
       </div>
       <label>Message<textarea name="message" placeholder="Type de bien, fréquence souhaitée…"></textarea></label>
+      <p id="sent" class="muted" role="status" hidden>Merci ! Votre messagerie va s'ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à contact@exemple.fr.</p>
       <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
     </form>
   </div>
@@ -352,6 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(!f.reportValidity())return;
     var d=new FormData(f),body='';
     d.forEach(function(v,k){body+=k+' : '+v+'\n'});
+    document.getElementById('sent').hidden=false;
     location.href='mailto:contact@exemple.fr?subject='+encodeURIComponent('Demande de devis — '+d.get('besoin'))+'&body='+encodeURIComponent(body);
   });
 })();
