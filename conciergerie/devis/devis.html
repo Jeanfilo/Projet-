@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devis 2026-001 — Site vitrine conciergerie</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 9.3pt/1.45 'Inter',system-ui,sans-serif;color:#16213a;background:#fff}
+.page{width:210mm;padding:10mm 15mm 8mm}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.muted{color:#5d6577}
+/* Champs à remplir avant envoi */
+.fill{background:#fff3c4;padding:0 3px;border-radius:2px}
+header{display:flex;justify-content:space-between;gap:20px;padding-bottom:4mm;border-bottom:1px solid #e2ddd2}
+header h1{font-size:22pt;line-height:1}
+.meta{text-align:right;font-size:9.5pt}
+.meta b{font-weight:600}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin:5mm 0;line-height:1.35}
+.parties h3{font-size:8pt;font-weight:600;color:#2f5d62;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2mm}
+.objet{background:#f4f1ea;border-radius:6px;padding:3mm 4mm;margin-bottom:4mm}
+h2{font-size:13pt;margin:0 0 2mm}
+.done{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm;margin-bottom:4mm;font-size:8.8pt;line-height:1.35}
+.done li{list-style:none;padding-left:4mm;position:relative}
+.done li:before{content:"";position:absolute;left:0;top:.6em;width:1.6mm;height:1.6mm;border-radius:50%;background:#2f5d62}
+table{width:100%;border-collapse:collapse;font-size:9.3pt}
+th{text-align:left;font-size:8pt;font-weight:600;color:#5d6577;text-transform:uppercase;letter-spacing:.06em;border-bottom:1.5px solid #16213a;padding:2mm 0}
+td{padding:1.4mm 0;border-bottom:1px solid #e2ddd2;vertical-align:top}
+td:first-child{width:7mm;color:#5d6577}
+td.p,th.p{text-align:right;white-space:nowrap;width:22mm}
+td b{font-weight:600}
+td small{display:block;color:#5d6577;font-size:8.4pt;margin-top:.2mm;line-height:1.35}
+.total{display:flex;justify-content:flex-end;margin-top:2mm}
+.total div{width:75mm}
+.total p{display:flex;justify-content:space-between;padding:.6mm 0}
+.total .big{border-top:1.5px solid #16213a;margin-top:1mm;padding-top:2.5mm;font:500 15pt 'Fraunces',serif}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:1mm;font-size:8.6pt}
+.cols h3{font-size:10pt;font-weight:600;margin-bottom:1.5mm}
+.cols li{list-style:none;padding:.2mm 0}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:4mm}
+.sign div{border:1px solid #e2ddd2;border-radius:6px;padding:3mm;height:17mm;font-size:8.6pt}
+footer{margin-top:3mm;font-size:8pt;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Devis</h1>
+      <p class="muted" style="margin-top:1mm">Création de site internet</p>
+    </div>
+    <div class="meta">
+      <p>N° <b>2026-001</b></p>
+      <p>Date : <b>3 décembre 2026</b></p>
+      <p>Valable jusqu'au : <b>2 janvier 2027</b></p>
+    </div>
+  </header>
+
+  <div class="parties">
+    <div>
+      <h3>Prestataire</h3>
+      <p><b class="fill">Prénom Nom</b></p>
+      <p class="fill">Adresse</p>
+      <p class="fill">Code postal, ville</p>
+      <p>SIRET : <span class="fill">000 000 000 00000</span></p>
+      <p class="fill">Téléphone · email</p>
+    </div>
+    <div>
+      <h3>Client</h3>
+      <p><b class="fill">Clé Fleurie (nom provisoire)</b></p>
+      <p>Conciergerie, Deauville / Trouville-sur-Mer</p>
+      <p class="fill">Nom du gérant</p>
+      <p class="fill">Adresse · email</p>
+    </div>
+  </div>
+
+  <div class="objet">
+    <b>Objet :</b> création d'un site vitrine une page pour une conciergerie de locations saisonnières à Deauville, Trouville-sur-Mer et alentours.
+  </div>
+
+  <h2>Ce que contient le site</h2>
+  <ul class="done">
+    <li><b>Accueil animé en 3D :</b> villa normande qui passe du jour au soir au défilement.</li>
+    <li><b>Services :</b> 3 cartes (Accueil, Ménage &amp; linge, Entretien).</li>
+    <li><b>Suivi :</b> état des lieux de sortie animé, avec photos.</li>
+    <li><b>Méthode :</b> les 3 étapes pour travailler ensemble.</li>
+    <li><b>Secteur :</b> défilé des communes desservies.</li>
+    <li><b>Contact :</b> formulaire de devis, téléphone, email.</li>
+  </ul>
+
+  <table>
+    <thead><tr><th></th><th>Prestation</th><th class="p">Prix</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Squelette et template du site</b><small>Structure une page, menu fixe, charte sobre (polices, couleurs), mise en page des 6 sections.</small></td><td class="p">90 €</td></tr>
+      <tr><td>2</td><td><b>Adaptation mobile et tablette</b><small>Ordinateur, tablette et téléphone, testé sur iPhone. Lisible même sans animations.</small></td><td class="p">110 €</td></tr>
+      <tr><td>3</td><td><b>Animation 3D et motion design</b><small>Villa 3D jour / soir au défilement, apparitions au scroll, état des lieux animé, bandeau des communes.</small></td><td class="p">140 €</td></tr>
+      <tr><td>4</td><td><b>Rédaction des textes</b><small>Accroche, services, suivi, méthode, secteur et contact.</small></td><td class="p">50 €</td></tr>
+      <tr><td>5</td><td><b>Formulaire de contact</b><small>Demande de devis (nom, email, téléphone, type de bien, commune, message).</small></td><td class="p">30 €</td></tr>
+      <tr><td>6</td><td><b>Finalisation et mise en ligne</b><small>Nom, logo, coordonnées et photos fournis, 1 série de retouches, référencement de base, mise en ligne.</small></td><td class="p">70 €</td></tr>
+    </tbody>
+  </table>
+
+  <div class="total"><div>
+    <p><span>Total HT</span><span>490,00 €</span></p>
+    <p class="muted"><span>TVA</span><span>non applicable</span></p>
+    <p class="big"><span>Total à payer</span><span>490,00 €</span></p>
+  </div></div>
+
+  <div class="cols">
+    <div>
+      <h3>Non compris</h3>
+      <ul class="muted">
+        <li>Nom de domaine et hébergement (à la charge du client)</li>
+        <li>Création du logo, photos professionnelles</li>
+        <li>Réservation ou paiement en ligne</li>
+        <li>Maintenance et modifications après livraison (sur devis)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Conditions</h3>
+      <ul class="muted">
+        <li>Acompte de 30 % à la signature : 147 €</li>
+        <li>Solde à la livraison : 343 €</li>
+        <li>Livraison sous 10 jours ouvrés après réception des contenus</li>
+        <li>Paiement par virement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sign">
+    <div class="muted">Le prestataire</div>
+    <div class="muted">Le client<br>Date, signature et mention « Bon pour accord »</div>
+  </div>
+
+  <footer class="muted">TVA non applicable, art. 293 B du CGI. Pénalités de retard : 3 fois le taux d'intérêt légal ; indemnité forfaitaire pour frais de recouvrement : 40 €.</footer>
+</div>
+</body>
+</html>
