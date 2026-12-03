@@ -117,7 +117,7 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 
 /* Logements */
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px}
-.gallery figure{position:relative;overflow:hidden;border-radius:22px;background:var(--line);grid-column:span 3;aspect-ratio:3/2}
+.gallery figure{position:relative;overflow:hidden;border-radius:22px;background:var(--line);grid-column:span 2;aspect-ratio:4/3}
 .gallery figure.wide{grid-column:span 6;aspect-ratio:3/1}
 .gallery img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform 1.2s var(--ease)}
 @media (hover:hover){.gallery figure:hover img{transform:scale(1.04)}}
@@ -245,9 +245,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="gallery">
       <figure class="reveal"><img src="{{chambre-verte}}" alt="Chambre double sous les toits, tête de lit à carreaux verts" loading="lazy" width="640" height="468"><figcaption>Chambre double</figcaption></figure>
       <figure class="reveal"><img src="{{chambre-rose}}" alt="Grande chambre lumineuse avec deux lits simples à carreaux roses" loading="lazy" width="636" height="468"><figcaption>Chambre twin</figcaption></figure>
-      <figure class="reveal wide"><img src="{{cuisine}}" alt="Cuisine équipée, mur de briques blanches, façades bois" loading="lazy" width="1290" height="423"><figcaption>Cuisine équipée</figcaption></figure>
-      <figure class="reveal"><img src="{{chambre-beige}}" alt="Chambre double mansardée, parquet clair" loading="lazy" width="640" height="416"><figcaption>Chambre mansardée</figcaption></figure>
       <figure class="reveal"><img src="{{chambre-bleue}}" alt="Chambre avec grand lit et mur bleu marine" loading="lazy" width="636" height="416"><figcaption>Suite parentale</figcaption></figure>
+      <figure class="reveal wide"><img src="{{cuisine}}" alt="Cuisine équipée, mur de briques blanches, façades bois" loading="lazy" width="1290" height="423"><figcaption>Cuisine équipée</figcaption></figure>
     </div>
   </div>
 </section>
