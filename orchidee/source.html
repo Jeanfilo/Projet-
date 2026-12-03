@@ -42,7 +42,7 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 @media (max-width:760px){.nav ul{display:none}}
 
 /* Hero : scène 3D collante, le défilement fait passer du jour à la nuit */
-#hero{position:relative;height:260vh}
+#hero{position:relative;height:170vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);transition:background-color .8s,color .8s}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;pointer-events:none}
@@ -65,15 +65,17 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 .stage.is-night .phase.night{opacity:1;transform:none}
 @media (max-width:760px){
   .hero-copy{justify-content:flex-end;gap:16px;padding-bottom:110px}
-  .hero-copy h1{font-size:40px}
+  .hero-copy h1{font-size:min(40px,10vw)}
   .hero-copy p.lead{font-size:16px}
   .lead .more{display:none}
-  .cta .btn{height:46px;padding:0 18px;font-size:14px}
+  .cta .btn{height:46px;padding:0 16px;font-size:14px}
   .phase{font-size:13px}
   .phases{left:20px;right:20px;bottom:28px;text-align:left}
   .phase.night{left:0;right:auto}
   .dial{justify-content:flex-start}
 }
+/* petits écrans (iPhone SE, Safari avec barres) : texte plus compact pour laisser voir la maison */
+@media (max-width:760px) and (max-height:700px){.hero-copy{gap:12px;padding-bottom:64px}.phase{display:none}.dial{margin-top:0}}
 
 /* Sections */
 .sec{scroll-margin-top:70px;padding:clamp(80px,12vw,150px) 0}
@@ -466,15 +468,23 @@ const DAY={bg:C('#f4f1ea'),hemi:C('#ffffff'),ground:C('#d8cbb0'),sun:C('#fff2dc'
 const NIGHT={bg:C('#121b2e'),hemi:C('#5f72a0'),ground:C('#1d2638'),sun:C('#9fb4ff'),sea:C('#2b4560'),pos:V(-4,6,-2)};
 const tmp=new THREE.Color();
 
-let w=0,h=0,mx=0,my=0,p=0;
+let w=0,h=0,mx=0,my=0,p=0,rM=20;
 function resize(){
   w=stage.clientWidth;h=stage.clientHeight;
   renderer.setSize(w,h,false);cam.aspect=w/h;
   // Ordinateur : maison à droite du texte. Mobile : maison en haut, texte en bas.
-  if(w/h>1)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.25,w,h);
+  if(w/h>1)cam.setViewOffset(w,h,-w*.2,0,w,h);else{
+    // mobile : la maison tient dans la bande libre entre la barre du haut et le texte
+    const st=stage.getBoundingClientRect().top;
+    const top=document.querySelector('.nav').getBoundingClientRect().bottom-st+8;
+    const bot=stage.querySelector('.hero-copy .eyebrow').getBoundingClientRect().top-st-12;
+    const band=Math.max(bot-top,h*.22);
+    rM=Math.max(9*h/(band*.95),14.2*h/(.9*w)); // constantes mesurées : taille de la maison ≈ k·h/r
+    cam.setViewOffset(w,h,0,h/2-(top+top+band)/2,w,h);
+  }
   cam.updateProjectionMatrix();
 }
-addEventListener('resize',resize);resize();
+addEventListener('resize',resize);resize();document.fonts&&document.fonts.ready.then(resize);
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
@@ -483,7 +493,7 @@ renderer.setAnimationLoop(()=>{
   if(stage.getBoundingClientRect().bottom<=0)return; // hero sorti de l'écran : on ne calcule rien
   const t=still?0:clock.getElapsedTime();
   p+=(window.heroP-p)*.08;
-  const n=ss(.2,.8,p);
+  const n=ss(.15,.85,p);
 
   renderer.setClearColor(tmp.copy(DAY.bg).lerp(NIGHT.bg,n));
   hemi.color.copy(DAY.hemi).lerp(NIGHT.hemi,n);hemi.groundColor.copy(DAY.ground).lerp(NIGHT.ground,n);
@@ -495,7 +505,7 @@ renderer.setAnimationLoop(()=>{
   clouds.position.x=Math.sin(t*.12)*.6;
   sea.position.y=-.33+Math.sin(t*1.2)*.015;
 
-  const r=cam.aspect<1?13+(1-cam.aspect)*13:12;
+  const r=cam.aspect<1?rM:12;
   const ang=-.6+p*1.1+Math.sin(t*.2)*.04+mx*.12;
   cam.position.set(Math.sin(ang)*r,3.8+p*1.4-my*.6,Math.cos(ang)*r);
   cam.lookAt(0,.9,0);
