@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Devis — Création de site internet</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 10.5pt/1.5 'Helvetica Neue',Arial,sans-serif;color:#16213a;background:#fff}
+.page{zoom:.8;width:calc(210mm / .8);padding:16mm 20mm 10mm} /* tient sur une page A4 */
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #16213a;padding-bottom:7mm}
+h1{font:600 26pt/1 Georgia,serif;letter-spacing:-.5px}
+.meta{text-align:right;font-size:10pt;color:#5d6577}
+.meta b{color:#16213a}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin:7mm 0}
+.parties>div{border:1px solid #e2ddd2;border-radius:8px;padding:5mm 6mm}
+.parties h2{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#2f5d62;margin-bottom:3mm}
+.line{border-bottom:1px dotted #b9b4a8;height:6.5mm}
+.objet{margin-bottom:6mm}
+.objet b{font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#5d6577;text-align:left;padding:3mm 3mm;border-bottom:1.5px solid #16213a}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td{padding:2.4mm 3mm;border-bottom:1px solid #ece8de;vertical-align:top}
+td small{display:block;color:#5d6577;font-size:9pt;margin-top:1mm}
+.totaux{margin-left:auto;width:78mm;margin-top:5mm}
+.totaux div{display:flex;justify-content:space-between;padding:2mm 3mm}
+.totaux .grand{background:#16213a;color:#fff;border-radius:6px;font-size:13pt;font-weight:600;padding:3.5mm 4mm;margin-top:1mm}
+.tva{text-align:right;font-size:9pt;color:#5d6577;margin-top:2mm}
+.conditions{margin-top:7mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm;font-size:9.5pt}
+.conditions h3{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#2f5d62;margin-bottom:2mm}
+.conditions li{list-style:none;padding:.8mm 0;color:#3b4356}
+.sign{border:1px solid #e2ddd2;border-radius:8px;padding:5mm 6mm;min-height:26mm}
+.sign p{font-size:9pt;color:#5d6577}
+footer{margin-top:8mm;font-size:8pt;color:#8a90a0;text-align:center;border-top:1px solid #ece8de;padding-top:3mm}
+</style></head>
+<body><div class="page">
+<header>
+  <div><h1>Devis</h1><p style="margin-top:3mm;color:#5d6577">Création de site internet vitrine</p></div>
+  <div class="meta"><p>N° <b>2026-001</b></p><p>Date : <b>3 décembre 2026</b></p><p>Valable jusqu’au : <b>2 janvier 2027</b></p></div>
+</header>
+
+<section class="parties">
+  <div><h2>Prestataire</h2><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  <div><h2>Client</h2><div class="line"></div><div class="line"></div><div class="line"></div></div>
+</section>
+
+<p class="objet"><b>Objet :</b> conception, réalisation et mise en ligne d’un site internet vitrine d’une page, adapté ordinateur, tablette et mobile.</p>
+
+<table>
+  <thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Montant</th></tr></thead>
+  <tbody>
+    <tr><td>Conception et design sur mesure<small>Maquette, charte visuelle, logo intégré, mise en page responsive (ordinateur, tablette, mobile)</small></td><td>1</td><td>180,00 €</td><td>180,00 €</td></tr>
+    <tr><td>Animation 3D d’accueil<small>Scène 3D animée au défilement, adaptée aux écrans mobiles</small></td><td>1</td><td>70,00 €</td><td>70,00 €</td></tr>
+    <tr><td>Photos et galerie<small>Recadrage, retouche lumière et netteté, intégration en galerie</small></td><td>1</td><td>50,00 €</td><td>50,00 €</td></tr>
+    <tr><td>Rédaction et intégration des contenus<small>Services, méthode, secteur, avis clients</small></td><td>1</td><td>40,00 €</td><td>40,00 €</td></tr>
+    <tr><td>Formulaire de demande de devis<small>Envoi direct par email, protection anti-spam, solution de secours</small></td><td>1</td><td>50,00 €</td><td>50,00 €</td></tr>
+    <tr><td>Pages légales<small>Mentions légales et politique de confidentialité (RGPD)</small></td><td>1</td><td>30,00 €</td><td>30,00 €</td></tr>
+    <tr><td>Mise en ligne et tests<small>Publication du site, tests sur ordinateur et smartphones</small></td><td>1</td><td>70,00 €</td><td>70,00 €</td></tr>
+  </tbody>
+</table>
+
+<div class="totaux">
+  <div><span>Total HT</span><span>490,00 €</span></div>
+  <div class="grand"><span>Total à payer</span><span>490,00 €</span></div>
+</div>
+<p class="tva">TVA non applicable, art. 293 B du CGI</p>
+
+<section class="conditions">
+  <div>
+    <h3>Conditions</h3>
+    <ul>
+      <li>Paiement : 100 % à la commande, à la signature du devis.</li>
+      <li>Moyens de paiement : virement bancaire ou espèces.</li>
+      <li>Délai de réalisation : 2 semaines après réception du paiement et des contenus.</li>
+      <li>Nom de domaine et hébergement payant éventuel : à la charge du client.</li>
+      <li>Une série de modifications incluse après livraison.</li>
+    </ul>
+  </div>
+  <div class="sign">
+    <h3 style="font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#2f5d62;margin-bottom:2mm">Bon pour accord</h3>
+    <p>Date, signature du client précédée de la mention « Bon pour accord »</p>
+  </div>
+</section>
+
+<footer>Devis gratuit · En cas de retard de paiement, pénalités au taux légal en vigueur et indemnité forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce).</footer>
+</div></body></html>
