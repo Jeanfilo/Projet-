@@ -174,6 +174,21 @@ form .btn{justify-self:start;margin-top:6px}
 
 footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
+.form-note{font-size:12.5px;color:var(--muted);line-height:1.5}
+.form-note a{text-decoration:underline}
+
+/* Pages légales */
+.legal{border:0;padding:0;margin:auto;width:min(760px,100vw - 24px);max-height:calc(100vh - 24px);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -30px rgba(18,27,46,.5)}
+.legal::backdrop{background:rgba(18,27,46,.55)}
+.legal article{padding:34px clamp(22px,5vw,44px) 40px}
+.legal h2{font-size:clamp(28px,5vw,38px);margin:6px 0 8px;padding-right:40px}
+.legal h3{font:600 15px var(--sans);margin:26px 0 6px}
+.legal p,.legal li{font-size:15px;color:var(--muted)}
+.legal ul{list-style:disc;padding-left:20px}
+.legal a{text-decoration:underline}
+.legal .close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.todo{background:#ffe7a3;color:var(--ink);padding:0 4px;border-radius:4px}
 
 :focus-visible{outline:2px solid var(--sea);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
@@ -348,6 +363,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <label>Message<textarea name="message" placeholder="Nombre de chambres, déjà en location ou non…"></textarea></label>
       <p id="sent" class="muted" role="status" hidden>Merci ! Votre messagerie va s'ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à theoleolivier@gmail.com.</p>
       <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="form-note">Vos informations servent uniquement à répondre à votre demande. <a href="#confidentialite" data-legal>Politique de confidentialité</a>.</p>
     </form>
   </div>
 </section>
@@ -356,9 +372,58 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> L’Orchidée Conciergerie · 06 27 31 09 23</span>
-    <span>Ménage · Entretien · Maison &amp; sécurité · Deauville &amp; alentours</span>
+    <span class="legal-links"><a href="#mentions" data-legal>Mentions légales</a> · <a href="#confidentialite" data-legal>Confidentialité</a></span>
   </div>
 </footer>
+
+<dialog class="legal" id="mentions" aria-labelledby="t-mentions">
+  <button class="close" type="button" aria-label="Fermer">×</button>
+  <article>
+    <p class="eyebrow">Informations</p>
+    <h2 id="t-mentions">Mentions légales</h2>
+    <h3>Éditeur du site</h3>
+    <p>L’Orchidée Conciergerie<br><mark class="todo">[Prénom Nom]</mark>, <mark class="todo">[statut : entrepreneur individuel / micro-entreprise / société…]</mark><br>
+    SIRET : 992 357 046 00034<br>
+    Adresse : <mark class="todo">[adresse professionnelle]</mark><br>
+    Téléphone : <a href="tel:+33627310923">06 27 31 09 23</a><br>
+    Email : <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a><br>
+    TVA : <mark class="todo">[« TVA non applicable, art. 293 B du CGI » ou n° de TVA intracommunautaire]</mark></p>
+    <h3>Directeur de la publication</h3>
+    <p><mark class="todo">[Prénom Nom]</mark></p>
+    <h3>Hébergement</h3>
+    <p><mark class="todo">[nom de l’hébergeur, adresse, téléphone]</mark></p>
+    <h3>Propriété intellectuelle</h3>
+    <p>Les textes, photos, logo et éléments graphiques de ce site appartiennent à L’Orchidée Conciergerie ou sont utilisés avec l’accord de leurs propriétaires. Toute reproduction sans autorisation écrite est interdite.</p>
+    <h3>Médiation de la consommation</h3>
+    <p>Conformément aux articles L.612-1 et suivants du Code de la consommation, en cas de litige non résolu directement avec nous, le client consommateur peut recourir gratuitement au médiateur suivant : <mark class="todo">[nom, site internet et adresse du médiateur]</mark>.</p>
+    <h3>Responsabilité</h3>
+    <p>Les informations du site sont fournies à titre indicatif et peuvent évoluer. Les prestations et tarifs sont précisés dans chaque devis.</p>
+  </article>
+</dialog>
+
+<dialog class="legal" id="confidentialite" aria-labelledby="t-confid">
+  <button class="close" type="button" aria-label="Fermer">×</button>
+  <article>
+    <p class="eyebrow">Vos données</p>
+    <h2 id="t-confid">Politique de confidentialité</h2>
+    <p>Dernière mise à jour : décembre 2026.</p>
+    <h3>Responsable du traitement</h3>
+    <p>L’Orchidée Conciergerie, <mark class="todo">[Prénom Nom]</mark>, SIRET 992 357 046 00034. Contact : <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a>.</p>
+    <h3>Données collectées</h3>
+    <p>Uniquement celles que vous nous transmettez via le formulaire de devis, par email ou par téléphone : nom, téléphone, email, type de bien, commune et contenu de votre message.</p>
+    <p>Le formulaire ne stocke rien sur le site : il ouvre votre messagerie avec un email pré-rempli, que vous choisissez d’envoyer ou non.</p>
+    <h3>Pourquoi nous les utilisons</h3>
+    <ul><li>Répondre à votre demande et établir un devis (mesures précontractuelles, art. 6.1.b du RGPD).</li><li>Assurer le suivi de la relation avec nos clients (exécution du contrat ou intérêt légitime).</li></ul>
+    <h3>Qui y a accès</h3>
+    <p>Seule L’Orchidée Conciergerie. Vos données ne sont ni vendues ni cédées. Notre messagerie est hébergée par Google (Gmail), qui agit comme prestataire technique.</p>
+    <h3>Durée de conservation</h3>
+    <p>3 ans à compter de notre dernier échange si vous n’êtes pas devenu client. Pour les clients, la durée de la relation commerciale, puis les durées légales (10 ans pour les pièces comptables).</p>
+    <h3>Vos droits</h3>
+    <p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur utilisation, en limiter l’usage ou en demander une copie. Écrivez-nous à <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a> : réponse sous un mois maximum. En cas de désaccord, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    <h3>Cookies</h3>
+    <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Il charge des polices de caractères depuis Google Fonts et une bibliothèque d’animation 3D depuis jsDelivr : ces services reçoivent votre adresse IP pour vous envoyer ces fichiers.</p>
+  </article>
+</dialog>
 
 <!-- Contenu et animations : script classique, tout reste lisible si la 3D ne charge pas -->
 <script>
@@ -367,6 +432,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var t=TOWNS.map(function(n){return '<span>'+n+'</span>'}).join('');
   document.getElementById('towns').innerHTML=t+t; // doublé pour la boucle sans couture
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Pages légales : ouvertes en fenêtre par-dessus le site (Échap, × ou clic à côté pour fermer)
+  document.querySelectorAll('[data-legal]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var d=document.querySelector(a.getAttribute('href'));
+      if(!d||!d.showModal)return; // vieux navigateur : simple lien d'ancre
+      e.preventDefault();d.showModal();d.scrollTop=0;
+    });
+  });
+  document.querySelectorAll('dialog.legal').forEach(function(d){
+    d.querySelector('.close').addEventListener('click',function(){d.close()});
+    d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  });
 
 
   // Apparitions au défilement
