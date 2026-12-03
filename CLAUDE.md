@@ -46,13 +46,16 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
 
-## Site Clé Fleurie (`cle-fleurie/`)
+## Site L’Orchidée Conciergerie (`orchidee/`)
 
-Conciergerie de locations saisonnières à Deauville / Trouville. **Uniquement conciergerie** : plus aucune mention de gardiennage.
+Conciergerie de locations saisonnières, Deauville & alentours (ex-maquette « Clé Fleurie », renommée).
+Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage · Entretien · Maison & sécurité ».
+**Uniquement conciergerie** : pas de section ni de mention « gardiennage » / « deux métiers ».
 - `source.html` : le site avec `{{nom-photo}}` à la place des images. Modifier celui-ci.
 - `index.html` : version finale, fichier unique (photos en base64). Régénérer après chaque modif de `source.html`
   (script de build : remplace `{{x}}` par `photos/x.jpg` en pleine résolution, JPEG 84), puis recopier vers
-  `envoi/Cle-Fleurie.html` et refaire le zip.
+  `envoi/LOrchidee-Conciergerie.html` et refaire le zip.
+- `logo.svg` : orchidée au trait (redessinée d'après leur carte), inline dans la nav à gauche du nom.
 - `photos/` : 4 chambres retouchées « poussé » (recadrage, blancs neutres, lumière, relief, couleurs, netteté ; contenu non modifié). Cuisine retirée à la demande (photo floue).
-- Sections : hero 3D jour/nuit, Services (accueil / ménage & linge / annonce), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
-- Reste à faire : autres photos à recevoir (l'utilisateur envoie la suite), vrais téléphone et email (actuellement factices).
+- Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
+- Ne pas publier en artefact (vrai commerce). Reste à faire : autres photos éventuelles.

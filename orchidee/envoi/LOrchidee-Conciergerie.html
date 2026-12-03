@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clé Fleurie — Conciergerie à Deauville et Trouville</title>
-<meta name="description" content="Conciergerie pour locations saisonnières à Deauville, Trouville-sur-Mer et sur la Côte Fleurie : accueil des voyageurs, ménage, linge, gestion de l'annonce.">
+<title>L’Orchidée — Conciergerie à Deauville et alentours</title>
+<meta name="description" content="L’Orchidée, conciergerie à Deauville et alentours : accueil des voyageurs, ménage, entretien, remise en état, maison et sécurité, gestion Airbnb.">
 <meta name="theme-color" content="#f4f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,9 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 .nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;
   background:rgba(251,250,246,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(22,33,58,.08);box-shadow:0 6px 24px -12px rgba(22,33,58,.25)}
 .brand{display:flex;align-items:center;gap:10px;font:500 18px var(--serif)}
-.brand svg{width:28px;height:28px;flex:none}
+.brand svg{width:34px;height:34px;flex:none;color:var(--sea)}
+.brand small{display:block;font:600 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.brand span{line-height:1.05}
 .nav ul{display:flex;gap:26px;font-size:14px;color:var(--muted)}
 .nav ul a{transition:color .2s}.nav ul a:hover{color:var(--ink)}
 .nav .btn{height:40px;padding:0 18px;font-size:14px}
@@ -174,9 +176,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <body>
 
 <nav class="nav" aria-label="Navigation principale">
-  <a class="brand" href="#hero" aria-label="Clé Fleurie, accueil">
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 14 16 5l11 9v13H5z"/><circle cx="16" cy="17" r="3"/><path d="M16 20v4"/></svg>
-    Clé Fleurie
+  <a class="brand" href="#hero" aria-label="L’Orchidée Conciergerie, accueil">
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14C14.6 10.5 14.8 6 16 2.8c1.2 3.2 1.4 7.7 0 11.2"/><path d="M15.4 16.4C13 18.5 11 22 10.6 26.6c3.2-1.6 5-5.4 5.4-9.6"/><path d="M16.6 16.4c2.4 2.1 4.4 5.6 4.8 10.2-3.2-1.6-5-5.4-5.4-9.6"/><path d="M15 15.2C12.5 9 6.5 6.8 3.6 9.4c-2.2 2.2-.6 6.6 4 7.6 2.6.5 5.2-.2 7.4-1.8"/><path d="M17 15.2C19.5 9 25.5 6.8 28.4 9.4c2.2 2.2.6 6.6-4 7.6-2.6.5-5.2-.2-7.4-1.8"/><path d="M16 16.8c-1.8.6-2.8 2.4-2.4 4.4.4 1.8 1.4 2.8 2.4 2.8s2-1 2.4-2.8c.4-2-.6-3.8-2.4-4.4z"/><path d="M13.8 18.6c-1.4-.6-2.6.2-2.4 1.3M18.2 18.6c1.4-.6 2.6.2 2.4 1.3" stroke-width="1"/><circle cx="16" cy="15.4" r="1.1"/><path d="M7 11.4c2.6.4 5 1.6 7 3.2M25 11.4c-2.6.4-5 1.6-7 3.2" stroke-width=".7"/></svg>
+
+    <span>L’Orchidée <small>Conciergerie</small></span>
   </a>
   <ul>
     <li><a href="#services">Services</a></li>
@@ -192,9 +195,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="stage">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap hero-copy">
-      <p class="eyebrow">Deauville · Trouville · Côte Fleurie</p>
+      <p class="eyebrow">L’Orchidée Conciergerie · Deauville &amp; alentours</p>
       <h1>Votre maison,<br><em>entre de bonnes mains.</em></h1>
-      <p class="lead muted">Conciergerie pour vos locations saisonnières.<span class="more"> Voyageurs, ménage, linge, annonce : on s'occupe de tout, vous profitez des revenus.</span></p>
+      <p class="lead muted">Conciergerie pour vos locations saisonnières.<span class="more"> Voyageurs, ménage, entretien, maison &amp; sécurité : on s'occupe de tout, vous profitez des revenus.</span></p>
       <div class="cta">
         <a class="btn btn-dark" href="#contact">Demander un devis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-ghost" href="#services">Nos services</a>
@@ -216,17 +219,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <article class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div>
         <h3>Accueil des voyageurs</h3>
-        <ul><li>Arrivées et départs, remise des clés</li><li>État des lieux d'entrée et de sortie</li><li>Disponibles 7j/7 pendant le séjour</li><li>Petites interventions sur place</li></ul>
+        <ul><li>Arrivées et départs, remise des clés</li><li>État des lieux d'entrée et de sortie</li><li>Disponibles 7j/7 pendant le séjour</li><li>Maison &amp; sécurité : logement vérifié et fermé</li></ul>
       </article>
       <article class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 15h16M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div>
-        <h3>Ménage &amp; linge</h3>
-        <ul><li>Ménage soigné entre chaque séjour</li><li>Draps et serviettes fournis, lavés, repassés</li><li>Réassort des produits d'accueil</li><li>Logement prêt et photographié</li></ul>
+        <h3>Ménage &amp; entretien</h3>
+        <ul><li>Ménage soigné entre chaque séjour</li><li>Draps et serviettes fournis, lavés, repassés</li><li>Remise en état complète du logement</li><li>Logement prêt et photographié</li></ul>
       </article>
       <article class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
-        <h3>Gestion de l'annonce</h3>
-        <ul><li>Création et mise en valeur de l'annonce</li><li>Calendrier et réservations</li><li>Réponses aux voyageurs</li><li>Prix ajustés selon la saison</li></ul>
+        <h3>Gestion Airbnb</h3>
+        <ul><li>Annonce Airbnb soignée et mise en valeur</li><li>Calendrier et réservations</li><li>Réponses aux voyageurs</li><li>Prix ajustés selon la saison</li></ul>
       </article>
     </div>
   </div>
@@ -301,8 +304,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 class="reveal">Parlons de <em>votre maison.</em></h2>
       <p class="intro muted reveal">Réponse sous 24 h. Premier rendez-vous sur place, sans engagement.</p>
       <div class="coords reveal">
-        <a href="tel:+33600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 00 00 00 00</a>
-        <a href="mailto:contact@exemple.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@exemple.fr</a>
+        <a href="tel:+33627310923"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 27 31 09 23</a>
+        <a href="mailto:theoleolivier@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>theoleolivier@gmail.com</a>
       </div>
     </div>
     <form id="form" class="reveal" novalidate>
@@ -316,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <label>Commune<input name="commune" placeholder="Deauville"></label>
       </div>
       <label>Message<textarea name="message" placeholder="Nombre de chambres, déjà en location ou non…"></textarea></label>
-      <p id="sent" class="muted" role="status" hidden>Merci ! Votre messagerie va s'ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à contact@exemple.fr.</p>
+      <p id="sent" class="muted" role="status" hidden>Merci ! Votre messagerie va s'ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à theoleolivier@gmail.com.</p>
       <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
     </form>
   </div>
@@ -325,8 +328,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Clé Fleurie · Conciergerie</span>
-    <span>Deauville · Trouville-sur-Mer · Côte Fleurie</span>
+    <span>© <span id="year"></span> L’Orchidée Conciergerie · 06 27 31 09 23</span>
+    <span>Ménage · Entretien · Maison &amp; sécurité · Deauville &amp; alentours</span>
   </div>
 </footer>
 
@@ -378,7 +381,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var d=new FormData(f),body='';
     d.forEach(function(v,k){body+=k+' : '+v+'\n'});
     document.getElementById('sent').hidden=false;
-    location.href='mailto:contact@exemple.fr?subject='+encodeURIComponent('Demande de devis conciergerie — '+d.get('bien'))+'&body='+encodeURIComponent(body);
+    location.href='mailto:theoleolivier@gmail.com?subject='+encodeURIComponent('Demande de devis conciergerie — '+d.get('bien'))+'&body='+encodeURIComponent(body);
   });
 })();
 </script>
