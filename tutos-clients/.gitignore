@@ -1,0 +1,6 @@
+node_modules/
+out/stills/
+out/seg-*
+out/*.txt
+audio/mix-*.wav
+__pycache__/

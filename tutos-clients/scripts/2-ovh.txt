@@ -1,0 +1,13 @@
+{intro}Re-salut ! {addr}Ton site a besoin d'une adresse : {domain}ton nom de domaine. {example}Par exemple : ta-boutique point F R. {ovh}On va l'acheter ensemble sur OVH Cloud, {fr}l'hébergeur français. {follow}Suis-moi, étape par étape.
+
+{s1}Étape une. {s1_url}Va sur OVH Cloud point com, {s1_menu}dans la rubrique Noms de domaine. {s1_type}Dans la barre de recherche, tape le nom que tu veux, {s1_search}et clique sur Rechercher. {s1_result}Il est disponible ? Parfait ! {s1_ext}Prends le point F R, ou le point com, {s1_cart}et ajoute-le à ton panier.
+
+{s2}Étape deux. {s2_opts}OVH va te proposer plein d'options : {s2_list}hébergement, adresses e-mail, DNS Anycast. {s2_no}Tu n'en as pas besoin : {s2_netlify}ton site est déjà hébergé chez Netlify. {s2_none}Donc, tu ne rajoutes rien. {s2_dur}Pour la durée, prends un an, {s2_renew}avec le renouvellement automatique : {s2_keep}comme ça, tu ne perds jamais ton adresse.
+
+{s3}Étape trois. {s3_account}Pour commander, crée ton compte OVH Cloud : {s3_fields}ton e-mail, un mot de passe, puis tes coordonnées. {s3_warn}Mets bien tes vraies informations : {s3_owner}c'est toi le propriétaire du nom de domaine. {s3_name}Il doit être à ton nom, ou à celui de ton entreprise.
+
+{s4}Étape quatre. {s4_recap}Vérifie le récapitulatif : ton nom de domaine, pour un an. {s4_terms}Accepte les conditions, {s4_pay}choisis ton moyen de paiement, {s4_validate}et valide. {s4_mail}Tu reçois un e-mail de confirmation : {s4_yours}ton nom de domaine est à toi !
+
+{s5}Étape cinq, la plus importante. {s5_why}Pour que je puisse relier ton domaine à ton site, {s5_tech}tu vas me nommer contact technique. {s5_safe}Tu restes propriétaire, {s5_nopwd}et tu n'as pas à me donner ton mot de passe. {s5_manager}Connecte-toi à ton espace client OVH Cloud. {s5_name}Clique sur ton nom, en haut à droite, {s5_contacts}puis sur Gestion des contacts. {s5_row}Sur la ligne de ton nom de domaine, {s5_dots}clique sur les trois petits points, {s5_modify}puis sur Modifier les contacts. {s5_field}Dans la case Contact technique, {s5_paste}colle l'identifiant OVH que je t'ai envoyé. {s5_format}Il ressemble à ça : deux lettres, des chiffres, puis tiret O V H. {s5_dns}Laisse cochée la case pour les DNS, {s5_ok}et valide. {s5_mail}Dernière chose : OVH t'envoie un e-mail pour confirmer le changement. {s5_accept}Ouvre-le, et accepte. {s5_must}Sans ça, rien ne bouge.
+
+{voila}Et voilà ! {send}Envoie-moi juste ton nom de domaine. {me}Moi, je relie tout, {online}et en quelques heures, ton site est en ligne, {lock}avec le petit cadenas sécurisé. {bravo}Bravo, t'as géré !

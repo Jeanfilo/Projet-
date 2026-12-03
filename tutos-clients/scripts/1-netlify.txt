@@ -1,0 +1,13 @@
+{intro}Salut ! {intro2}Ton site internet est presque prêt. {host}Pour être visible sur internet, il a besoin d'un hébergeur : {netlify}c'est Netlify. {together}Aujourd'hui, on crée ton compte ensemble, {steps}étape par étape. {free}C'est gratuit, et ça prend cinq minutes.
+
+{s1}Étape une. {s1_browser}Ouvre ton navigateur, {s1_type}et tape netlify point com. {s1_page}En haut à droite, {s1_tap}clique sur Sign up. {s1_mean}Ça veut dire : s'inscrire. {s1_mobile}Sur téléphone, ce bouton est parfois caché dans le menu, {s1_burger}les trois petits traits.
+
+{s2}Étape deux. {s2_list}Netlify te propose plusieurs façons de t'inscrire. {s2_ignore}Ignore GitHub et les autres, {s2_tap}et choisis Sign up with email. {s2_email}Écris ton adresse e-mail, {s2_daily}celle que tu consultes tous les jours. {s2_pwd}Puis invente un mot de passe tout neuf, {s2_unique}que tu n'utilises nulle part ailleurs. {s2_later}Je t'explique pourquoi juste après. {s2_submit}Et clique sur Sign up.
+
+{s3}Étape trois. {s3_inbox}Va dans ta boîte mail. {s3_mail}Tu as reçu un message de Netlify. {s3_open}Ouvre-le, {s3_tap}et clique sur Verify, {s3_me}pour confirmer que c'est bien toi. {s3_spam}Rien reçu ? Jette un œil dans tes spams.
+
+{s4}Étape quatre. {s4_q}Netlify va te poser quelques questions, pour faire connaissance. {s4_relax}Pas de stress : réponds simplement, ça ne change rien pour ton site. {s4_team}Si on te demande un nom d'équipe, {s4_teamtype}mets le nom de ton entreprise. {s4_deploy}Et s'il te propose de mettre un site en ligne, {s4_stop}ne touche à rien : {s4_mine}ça, c'est mon travail.
+
+{s5}Étape cinq. {s5_ready}Ton compte est prêt ! {s5_send}Envoie-moi, en message privé, {s5_what}ton adresse e-mail et ton mot de passe Netlify. {s5_why}Avec la version gratuite, Netlify ne permet pas d'inviter quelqu'un sur ton compte. {s5_need}C'est pour ça que j'ai besoin de tes accès, {s5_unique}et c'est pour ça qu'on a pris un mot de passe unique. {s5_after}Dès que ton site est en ligne, je te préviens. {s5_forgot}Tu changes alors ton mot de passe avec Forgot password, {s5_login}sur la page de connexion, {s5_yours}et ton compte redevient cent pour cent à toi.
+
+{voila}Et voilà ! {done}Ton compte Netlify est créé. {next}Prochaine étape : ton nom de domaine. {see}On se retrouve dans la vidéo numéro deux !

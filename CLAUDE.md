@@ -45,3 +45,29 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Catégorie Enfant présente dans Collections alors qu'aucun article enfant au shop : à confirmer.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
+
+## Tutos vidéo clients (`tutos-clients/`)
+
+2 vidéos verticales 9:16 (motion design + voix off + bruitages) pour les futurs clients sites internet :
+1. `out/Tuto-1-Compte-Netlify.mp4` : créer son compte Netlify et envoyer ses accès.
+2. `out/Tuto-2-Nom-de-domaine-OVH.mp4` : acheter son domaine chez OVHcloud et me nommer contact technique.
+
+### Points validés par la recherche (décembre 2026)
+- Netlify Free = 1 seul Team Owner, pas d'invitation possible. La vidéo fait donc : mot de passe unique →
+  accès envoyés en privé → le client change son mot de passe (« Forgot password ») une fois le site en ligne.
+- OVH : le client reste propriétaire et me nomme **contact technique** (Gestion des contacts → ••• →
+  Modifier les contacts), puis accepte l'e-mail de confirmation. Pas besoin de son mot de passe.
+
+### Fabrication (tout dans `build/`, lancer depuis `build/`, `export NODE_PATH=/opt/node-tools/node_modules`)
+- Textes voix : `scripts/1-netlify.txt`, `scripts/2-ovh.txt` (repères `{cue}` utilisés par les animations).
+- Voix : Gemini TTS via Treg, voix « Achird » (`audio/voix-*-netlify|ovh.wav` = brut payant, ne pas perdre).
+- `python3 align.py ../scripts/1-netlify.txt ../audio/voix-1-netlify.wav ../audio/voix-1-edit.wav timing-1.json` : calage mots + pauses.
+- Scènes : `engine.js/css/html` (moteur GSAP image par image) + `v1.js` / `v2.js`.
+- `node render.js N stills 10,20` (contrôle) · `node render.js N sfx` · `node render.js N video [t0] [t1]`.
+- `python3 audio.py ../audio/voix-N-edit.wav timing-N-sfx.json DUREE ../audio/mix-N.wav` : musique lo-fi + bruitages synthétisés (aucun son sous licence).
+- Mux final : ffmpeg `volume=+4.8dB` (V1) / `+3.6dB` (V2) puis `alimiter=limit=0.76` → ≈ −14 LUFS.
+
+### Reste à faire / à vérifier
+- Écouter la prononciation de la voix (pas vérifiable de mon côté). Plus de crédit Treg pour refaire la voix sans recharge.
+- Écrans recréés de mémoire (sites réels inaccessibles) : libellés à comparer avec les vrais Netlify / OVH.
+- Placeholders : « Ton webdesigner », toi@exemple.fr, ta-boutique.fr, Camille M., identifiant ab12345-ovh.
