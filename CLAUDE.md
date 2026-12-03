@@ -10,5 +10,5 @@ Maquette v1, nom provisoire « Clé Fleurie » (inventé), Deauville / Trouville
 - Style sobre : Fraunces + Inter, fond `#f4f1ea`, encre `#16213a`, accent `#2f5d62`.
 - En ligne (privé) : https://claude.ai/artifact/5WaWmKwvUop9PWzz9PRGyz (copie sans squelette html/head, titre « Clé Fleurie »).
 - À remplacer : nom, téléphone `06 00 00 00 00`, email `contact@exemple.fr`.
-- Devis : `conciergerie/devis/devis.html` → PDF `Devis-2026-001-site-conciergerie.pdf` (1 page A4, 490 € net, micro-entrepreneur TVA non applicable).
-  Champs surlignés jaune à remplir (prestataire, SIRET, client). Regénérer le PDF avec Playwright `page.pdf` après modif.
+- Devis : `conciergerie/devis/devis.html` → PDF `Devis-2026-001-site-conciergerie.pdf` (2 pages A4, prestations détaillées en puces, 490 € net, TVA non applicable, SIRET retiré à la demande).
+  Champs surlignés jaune à remplir (prestataire, client). Regénérer le PDF avec Playwright `page.pdf` après modif.
