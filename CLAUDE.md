@@ -70,7 +70,7 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
 - Pages légales : `<dialog id="mentions">` et `<dialog id="confidentialite">`, liens en pied de page + sous le formulaire.
   SIRET 992 357 046 00034 (vérifié). Pas de médiateur pour l'instant (obligatoire si clients particuliers).
   Hébergeur rempli (Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105 — adresse du contrat Netlify, netlify.com non joignable d'ici) + registrar OVH SAS.
-  Champs manquants surlignés `<mark class="todo">` : prénom nom, statut, adresse, TVA, médiateur.
+  Éditeur : Theole Thierry, EI micro-entreprise, 15 rue Jules Verne 14160 Dives-sur-Mer, TVA non applicable 293 B, sans salarié, pas d’encaissement de loyers. Seul `.todo` restant : médiateur.
   Avis : mention d'information loyale (L111-7-2 / D111-17 Code conso) sous la section.
 - `devis/` : 2 versions sans nom. `Devis-site-internet-remise.pdf` = celle à signer (490 € − remise 100 € = 390 €, domaine ~10 €/an à la charge du client, remise valable jusqu'au 2/01/2027). Devis générique (490 € total, 7 lignes, TVA non applicable 293 B, paiement 100 % à la commande). Source `devis-site.html` → `Devis-site-internet.pdf` (Playwright, 1 page A4).
-- Ne pas publier en artefact (vrai commerce). Reste à faire : compléter les `.todo` des pages légales, autres photos éventuelles.
+- Ne pas publier en artefact (vrai commerce). Reste à faire : médiateur (dernier `.todo`), autres photos éventuelles.
