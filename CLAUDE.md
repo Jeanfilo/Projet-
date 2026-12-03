@@ -56,6 +56,6 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
   (script de build : remplace `{{x}}` par `photos/x.jpg` en pleine résolution, JPEG 84), puis recopier vers
   `envoi/LOrchidee-Conciergerie.html` et refaire le zip.
 - `logo.svg` : orchidée au trait (redessinée d'après leur carte), inline dans la nav à gauche du nom.
-- `photos/` : 4 chambres retouchées « poussé » (recadrage, blancs neutres, lumière, relief, couleurs, netteté ; contenu non modifié). Cuisine retirée à la demande (photo floue).
+- `photos/` : 5 photos (4 chambres + cuisine) découpées du montage retouché fourni par l'utilisateur (IMG_1154), ~640 px de large (cuisine 1290). Les anciennes photos floues sont remplacées. Galerie : 2 + cuisine en large + 2.
 - Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
 - Ne pas publier en artefact (vrai commerce). Reste à faire : autres photos éventuelles.
