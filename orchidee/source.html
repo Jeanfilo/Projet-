@@ -160,6 +160,7 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 .review blockquote{font:400 19px/1.5 var(--serif);color:var(--ink)}
 .review figcaption{margin-top:auto;font-size:14px;color:var(--muted)}
 .review figcaption b{color:var(--ink);font-weight:600}
+.reviews-note{margin-top:18px;font-size:13px;color:var(--muted);max-width:760px}
 @media (max-width:760px){.reviews{grid-template-columns:1fr}.review blockquote{font-size:17px}}
 
 /* Contact */
@@ -341,6 +342,7 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
       <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Depuis que j’ai confié mon bien à cette conciergerie, je peux enfin louer mon appartement en toute sérénité. Une équipe disponible, réactive et attentive aux détails.&nbsp;»</blockquote><figcaption><b>Caroline D.</b> · propriétaire</figcaption></figure>
       <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Un accompagnement de qualité et une excellente gestion au quotidien. Les voyageurs sont bien accueillis et mon appartement est entretenu avec beaucoup de sérieux. Très satisfait de cette collaboration&nbsp;!&nbsp;»</blockquote><figcaption><b>Nicolas R.</b> · propriétaire</figcaption></figure>
     </div>
+    <p class="reviews-note reveal">Avis transmis directement par des propriétaires clients de L’Orchidée Conciergerie et publiés avec leur accord, sans contrepartie ni modification. Seuls des clients ayant fait appel à nos services peuvent déposer un avis. Avis publiés en décembre 2026, présentés sans classement.</p>
   </div>
 </section>
 
@@ -355,7 +357,8 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
         <a href="mailto:theoleolivier@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>theoleolivier@gmail.com</a>
       </div>
     </div>
-    <form id="form" class="reveal" novalidate>
+    <form id="form" class="reveal" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="devis">
       <div class="row2">
         <label>Nom<input name="nom" autocomplete="name" required></label>
         <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
@@ -366,7 +369,7 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
         <label>Commune<input name="commune" placeholder="Deauville"></label>
       </div>
       <label>Message<textarea name="message" placeholder="Nombre de chambres, déjà en location ou non…"></textarea></label>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <p id="sent" class="muted" role="status" aria-live="polite" hidden></p>
       <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <p class="form-note">Vos informations servent uniquement à répondre à votre demande. <a href="#confidentialite" data-legal>Politique de confidentialité</a>.</p>
@@ -397,7 +400,7 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
     <h3>Directeur de la publication</h3>
     <p><mark class="todo">[Prénom Nom]</mark></p>
     <h3>Hébergement</h3>
-    <p><mark class="todo">[nom de l’hébergeur, adresse, téléphone]</mark></p>
+    <p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis. Site : <a href="https://www.netlify.com" rel="noopener">netlify.com</a>.<br>Nom de domaine enregistré auprès d’OVH SAS (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France.</p>
     <h3>Propriété intellectuelle</h3>
     <p>Les textes, photos, logo et éléments graphiques de ce site appartiennent à L’Orchidée Conciergerie ou sont utilisés avec l’accord de leurs propriétaires. Toute reproduction sans autorisation écrite est interdite.</p>
     <h3>Médiation de la consommation</h3>
@@ -417,17 +420,19 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
     <p>L’Orchidée Conciergerie, <mark class="todo">[Prénom Nom]</mark>, SIRET 992 357 046 00034. Contact : <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a>.</p>
     <h3>Données collectées</h3>
     <p>Uniquement celles que vous nous transmettez via le formulaire de devis, par email ou par téléphone : nom, téléphone, email, type de bien, commune et contenu de votre message.</p>
-    <p>Le formulaire ne stocke rien sur le site : votre demande est transmise par email à L’Orchidée Conciergerie via le service FormSubmit (formsubmit.co), prestataire technique qui peut traiter les données hors de l’Union européenne.</p>
+    <p>Les demandes envoyées par le formulaire sont reçues par notre hébergeur Netlify (service Netlify Forms), qui nous les transmet par email. Comme tout hébergeur, Netlify enregistre aussi des journaux techniques (adresse IP, date de connexion) pour assurer la sécurité et le bon fonctionnement du site.</p>
     <h3>Pourquoi nous les utilisons</h3>
     <ul><li>Répondre à votre demande et établir un devis (mesures précontractuelles, art. 6.1.b du RGPD).</li><li>Assurer le suivi de la relation avec nos clients (exécution du contrat ou intérêt légitime).</li></ul>
     <h3>Qui y a accès</h3>
-    <p>Seule L’Orchidée Conciergerie. Vos données ne sont ni vendues ni cédées. Prestataires techniques : FormSubmit (acheminement du formulaire) et Google (messagerie Gmail).</p>
+    <p>Seule L’Orchidée Conciergerie. Vos données ne sont ni vendues ni cédées. Prestataires techniques : Netlify (hébergement et formulaire) et Google (messagerie Gmail).</p>
+    <h3>Transferts hors de l’Union européenne</h3>
+    <p>Netlify et Google sont des sociétés américaines. Les transferts de données vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et par les clauses contractuelles types de la Commission européenne.</p>
     <h3>Durée de conservation</h3>
     <p>3 ans à compter de notre dernier échange si vous n’êtes pas devenu client. Pour les clients, la durée de la relation commerciale, puis les durées légales (10 ans pour les pièces comptables).</p>
     <h3>Vos droits</h3>
     <p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur utilisation, en limiter l’usage ou en demander une copie. Écrivez-nous à <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a> : réponse sous un mois maximum. En cas de désaccord, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
     <h3>Cookies</h3>
-    <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Il charge une bibliothèque d’animation 3D depuis jsDelivr, qui reçoit votre adresse IP pour vous envoyer ce fichier.</p>
+    <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité. Aucun bandeau de consentement n’est donc nécessaire.</p>
   </article>
 </dialog>
 
@@ -485,24 +490,22 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-  // Envoi direct du devis par email (FormSubmit) ; en cas d'échec, on ouvre la messagerie du visiteur
+  // Envoi du devis via Netlify Forms (Netlify l'envoie par email à Théo) ; en cas d'échec, on ouvre la messagerie du visiteur
   var TO='theoleolivier@gmail.com';
   document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target,msg=document.getElementById('sent'),btn=f.querySelector('button[type=submit]');
     if(!f.reportValidity())return;
-    if(f._honey.value)return; // robot anti-spam
-    var d=new FormData(f),data={},body='';
-    d.forEach(function(v,k){if(k!=='_honey'){data[k]=v;body+=k+' : '+v+'\n';}});
-    data._subject='Nouvelle demande de devis — '+data.nom+' ('+data.bien+')';
-    data._template='table';data._captcha='false';data._replyto=data.email;
+    if(f['bot-field'].value)return; // robot anti-spam
+    var d=new FormData(f),body='';
+    d.forEach(function(v,k){if(k!=='bot-field'&&k!=='form-name')body+=k+' : '+v+'\n';});
     btn.disabled=true;msg.hidden=false;msg.textContent='Envoi en cours…';
-    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})
+      .then(function(r){if(!r.ok)throw 0;})
       .then(function(){f.reset();msg.textContent='Merci, votre demande est bien envoyée ! Réponse sous 24 h.';})
       .catch(function(){
         msg.textContent='L’envoi n’a pas abouti : votre messagerie va s’ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à '+TO+'.';
-        location.href='mailto:'+TO+'?subject='+encodeURIComponent('Demande de devis conciergerie — '+data.bien)+'&body='+encodeURIComponent(body);
+        location.href='mailto:'+TO+'?subject='+encodeURIComponent('Demande de devis conciergerie — '+d.get('bien'))+'&body='+encodeURIComponent(body);
       })
       .then(function(){btn.disabled=false;});
   });

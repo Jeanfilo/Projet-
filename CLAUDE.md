@@ -62,11 +62,15 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
 - Hero : passage jour→nuit raccourci (#hero 170vh). Sur mobile la maison se cale automatiquement entre la barre du haut et le texte (fonction resize, rM).
 - Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Avis (`#avis`, 4 avis propriétaires fournis par l'utilisateur), Contact.
 - Ne jamais inventer d'avis : uniquement ceux fournis par l'utilisateur.
-- Formulaire de devis : envoi direct via FormSubmit (fetch vers formsubmit.co/ajax/theoleolivier@gmail.com, sujet + répondre-à + anti-spam _honey).
-  Si échec : ouverture mailto pré-rempli. Activation : le 1er envoi depuis le site en ligne déclenche un email « Activate » à Théo (à cliquer une fois).
-  Ne marche pas en ouvrant le fichier en local (file://) : seulement une fois le site hébergé.
+- Mise en ligne : Netlify (hébergement) + domaine chez OVHcloud. Tout reconstruire avec `orchidee/outils/construire.sh` après chaque modif de `source.html`.
+  `en-ligne/` = dossier à glisser sur Netlify (index.html + three.module.min.js local : zéro service tiers). `envoi/Site-en-ligne-Netlify.zip` = ce dossier zippé.
+  `index.html` / `envoi/LOrchidee-Conciergerie.html` = aperçu fichier unique (3D via jsDelivr, OK pour montrer par email).
+- Formulaire de devis : Netlify Forms (form name="devis", data-netlify, honeypot bot-field, POST AJAX sur "/"). Si échec : mailto pré-rempli.
+  À faire dans Netlify : activer la détection des formulaires + notification email vers theoleolivier@gmail.com. Ne marche qu'une fois en ligne.
 - Pages légales : `<dialog id="mentions">` et `<dialog id="confidentialite">`, liens en pied de page + sous le formulaire.
   SIRET 992 357 046 00034 (vérifié). Pas de médiateur pour l'instant (obligatoire si clients particuliers).
-  Champs manquants surlignés `<mark class="todo">` : prénom nom, statut, adresse, TVA, hébergeur, médiateur.
+  Hébergeur rempli (Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105 — adresse du contrat Netlify, netlify.com non joignable d'ici) + registrar OVH SAS.
+  Champs manquants surlignés `<mark class="todo">` : prénom nom, statut, adresse, TVA, médiateur.
+  Avis : mention d'information loyale (L111-7-2 / D111-17 Code conso) sous la section.
 - `devis/` : 2 versions sans nom. `Devis-site-internet-remise.pdf` = celle à signer (490 € − remise 100 € = 390 €, domaine ~10 €/an à la charge du client, remise valable jusqu'au 2/01/2027). Devis générique (490 € total, 7 lignes, TVA non applicable 293 B, paiement 100 % à la commande). Source `devis-site.html` → `Devis-site-internet.pdf` (Playwright, 1 page A4).
 - Ne pas publier en artefact (vrai commerce). Reste à faire : compléter les `.todo` des pages légales, autres photos éventuelles.
