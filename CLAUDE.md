@@ -58,5 +58,6 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
 - `logo.svg` : orchidée au trait (redessinée d'après leur carte), inline dans la nav à gauche du nom.
 - `photos/` : chambre verte, rose, bleue, cuisine (montage IMG_1154) + jardin (2ᵉ montage). Retirées à la demande : chambre mansardée (doublon), piscine. Galerie : 3 chambres, puis cuisine (large) + jardin. Pas d'agrandissement au clic (retiré à la demande). Titre : « Des intérieurs et extérieurs prêts à vous accueillir. » Pas de loading="lazy" (inutile en base64).
 - Hero : passage jour→nuit raccourci (#hero 170vh). Sur mobile la maison se cale automatiquement entre la barre du haut et le texte (fonction resize, rM).
-- Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
+- Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Avis (`#avis`, 4 avis propriétaires fournis par l'utilisateur), Contact.
+- Ne jamais inventer d'avis : uniquement ceux fournis par l'utilisateur.
 - Ne pas publier en artefact (vrai commerce). Reste à faire : autres photos éventuelles.

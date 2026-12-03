@@ -148,6 +148,15 @@ h1 em,h2 em{font-style:italic;color:var(--sea)}
 .marquee span:after{content:"·";margin-left:56px;opacity:.35}
 @keyframes slide{to{transform:translateX(-50%)}}
 
+/* Avis */
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.review .stars{color:var(--sand);letter-spacing:3px;font-size:16px}
+.review blockquote{font:400 19px/1.5 var(--serif);color:var(--ink)}
+.review figcaption{margin-top:auto;font-size:14px;color:var(--muted)}
+.review figcaption b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.reviews{grid-template-columns:1fr}.review blockquote{font-size:17px}}
+
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 @media (max-width:900px){.contact{grid-template-columns:1fr;gap:40px}}
@@ -189,6 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <li><a href="#logements">Logements</a></li>
     <li><a href="#methode">Méthode</a></li>
     <li><a href="#zone">Secteur</a></li>
+    <li><a href="#avis">Avis</a></li>
   </ul>
   <a class="btn btn-dark" href="#contact">Devis</a>
 </nav>
@@ -298,6 +308,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
   <div class="marquee" aria-label="Communes desservies">
     <div id="towns"></div>
+  </div>
+</section>
+
+<section id="avis" class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Avis</p>
+    <h2 class="reveal">Ils nous confient <em>leur logement.</em></h2>
+    <div class="reviews">
+      <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Je suis ravie d’avoir confié la gestion de mon appartement à cette conciergerie. Tout est parfaitement organisé, la communication est fluide et mon logement est toujours impeccable. Un vrai gain de temps et de tranquillité&nbsp;!&nbsp;»</blockquote><figcaption><b>Marie L.</b> · propriétaire</figcaption></figure>
+      <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Une équipe sérieuse et très professionnelle. De l’accueil des voyageurs au suivi du logement, tout est géré avec soin. Je recommande vivement leurs services.&nbsp;»</blockquote><figcaption><b>Sarah B.</b> · propriétaire</figcaption></figure>
+      <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Depuis que j’ai confié mon bien à cette conciergerie, je peux enfin louer mon appartement en toute sérénité. Une équipe disponible, réactive et attentive aux détails.&nbsp;»</blockquote><figcaption><b>Caroline D.</b> · propriétaire</figcaption></figure>
+      <figure class="review reveal"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>«&nbsp;Un accompagnement de qualité et une excellente gestion au quotidien. Les voyageurs sont bien accueillis et mon appartement est entretenu avec beaucoup de sérieux. Très satisfait de cette collaboration&nbsp;!&nbsp;»</blockquote><figcaption><b>Nicolas R.</b> · propriétaire</figcaption></figure>
+    </div>
   </div>
 </section>
 
