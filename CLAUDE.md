@@ -45,3 +45,14 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Catégorie Enfant présente dans Collections alors qu'aucun article enfant au shop : à confirmer.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
+
+## Site Clé Fleurie (`cle-fleurie/`)
+
+Conciergerie de locations saisonnières à Deauville / Trouville. **Uniquement conciergerie** : plus aucune mention de gardiennage.
+- `source.html` : le site avec `{{nom-photo}}` à la place des images. Modifier celui-ci.
+- `index.html` : version finale, fichier unique (photos en base64). Régénérer après chaque modif de `source.html`
+  (script de build : remplace `{{x}}` par `photos/x.jpg` redimensionnée 1000 px, JPEG 80), puis recopier vers
+  `envoi/Cle-Fleurie.html` et refaire le zip.
+- `photos/` : 5 photos retouchées (recadrage bandes noires, lumière, netteté ; contenu non modifié).
+- Sections : hero 3D jour/nuit, Services (accueil / ménage & linge / annonce), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
+- Reste à faire : autres photos à recevoir (l'utilisateur envoie la suite), vrais téléphone et email (actuellement factices).
