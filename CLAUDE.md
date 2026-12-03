@@ -51,8 +51,8 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 Conciergerie de locations saisonnières à Deauville / Trouville. **Uniquement conciergerie** : plus aucune mention de gardiennage.
 - `source.html` : le site avec `{{nom-photo}}` à la place des images. Modifier celui-ci.
 - `index.html` : version finale, fichier unique (photos en base64). Régénérer après chaque modif de `source.html`
-  (script de build : remplace `{{x}}` par `photos/x.jpg` redimensionnée 1000 px, JPEG 80), puis recopier vers
+  (script de build : remplace `{{x}}` par `photos/x.jpg` en pleine résolution, JPEG 84), puis recopier vers
   `envoi/Cle-Fleurie.html` et refaire le zip.
-- `photos/` : 5 photos retouchées (recadrage bandes noires, lumière, netteté ; contenu non modifié).
+- `photos/` : 4 chambres retouchées « poussé » (recadrage, blancs neutres, lumière, relief, couleurs, netteté ; contenu non modifié). Cuisine retirée à la demande (photo floue).
 - Sections : hero 3D jour/nuit, Services (accueil / ménage & linge / annonce), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Contact.
 - Reste à faire : autres photos à recevoir (l'utilisateur envoie la suite), vrais téléphone et email (actuellement factices).
