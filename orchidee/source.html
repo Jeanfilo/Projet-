@@ -361,7 +361,8 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
         <label>Commune<input name="commune" placeholder="Deauville"></label>
       </div>
       <label>Message<textarea name="message" placeholder="Nombre de chambres, déjà en location ou non…"></textarea></label>
-      <p id="sent" class="muted" role="status" hidden>Merci ! Votre messagerie va s'ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à theoleolivier@gmail.com.</p>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p id="sent" class="muted" role="status" aria-live="polite" hidden></p>
       <button class="btn btn-dark" type="submit">Envoyer la demande <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <p class="form-note">Vos informations servent uniquement à répondre à votre demande. <a href="#confidentialite" data-legal>Politique de confidentialité</a>.</p>
     </form>
@@ -411,11 +412,11 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
     <p>L’Orchidée Conciergerie, <mark class="todo">[Prénom Nom]</mark>, SIRET 992 357 046 00034. Contact : <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a>.</p>
     <h3>Données collectées</h3>
     <p>Uniquement celles que vous nous transmettez via le formulaire de devis, par email ou par téléphone : nom, téléphone, email, type de bien, commune et contenu de votre message.</p>
-    <p>Le formulaire ne stocke rien sur le site : il ouvre votre messagerie avec un email pré-rempli, que vous choisissez d’envoyer ou non.</p>
+    <p>Le formulaire ne stocke rien sur le site : votre demande est transmise par email à L’Orchidée Conciergerie via le service FormSubmit (formsubmit.co), prestataire technique qui peut traiter les données hors de l’Union européenne.</p>
     <h3>Pourquoi nous les utilisons</h3>
     <ul><li>Répondre à votre demande et établir un devis (mesures précontractuelles, art. 6.1.b du RGPD).</li><li>Assurer le suivi de la relation avec nos clients (exécution du contrat ou intérêt légitime).</li></ul>
     <h3>Qui y a accès</h3>
-    <p>Seule L’Orchidée Conciergerie. Vos données ne sont ni vendues ni cédées. Notre messagerie est hébergée par Google (Gmail), qui agit comme prestataire technique.</p>
+    <p>Seule L’Orchidée Conciergerie. Vos données ne sont ni vendues ni cédées. Prestataires techniques : FormSubmit (acheminement du formulaire) et Google (messagerie Gmail).</p>
     <h3>Durée de conservation</h3>
     <p>3 ans à compter de notre dernier échange si vous n’êtes pas devenu client. Pour les clients, la durée de la relation commerciale, puis les durées légales (10 ans pour les pièces comptables).</p>
     <h3>Vos droits</h3>
@@ -479,15 +480,26 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-  // Maquette : pas de serveur, on ouvre le client mail pré-rempli
+  // Envoi direct du devis par email (FormSubmit) ; en cas d'échec, on ouvre la messagerie du visiteur
+  var TO='theoleolivier@gmail.com';
   document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();
-    var f=e.target;
+    var f=e.target,msg=document.getElementById('sent'),btn=f.querySelector('button[type=submit]');
     if(!f.reportValidity())return;
-    var d=new FormData(f),body='';
-    d.forEach(function(v,k){body+=k+' : '+v+'\n'});
-    document.getElementById('sent').hidden=false;
-    location.href='mailto:theoleolivier@gmail.com?subject='+encodeURIComponent('Demande de devis conciergerie — '+d.get('bien'))+'&body='+encodeURIComponent(body);
+    if(f._honey.value)return; // robot anti-spam
+    var d=new FormData(f),data={},body='';
+    d.forEach(function(v,k){if(k!=='_honey'){data[k]=v;body+=k+' : '+v+'\n';}});
+    data._subject='Nouvelle demande de devis — '+data.nom+' ('+data.bien+')';
+    data._template='table';data._captcha='false';data._replyto=data.email;
+    btn.disabled=true;msg.hidden=false;msg.textContent='Envoi en cours…';
+    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
+      .then(function(){f.reset();msg.textContent='Merci, votre demande est bien envoyée ! Réponse sous 24 h.';})
+      .catch(function(){
+        msg.textContent='L’envoi n’a pas abouti : votre messagerie va s’ouvrir avec la demande pré-remplie. Sinon, écrivez-nous à '+TO+'.';
+        location.href='mailto:'+TO+'?subject='+encodeURIComponent('Demande de devis conciergerie — '+data.bien)+'&body='+encodeURIComponent(body);
+      })
+      .then(function(){btn.disabled=false;});
   });
 })();
 </script>

@@ -60,6 +60,9 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
 - Hero : passage jour→nuit raccourci (#hero 170vh). Sur mobile la maison se cale automatiquement entre la barre du haut et le texte (fonction resize, rM).
 - Sections : hero 3D jour/nuit, Services (accueil / ménage & entretien / gestion Airbnb), Logements (galerie), Suivi (compte rendu), Méthode, Secteur, Avis (`#avis`, 4 avis propriétaires fournis par l'utilisateur), Contact.
 - Ne jamais inventer d'avis : uniquement ceux fournis par l'utilisateur.
+- Formulaire de devis : envoi direct via FormSubmit (fetch vers formsubmit.co/ajax/theoleolivier@gmail.com, sujet + répondre-à + anti-spam _honey).
+  Si échec : ouverture mailto pré-rempli. Activation : le 1er envoi depuis le site en ligne déclenche un email « Activate » à Théo (à cliquer une fois).
+  Ne marche pas en ouvrant le fichier en local (file://) : seulement une fois le site hébergé.
 - Pages légales : `<dialog id="mentions">` et `<dialog id="confidentialite">`, liens en pied de page + sous le formulaire.
   SIRET 992 357 046 00034 (vérifié). Pas de médiateur pour l'instant (obligatoire si clients particuliers).
   Champs manquants surlignés `<mark class="todo">` : prénom nom, statut, adresse, TVA, hébergeur, médiateur.
