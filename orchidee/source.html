@@ -361,10 +361,13 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
     <form id="form" class="reveal" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="devis">
       <div class="row2">
-        <label>Nom<input name="nom" autocomplete="name" required></label>
+        <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+        <label>Nom<input name="nom" autocomplete="family-name" required></label>
+      </div>
+      <div class="row2">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
         <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
       </div>
-      <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <div class="row2">
         <label>Type de bien<select name="bien"><option>Appartement</option><option>Maison</option><option>Villa</option></select></label>
         <label>Commune<input name="commune" placeholder="Deauville"></label>
@@ -420,7 +423,7 @@ footer .legal-links a{text-decoration:underline;text-underline-offset:3px}
     <h3>Responsable du traitement</h3>
     <p>L’Orchidée Conciergerie, Theole Thierry, SIRET 992 357 046 00034. Contact : <a href="mailto:theoleolivier@gmail.com">theoleolivier@gmail.com</a>.</p>
     <h3>Données collectées</h3>
-    <p>Uniquement celles que vous nous transmettez via le formulaire de devis, par email ou par téléphone : nom, téléphone, email, type de bien, commune et contenu de votre message.</p>
+    <p>Uniquement celles que vous nous transmettez via le formulaire de devis, par email ou par téléphone : prénom, nom, téléphone, email, type de bien, commune et contenu de votre message.</p>
     <p>Les demandes envoyées par le formulaire sont reçues par notre hébergeur Netlify (service Netlify Forms), qui nous les transmet par email. Comme tout hébergeur, Netlify enregistre aussi des journaux techniques (adresse IP, date de connexion) pour assurer la sécurité et le bon fonctionnement du site.</p>
     <h3>Pourquoi nous les utilisons</h3>
     <ul><li>Répondre à votre demande et établir un devis (mesures précontractuelles, art. 6.1.b du RGPD).</li><li>Assurer le suivi de la relation avec nos clients (exécution du contrat ou intérêt légitime).</li></ul>

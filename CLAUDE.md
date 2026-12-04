@@ -65,7 +65,7 @@ Contact : 06 27 31 09 23 · theoleolivier@gmail.com. Slogan carte : « Ménage �
 - Mise en ligne : Netlify (hébergement) + domaine chez OVHcloud. Tout reconstruire avec `orchidee/outils/construire.sh` après chaque modif de `source.html`.
   `en-ligne/` = dossier à glisser sur Netlify (index.html + three.module.min.js local : zéro service tiers). `envoi/Site-en-ligne-Netlify.zip` = ce dossier zippé.
   `index.html` / `envoi/LOrchidee-Conciergerie.html` = aperçu fichier unique (3D via jsDelivr, OK pour montrer par email).
-- Formulaire de devis : Netlify Forms (form name="devis", data-netlify, honeypot bot-field, POST AJAX sur "/"). Si échec : mailto pré-rempli.
+- Formulaire de devis (champs prénom, nom, email, tél., type de bien, commune, message) : Netlify Forms (form name="devis", data-netlify, honeypot bot-field, POST AJAX sur "/"). Si échec : mailto pré-rempli.
   À faire dans Netlify : activer la détection des formulaires + notification email vers theoleolivier@gmail.com. Ne marche qu'une fois en ligne.
 - Pages légales : `<dialog id="mentions">` et `<dialog id="confidentialite">`, liens en pied de page + sous le formulaire.
   SIRET 992 357 046 00034 (vérifié). Pas de médiateur pour l'instant (obligatoire si clients particuliers).
