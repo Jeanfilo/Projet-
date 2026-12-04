@@ -15,7 +15,7 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Après chaque modif de `index.html`, recopier vers `alchimi/envoi/Alchimi-Deauville.html` et refaire le zip.
 
 ### Structure de la page (dans l'ordre)
-1. Accueil : pastille en verre « ALCHIMI Deauville », titre « Pas comme ailleurs. » (« ailleurs. » en orange),
+1. Accueil : pastille en verre « ALCHIMI Deauville », titre « Pas comme ailleurs. » (« ailleurs. » en vert),
    objet 3D au centre qui change toutes les 3,2 s (hoodie, sac, peluche, sneaker) avec légende « 01 — Homme »…,
    4 vraies photos inclinées, bouton Découvrir en verre bleuté. La 3D vit UNIQUEMENT dans l'accueil (canvas dans `.hero`),
    s'arrête quand l'accueil sort de l'écran ; sur téléphone seul l'objet central s'affiche.
@@ -23,21 +23,24 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
    (L'ancienne longue animation au scroll a été supprimée à la demande de l'utilisateur : trop longue.)
 3. Shop (`#shop`) : 8 cartes, filtres Tout/Homme/Femme/Enfant/Sneakers/Maison (message « arrivent en boutique » si vide).
    Photos vides pour l'instant : elles se chargent depuis `photos/shop-1.jpg` … `shop-8.jpg`. Liste `PRODUCTS`.
-   Badges en verre blanc : « Nouveau » texte orange, « Coup de cœur » texte noir ; onglet actif des filtres en noir.
+   Badges en verre blanc : « Nouveau » texte vert, « Coup de cœur » texte rose ; onglet actif des filtres en noir.
 4. Marques (`#marques`, fond clair) : Adidas, Obey, Patagonia, The North Face, Pyrenex, The Cold Wave, Les Deux, Puraai. Liste `BRANDS`.
    Logo en filigrane dans le coin de chaque case : vrais logos pour Adidas et The North Face (`LOGOS`, Simple Icons CC0),
    monogramme pour les autres en attendant leurs logos.
 5. Vu sur Insta (`#insta`) : 6 vraies photos recadrées depuis leur Instagram (liste `INSTA`, base64).
 6. 3 étapes (`#commander`) : cartes en verre + icônes 3D (loupe, bulle, sac).
-7. Boutique (`#boutique`) : cadre en verre adresse / horaires / Instagram + bloc noir itinéraire (bouton orange).
+7. Boutique (`#boutique`) : cadre en verre adresse / horaires / Instagram + bloc noir itinéraire (bouton blanc).
 8. Pied de page : © + adresse + horaires.
 
 ### Choix validés par l'utilisateur (ne pas revenir dessus sans demande)
 - Police Sora ExtraBold partout. Fond blanc cassé `#f6f4ef`.
-- Accueil coloré (couleurs unies, objets 3D). Après l'accueil : site « purifié », noir + blanc cassé + UN accent orange `#ff6a1a`.
-  Plus de section violette, plus de fonds colorés, plus de lueurs de couleur (refusé : « trop de couleurs »).
+- PAS D'ORANGE dans le site (refusé : « ça fait Bouygues / Orange télécom »). Seul le logo reste orange.
+- Accent principal : vert sapin `#1f8a5b` (« ailleurs. », mots en couleur des titres, badge « Nouveau »).
+  Touches légères de rose `#d9487a` / `#fbe8ef` et de vert `#e4f3ea` (badge « Coup de cœur », flèches des collections, fond Insta).
+- Après l'accueil : site épuré, noir + blanc cassé + ces touches. Plus de section violette ni de fonds très colorés.
+- 3 étapes : comme avant (cartes en verre sur lueur de couleur), violet / vert / rose, icônes 3D aux mêmes couleurs.
 - Effet verre « Apple » sur : bouton Instagram, barre de navigation mobile du bas, Découvrir (teinte bleue), cadre adresse, badges du shop.
-- Bloc « Les nouveautés partent vite » en noir avec bouton Itinéraire orange. Icônes 3D des 3 étapes en orange.
+- Bloc « Les nouveautés partent vite » en noir, « Très vite. » en vert clair, bouton Itinéraire blanc.
 - Logo seul en haut à gauche (petit, sans texte). Pas de gros titre ALCHIMI au centre. Pas de bouton « Réserver en DM ».
 - Pas de grand « alchimi » ni de mention « maquette » en pied de page.
 
@@ -51,6 +54,7 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 ### Reste à faire
 - Photos du shop (8, portrait 3:4) à recevoir puis intégrer en base64 dans le fichier unique.
 - Aucun article Enfant au shop pour l'instant (le filtre affiche un message d'attente).
-- Logos de Obey, Patagonia, Pyrenex, The Cold Wave, Les Deux, Puraai à recevoir (monogrammes en attendant).
+- Logos de Obey, Patagonia, Pyrenex, The Cold Wave, Les Deux, Puraai à recevoir de l'utilisateur (captures) : introuvables
+  dans les banques libres (simple-icons toutes versions, iconify). Ne pas les redessiner de mémoire. Monogrammes en attendant.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
