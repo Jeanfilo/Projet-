@@ -29,7 +29,7 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
    monogramme pour les autres en attendant leurs logos.
 5. Vu sur Insta (`#insta`) : 6 vraies photos recadrées depuis leur Instagram (liste `INSTA`, base64).
 6. 3 étapes (`#commander`) : cartes en verre + icônes 3D (loupe, bulle, sac).
-7. Boutique (`#boutique`) : cadre en verre adresse / horaires / Instagram + bloc bleu itinéraire.
+7. Boutique (`#boutique`) : cadre en verre adresse / horaires / Instagram + bloc noir itinéraire (bouton orange).
 8. Pied de page : © + adresse + horaires.
 
 ### Choix validés par l'utilisateur (ne pas revenir dessus sans demande)
