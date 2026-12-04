@@ -50,14 +50,17 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 
 Maquette one-page pour Enzo L'Horloger, horloger diplômé (SAS Horlogerie Ticino, SIREN 106 232 176),
 92 rue du Général de Gaulle, 14360 Trouville-sur-Mer. Instagram @enzo.lhorloger. 5,0 ★ (12 avis Google).
-Statut : première maquette envoyée pour validation.
+Statut : V2 envoyée (la V1 en 3D Three.js a été rejetée : « trop de bugs », pas assez réaliste).
 
-- `enzo/index.html` : fichier unique (CSS + JS inline, 3 photos en base64 recadrées depuis les captures Google).
+- `enzo/index.html` : fichier unique, aucune dépendance sauf Google Fonts (7 photos en base64, ~1,2 Mo).
 - `enzo/photos/` : copies des photos. `enzo/apercu/` : captures ordinateur + iPhone.
-- Couleurs : bleu nuit `#0b1430`, blanc `#fbfaf6`, or `#c8a45c`. Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter (texte).
-- Seule animation voulue : on « entre dans la montre » au défilement (Three.js 0.160, montre 3D sans marque, cadran « TROUVILLE ») :
-  accueil → 01 boîtier (vue éclatée) → 02 cadran → 03 mouvement → 04 balancier. Clés de caméra dans le tableau `K` du script.
-  Le reste de la page est statique (services, marques, atelier, avis, contact).
+- Photos de la montre : `hero`, `dial`, `back` générées par IA (GPT Image 2.5 via treg/reAPI, sans marque, or jaune +
+  cadran bleu nuit soleillé + bracelet alligator bleu nuit). `macro` = vraie photo Unsplash (photo-1633451238208, licence libre).
+- Seule animation : on « entre dans la montre » au défilement. Pas de 3D : les 4 photos sont dessinées dans un canvas,
+  zoom + fondu pilotés par le scroll (tableau `T` du script : carte, point visé, zoom, opacité, zoom mobile).
+  Accueil → 01 boîtier → 02 cadran → 03 mouvement → 04 balancier. Le reste de la page est statique.
+- Style validé à demander : chic, chaleureux, élégance masculine subtile. Bleu nuit `#0b1430`, ivoire `#f7f2e9`, crème `#efe6d6`,
+  or `#c19a52`. Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter 300 (texte).
 - Pas de marque sur la montre (Omega écarté : marque déposée, Enzo n'est pas concessionnaire).
 - Ne pas publier en artefact (nom et logo d'un vrai commerce).
-- Reste à faire : téléphone, horaires, meilleures photos, vérifier « agréé Chronoskinlab » et le BMA avant de les citer.
+- Reste à faire : téléphone, horaires, meilleures photos de l'atelier, vérifier « agréé Chronoskinlab » et le BMA avant de les citer.
