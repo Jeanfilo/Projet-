@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--ink:#0b0b0b;--muted:#6f6c66;--line:#e3dfd6;--a:#1f8a5b;--a2:#e4f3ea;--pk:#d9487a;--pk2:#fbe8ef;--o:#ff6a1a;--y:#ffc400;--gr:#00b863;--b:#1f5bff;--v:#7c3aed;--p:#ff2e8a}
+:root{--bg:#f6f4ef;--ink:#0b0b0b;--muted:#6f6c66;--line:#e3dfd6;--t:#a3998c;--a2:#e4f3ea;--pk:#d9487a;--pk2:#fbe8ef;--o:#ff6a1a;--y:#ffc400;--gr:#00b863;--b:#1f5bff;--v:#7c3aed;--p:#ff2e8a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-synthesis:none;overflow-x:clip}
@@ -65,7 +65,7 @@ nav .cta:active{transform:scale(.96)}
 .pill{display:inline-flex;align-items:baseline;gap:12px;padding:12px 22px;border-radius:999px;font-size:15px;line-height:1.2;letter-spacing:.28em;color:var(--ink);position:relative;z-index:2}
 .pill em{font-style:normal;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .title{position:relative;z-index:2;margin-top:22px;font-size:clamp(44px,6.4vw,96px);line-height:.95;letter-spacing:-.05em;max-width:12ch}
-.title em{font-style:normal;color:var(--a)}
+.title em{font-style:normal;color:var(--t)}
 .cap{margin-top:auto;position:relative;z-index:2;font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .go{margin-top:16px;position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;padding:24px 58px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;
   background:linear-gradient(135deg,rgba(150,180,255,.26),rgba(90,130,255,.08));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
@@ -82,18 +82,21 @@ nav .cta:active{transform:scale(.96)}
 
 /* collections: 4 simple tiles, a tap filters the shop */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cat-t{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:24px;border-radius:24px;border:1px solid var(--line);background:#fff;text-decoration:none;cursor:pointer;text-align:left;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.cat-t{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:22px;border-radius:24px;border:0;background:#ece8e0;color:#fff;text-decoration:none;cursor:pointer;text-align:left;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.cat-t img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cat-t img:not([src]){display:none}
+.cat-t[data-f=enfant]{background:var(--pk2)} .cat-t[data-f=enfant] img{object-fit:contain;padding:10% 10% 24%}
+.cat-t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(11,11,11,.62))}
 .cat-t b{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1}
-.cat-t span{color:var(--muted);font-size:14px;line-height:1.5}
-.cat-t i{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--bg);transition:background .3s,color .3s}
+.cat-t span{color:rgba(255,255,255,.82);font-size:14px;line-height:1.5;margin-top:6px}
+.cat-t i{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--ink);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);transition:background .3s,color .3s}
 .cat-t:active{transform:scale(.98)}
-.cat-t:nth-child(odd) i{background:var(--a2);color:var(--a)} .cat-t:nth-child(even) i{background:var(--pk2);color:var(--pk)}
 
 /* sections */
 section{padding:130px 0;overflow-x:clip}
 h2{font-size:clamp(40px,5.6vw,80px);line-height:.98;margin-bottom:28px;max-width:960px}
 .solid{background:rgba(255,255,255,.7)}
-h2 .titan{color:var(--a)}
+h2 .titan{color:var(--t)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .head h2{margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;transition:transform .2s,background .2s}
@@ -110,7 +113,7 @@ h2 .titan{color:var(--a)}
 .prod .img{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#ece8e0}
 .prod .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 /* badges: frosted glass, text colour tells them apart (orange = new, ink = favourite) */
-.prod .tagn{position:absolute;top:14px;left:14px;z-index:1;color:var(--a);font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 6px 16px -8px rgba(20,20,40,.3)}
+.prod .tagn{position:absolute;top:14px;left:14px;z-index:1;color:var(--ink);font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 6px 16px -8px rgba(20,20,40,.3)}
 .prod .tagn.hot{color:var(--pk)}
 .empty{grid-column:1/-1;padding:48px 24px;border-radius:24px;border:1px dashed var(--line);text-align:center;color:var(--muted)}
 @media (hover:none){.prod:active .img img{transform:scale(1.04)}}
@@ -160,7 +163,7 @@ h2 .titan{color:var(--a)}
 .box.blue{background:var(--ink);border:0;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .box.blue h3{font-size:clamp(34px,4.5vw,56px);line-height:1}
 .box.blue .btn{background:#fff;color:var(--ink);align-self:flex-start}
-.box.blue h3 em{font-style:normal;color:#7ddca6}
+.box.blue h3 em{font-style:normal;color:#c9bfb2}
 
 footer{padding:40px 0 32px;border-top:1px solid var(--line);overflow-x:clip}
 footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px}
@@ -177,13 +180,14 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
   nav .links a:hover{background:#fff}
   nav .cta:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4))}
   .go:hover{transform:scale(1.05);background:linear-gradient(135deg,rgba(150,180,255,.38),rgba(90,130,255,.14));box-shadow:inset 0 1px 0 #fff,0 16px 40px -12px rgba(40,80,220,.45)}
-  .btn:hover{background:var(--a);color:#fff}
-  .chip:not(.on):hover{border-color:var(--a);color:var(--a)}
+  .btn:hover{background:#2c2a27;color:#fff}
+  .chip:not(.on):hover{background:#fff}
   .prod:hover .img img{transform:scale(1.06)}
   .brand-tile:hover{border-color:var(--ink)}
   .brand-tile:hover .mark{opacity:.13;transform:scale(1.06)}
-  .cat-t:hover{transform:translateY(-6px);border-color:var(--ink)}
-  .cat-t:hover i{background:var(--ink);color:#fff}
+  .cat-t:hover{transform:translateY(-6px)}
+  .cat-t:hover img{transform:scale(1.06)}
+  .cat-t:hover i{background:#fff}
   .ig a:hover{transform:translateY(-6px) rotate(-1.5deg)}
   .sw:hover .step{transform:translateY(-8px)}
   .sw:hover .glow{opacity:.85}
@@ -224,7 +228,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
   .prod h3{font-size:15px}
   .brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cat-t{min-height:112px;padding:16px;justify-content:flex-end}
+  .cat-t{min-height:190px;padding:14px}
   .cat-t b{font-size:24px}
   .cat-t span{display:none}
   .cat-t i{top:12px;right:12px;width:30px;height:30px;font-size:14px}
@@ -284,10 +288,10 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
     <div class="wrap">
       <h2 class="rv">Les <span class="titan">collections</span></h2>
       <div class="cats rv">
-        <button class="cat-t" data-f="homme"><i>→</i><b>Homme</b><span>Streetwear et basiques premium</span></button>
-        <button class="cat-t" data-f="femme"><i>→</i><b>Femme</b><span>Manteaux, mailles et accessoires</span></button>
-        <button class="cat-t" data-f="enfant"><i>→</i><b>Enfant</b><span>Le style des grands, en petit</span></button>
-        <button class="cat-t" data-f="sneakers"><i>→</i><b>Sneakers</b><span>Les paires du moment</span></button>
+        <button class="cat-t" data-f="homme"><img alt=""><i>→</i><b>Homme</b><span>Streetwear et basiques premium</span></button>
+        <button class="cat-t" data-f="femme"><img alt=""><i>→</i><b>Femme</b><span>Manteaux, mailles et accessoires</span></button>
+        <button class="cat-t" data-f="enfant"><img alt=""><i>→</i><b>Enfant</b><span>Le style des grands, en petit</span></button>
+        <button class="cat-t" data-f="sneakers"><img alt=""><i>→</i><b>Sneakers</b><span>Les paires du moment</span></button>
       </div>
     </div>
   </section>
@@ -405,6 +409,9 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
   const chips = [...document.querySelectorAll('.chip')];
   chips.forEach(c => c.setAttribute('aria-pressed', c.classList.contains('on')));
   $('#grid').insertAdjacentHTML('beforeend', '<p class="empty" id="empty" hidden>Les nouveautés de cette collection arrivent en boutique et sur Instagram.</p>');
+  // collection tiles: photo taken from the hero pictures already in the page (enfant gets a 3D render from the module script)
+  const TILE_PIC = { homme: '.f2 img', femme: '.f1 img', sneakers: '.f3 img' };
+  for (const f in TILE_PIC) $(`.cat-t[data-f="${f}"] img`).src = $(TILE_PIC[f]).src;
   // collection tiles: jump to the shop with that filter on
   document.querySelectorAll('.cat-t').forEach(t => t.addEventListener('click', () => {
     document.querySelector(`.chip[data-f="${t.dataset.f}"]`).click();
@@ -546,7 +553,7 @@ scene.add(sun);
 // [maker, x, y, z, scale] — the four products take turns in the middle; two stars for depth (desktop only)
 let items = [
   [() => tee(VIOLET, SUN, true), -6.4, 2.4, -2, .7],
-  [() => bag(GREEN, CREAM), 6.2, 1.2, -2, .65],
+  [() => bag(BLUE, CREAM), 6.2, 1.2, -2, .65],
   [() => plush(PINK), -5, -3.4, -2, .75],
   [() => sneaker(WHITE, GREEN), 4.6, -3.6, -1, .7],
   [() => star(SUN), -7.4, .2, -4, .55], [() => star(PINK), 7.6, .4, -4, .5]
@@ -635,6 +642,7 @@ function makeThumbs() {
     r.render(sc, cam); sc.remove(o); return r.domElement.toDataURL('image/png');
   };
   document.querySelectorAll('.step .ico').forEach((img, i) => img.src = shot(ICONS[i]));
+  document.querySelector('.cat-t[data-f="enfant"] img').src = shot(() => plush(PINK));
   r.dispose(); r.forceContextLoss();
 }
 'requestIdleCallback' in window ? requestIdleCallback(makeThumbs, { timeout: 1500 }) : setTimeout(makeThumbs, 300);
