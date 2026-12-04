@@ -50,26 +50,30 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 
 Maquette one-page pour Enzo L'Horloger, horloger diplômé (SAS Horlogerie Ticino, SIREN 106 232 176),
 92 rue du Général de Gaulle, 14360 Trouville-sur-Mer. Instagram @enzo.lhorloger. 5,0 ★ (12 avis Google).
-Statut : V5 envoyée = mélange demandé de la V1 (parcours de caméra qui entre dans la montre, cartes de texte sur panneau sombre)
-  et de la V4 (pièces photo réalistes, bracelet, plus rapide). La V1 restait préférée pour son motion design. V1 (3D Three.js) rejetée : « trop de bugs », pas réaliste. V2 (zoom dans des photos) rejetée : « ça zoome trop ».
+Statut : V6 = retour au motion design de la V1 (vraie 3D Three.js, la caméra entre dans la montre) poussé au réaliste,
+  et tout le site passé en sombre (« noir sur blanc, ça fait mal aux yeux »).
+  Historique : V1 3D « trop de bugs » ; V2 zoom photo « ça zoome trop » ; V3-V5 canvas 2D à calques photo (démontage) ;
+  l'utilisateur a fini par redemander le motion de la V1, en mieux.
 
-- `enzo/index.html` : fichier unique, aucune dépendance sauf Google Fonts (calques WebP + 3 photos atelier en base64, ~530 Ko).
-- `enzo/photos/` : copies des photos. `enzo/photos/pieces/` : les calques de la montre. `enzo/apercu/` : captures ordinateur + iPhone.
-- Photos de la montre : `hero`, `dial`, `back` générées par IA (GPT Image 2.5 via treg/reAPI, sans marque, or jaune +
-  cadran bleu nuit soleillé + bracelet alligator bleu nuit). `macro` = photo Unsplash (plus utilisée dans la page).
-- Calques découpés à l'OpenCV dans hero (vue redressée en cercle) et back : boîtier, couronne, cadran (aiguilles effacées),
-  aiguille des heures, des minutes, mouvement, balancier, fond (anneau du boîtier + verre fumé), 2 brins de bracelet (GrabCut).
-  Verre, joint d'étanchéité et tige de remontoir dessinés en canvas.
-- Seule animation : on entre dans la montre au défilement. Canvas 2D, pas de 3D/WebGL. Caméra `CAM` (inclinaison, rotation,
-  roulis de l'image, zoom, point visé fx/fy/fz, fw = vue d'ensemble → point visé) ; pièces dans `P` (hauteur z, sortie dans le plan v/d,
-  opacité al) ; tranche = silhouettes unies empilées, ombres portées floues.
-  Accueil (montre entière avec bracelet) → 01 boîtier (éclaté en diagonale : bracelet détaché, couronne tirée, verre/aiguilles/cadran
-  en haut, fond/joint en bas) → 02 cadran (gros plan, le verre s'envole) → 03 mouvement (cadran et aiguilles s'envolent, gros plan
-  dans le boîtier) → 04 balancier (gros plan, il se soulève et oscille). Zoom max ×1,75 (la V2 avait été jugée « trop zoomée »).
-  Textes fixes dans la scène (fondu + glissement), cartes 01-04 sur panneau sombre (toutes sur mobile). 55vh de défilement par carte.
-  La montre se cale dans la zone libre (mesure des textes sur mobile, colonne de droite sur ordinateur). Animations réduites : vue éclatée fixe.
-- Style validé à demander : chic, chaleureux, élégance masculine subtile. Bleu nuit `#0b1430`, ivoire `#f7f2e9`, crème `#efe6d6`,
-  or `#c19a52`. Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter 300 (texte).
+- `enzo/index.html` : fichier unique (~450 Ko). Three.js 0.160.0 via importmap jsDelivr (seulement `three`, pas d'addons),
+  Google Fonts, photo du mouvement (WebP) et affiche de secours (JPEG) en base64.
+- Sources de travail hors dépôt (scratchpad v6/watch.js + build.py) : le module 3D est inline dans `index.html`.
+- 3D : environnement studio maison (panneaux émissifs + PMREM), ACES, ombres PCFSoft. Or PBR, cadran soleillé
+  (anisotropie radiale + clearcoat léger), verre en mélange additif (seuls ses reflets se voient), lunette/boîtier en lathe lissé,
+  cornes et couronne cannelée extrudées, aiguilles dauphine facettées (10 h 10, trotteuse vivante), index biseautés,
+  bracelet alligator procédural, mouvement = vraie photo + relief, balancier 3D qui bat à 2,5 Hz avec spiral bleui et coq.
+- Défilement : une clé `K` par carte (rx, ry, éclatement e, bracelet st, verre/lunette f1, cadran/aiguilles f2, distance d, focus balancier).
+  Accueil → 01 vue éclatée → 02 gros plan cadran → 03 mouvement → 04 balancier. 55vh par carte.
+- Causes des bugs de la V1 corrigées : couches transparentes seulement pendant leur fondu (sinon on voit à travers),
+  pièces qui s'en vont sur le côté (jamais vers la caméra), rubis/vis du coq sous le cadran.
+- Textes dans un `<script>` classique (indépendant de WebGL). Sans WebGL ou si rien après 7 s : affiche photo (`.fallback`).
+  Animations réduites : vue éclatée fixe.
+- Thème sombre : fond `#0a1230`, sections alternées `#0e1a3d`, texte `#e8e0d0`.
+- `enzo/photos/` : photos (hero/dial/back générées par IA, sans marque), `movement.webp`, `poster.jpg`, `pieces/` (calques V4).
+  `enzo/apercu/` : captures ordinateur + iPhone.
+- Style validé : chic, chaleureux, élégance masculine subtile. Bleu nuit `#0b1430`, ivoire `#f7f2e9`, or `#c19a52`.
+  Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter 300 (texte).
 - Pas de marque sur la montre (Omega écarté : marque déposée, Enzo n'est pas concessionnaire).
 - Ne pas publier en artefact (nom et logo d'un vrai commerce).
+- Testé (Chromium swiftshader) : ordinateur 1440, 1024, iPhone 13, iPhone SE, animations réduites. Pas testé sur vrai iPhone.
 - Reste à faire : téléphone, horaires, meilleures photos de l'atelier, vérifier « agréé Chronoskinlab » et le BMA avant de les citer.
