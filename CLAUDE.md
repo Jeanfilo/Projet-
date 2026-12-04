@@ -45,3 +45,19 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Catégorie Enfant présente dans Collections alors qu'aucun article enfant au shop : à confirmer.
 - Noms d'articles devinés d'après les photos : à valider avec Alchimi.
 - Email d'Alchimi inconnu (pour le brouillon Gmail avec pièce jointe).
+
+## Site Enzo L'Horloger (`enzo/`)
+
+Maquette one-page pour Enzo L'Horloger, horloger diplômé (SAS Horlogerie Ticino, SIREN 106 232 176),
+92 rue du Général de Gaulle, 14360 Trouville-sur-Mer. Instagram @enzo.lhorloger. 5,0 ★ (12 avis Google).
+Statut : première maquette envoyée pour validation.
+
+- `enzo/index.html` : fichier unique (CSS + JS inline, 3 photos en base64 recadrées depuis les captures Google).
+- `enzo/photos/` : copies des photos. `enzo/apercu/` : captures ordinateur + iPhone.
+- Couleurs : bleu nuit `#0b1430`, blanc `#fbfaf6`, or `#c8a45c`. Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter (texte).
+- Seule animation voulue : on « entre dans la montre » au défilement (Three.js 0.160, montre 3D sans marque, cadran « TROUVILLE ») :
+  accueil → 01 boîtier (vue éclatée) → 02 cadran → 03 mouvement → 04 balancier. Clés de caméra dans le tableau `K` du script.
+  Le reste de la page est statique (services, marques, atelier, avis, contact).
+- Pas de marque sur la montre (Omega écarté : marque déposée, Enzo n'est pas concessionnaire).
+- Ne pas publier en artefact (nom et logo d'un vrai commerce).
+- Reste à faire : téléphone, horaires, meilleures photos, vérifier « agréé Chronoskinlab » et le BMA avant de les citer.
