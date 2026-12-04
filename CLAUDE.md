@@ -15,7 +15,8 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 - Après chaque modif de `index.html`, recopier vers `alchimi/envoi/Alchimi-Deauville.html` et refaire le zip.
 
 ### Structure de la page (dans l'ordre)
-1. Accueil : pastille en verre « ALCHIMI Deauville », titre « Pas comme ailleurs. » (« ailleurs. » en taupe),
+1. Accueil : pastille en verre « ALCHIMI Deauville » (ALCHIMI en orange, couleur du logo : seule exception au « pas d'orange »),
+   titre « Le style, version Deauville. » (« version Deauville. » en taupe ; « Pas comme ailleurs. » refusé : « nul »),
    objet 3D au centre qui change toutes les 3,2 s (hoodie, sac, peluche, sneaker) avec légende « 01 — Homme »…,
    4 vraies photos inclinées, bouton Découvrir en verre bleuté. La 3D vit UNIQUEMENT dans l'accueil (canvas dans `.hero`),
    s'arrête quand l'accueil sort de l'écran ; sur téléphone seul l'objet central s'affiche.
@@ -35,7 +36,7 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 
 ### Choix validés par l'utilisateur (ne pas revenir dessus sans demande)
 - Police Sora ExtraBold partout. Fond blanc cassé `#f6f4ef`.
-- PAS D'ORANGE dans le site (refusé : « ça fait Bouygues / Orange télécom »). Seul le logo reste orange.
+- PAS D'ORANGE dans le site (refusé : « ça fait Bouygues / Orange télécom »). Seuls le logo et le mot ALCHIMI de la pastille restent orange.
 - PAS DE VERT sur les textes non plus (refusé : « pas joli »). Mots en couleur des titres (« ailleurs. », « shop »…) en taupe `#a3998c`.
   Badge « Nouveau » en noir, « Coup de cœur » en rose `#d9487a`. Touches très légères de rose (fond Insta, case Enfant).
 - Après l'accueil : site épuré, noir + blanc cassé + ces touches. Plus de section violette ni de fonds très colorés.
