@@ -50,15 +50,19 @@ Site vitrine one-page créé pour démarcher Alchimi, concept store mode au 35 r
 
 Maquette one-page pour Enzo L'Horloger, horloger diplômé (SAS Horlogerie Ticino, SIREN 106 232 176),
 92 rue du Général de Gaulle, 14360 Trouville-sur-Mer. Instagram @enzo.lhorloger. 5,0 ★ (12 avis Google).
-Statut : V2 envoyée (la V1 en 3D Three.js a été rejetée : « trop de bugs », pas assez réaliste).
+Statut : V3 envoyée. V1 (3D Three.js) rejetée : « trop de bugs », pas réaliste. V2 (zoom dans des photos) rejetée : « ça zoome trop ».
 
-- `enzo/index.html` : fichier unique, aucune dépendance sauf Google Fonts (7 photos en base64, ~1,2 Mo).
-- `enzo/photos/` : copies des photos. `enzo/apercu/` : captures ordinateur + iPhone.
+- `enzo/index.html` : fichier unique, aucune dépendance sauf Google Fonts (calques WebP + 3 photos atelier en base64, ~470 Ko).
+- `enzo/photos/` : copies des photos. `enzo/photos/pieces/` : les 5 calques de la montre. `enzo/apercu/` : captures ordinateur + iPhone.
 - Photos de la montre : `hero`, `dial`, `back` générées par IA (GPT Image 2.5 via treg/reAPI, sans marque, or jaune +
-  cadran bleu nuit soleillé + bracelet alligator bleu nuit). `macro` = vraie photo Unsplash (photo-1633451238208, licence libre).
-- Seule animation : on « entre dans la montre » au défilement. Pas de 3D : les 4 photos sont dessinées dans un canvas,
-  zoom + fondu pilotés par le scroll (tableau `T` du script : carte, point visé, zoom, opacité, zoom mobile).
-  Accueil → 01 boîtier → 02 cadran → 03 mouvement → 04 balancier. Le reste de la page est statique.
+  cadran bleu nuit soleillé + bracelet alligator bleu nuit). `macro` = photo Unsplash (plus utilisée dans la page).
+- Calques découpés à l'OpenCV dans hero (vue redressée en cercle) et back : boîtier, cadran (aiguilles effacées),
+  aiguilles, mouvement, fond (anneau du boîtier + verre fumé). Verre dessiné en canvas.
+- Seule animation : la montre se démonte au défilement (vue éclatée), sans zoom. Canvas 2D, pas de 3D/WebGL :
+  chaque pièce dessinée en perspective (inclinaison `TILT`, rotation `SPIN`, hauteur `z` par pièce dans le tableau `P`),
+  tranche = silhouettes unies empilées, ombres portées floues. Les textes s'effacent entre deux cartes.
+  Accueil (montée) → 01 boîtier (verre levé) → 02 cadran (aiguilles + cadran) → 03 mouvement (descend) → 04 remontage (tout éclaté).
+  La montre se cale dans la zone libre (mesure des textes sur mobile, colonne de droite sur ordinateur). Réduction des animations : vue éclatée fixe.
 - Style validé à demander : chic, chaleureux, élégance masculine subtile. Bleu nuit `#0b1430`, ivoire `#f7f2e9`, crème `#efe6d6`,
   or `#c19a52`. Polices : EB Garamond (titres), Cinzel (logo, petites capitales), Inter 300 (texte).
 - Pas de marque sur la montre (Omega écarté : marque déposée, Enzo n'est pas concessionnaire).
