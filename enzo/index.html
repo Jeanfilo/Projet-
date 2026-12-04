@@ -42,6 +42,7 @@ nav .cta{border:1px solid rgba(193,154,82,.7);color:var(--or-clair);padding:10px
 .steps{position:absolute;inset:0;z-index:1}
 .step{position:absolute;inset:0;display:flex;align-items:center;padding:90px clamp(24px,7vw,110px) 40px;pointer-events:none}
 .step+.step .txt{opacity:0}
+.step+.step .txt{max-width:440px;padding:32px 34px;background:rgba(6,11,28,.74);border:1px solid rgba(193,154,82,.2)}
 .txt{max-width:400px}
 .txt h1{font-size:clamp(44px,5.2vw,74px);margin-top:22px}
 .txt h2{font-size:clamp(38px,4vw,56px);margin-top:20px}
@@ -113,7 +114,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   .brand b{font-size:16px}
   .stage{background:radial-gradient(60% 34% at 50% 34%,rgba(193,154,82,.14),rgba(193,154,82,0) 72%),radial-gradient(110% 70% at 50% 34%,#16224c 0%,#0b1430 45%,#070c1f 100%)}
   .stage::after{background:linear-gradient(0deg,rgba(7,12,31,.96) 0%,rgba(7,12,31,.82) 34%,rgba(7,12,31,0) 60%)}
-  .step{align-items:flex-end;padding:0 24px max(44px,env(safe-area-inset-bottom))}
+  .step{align-items:flex-end;padding:0 16px max(20px,env(safe-area-inset-bottom))}
+  .txt,.step+.step .txt{max-width:none;width:100%;padding:22px;background:rgba(6,11,28,.8);border:1px solid rgba(193,154,82,.22)}
   .txt h1{font-size:36px;margin-top:14px}
   .kicker{letter-spacing:.28em}
   .txt h2{font-size:34px;margin-top:14px}
@@ -159,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
       <h1>Le temps, entre de bonnes mains.</h1>
       <div class="rule"></div>
       <p>Entretien, restauration, achat et vente de montres et pendules, toutes marques.</p>
-      <div class="hint"><i></i>Défilez pour ouvrir la montre</div>
+      <div class="hint"><i></i>Défilez pour entrer dans la montre</div>
     </div></div>
     <div class="step"><div class="txt">
       <p class="kicker">01 · Le boîtier</p>
@@ -177,13 +179,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
       <p class="kicker">03 · Le mouvement</p>
       <h2>Une révision complète.</h2>
       <div class="rule"></div>
-      <p>Démontage, nettoyage, huilage, réglage&nbsp;: le cœur de la montre est repris à l'atelier.</p>
+      <p>Démontage, nettoyage, huilage, réglage&nbsp;: le mouvement est repris pièce par pièce.</p>
     </div></div>
     <div class="step"><div class="txt">
-      <p class="kicker">04 · Le remontage</p>
-      <h2>Pièce par pièce.</h2>
+      <p class="kicker">04 · Le balancier</p>
+      <h2>Le cœur de la montre.</h2>
       <div class="rule"></div>
-      <p>Chaque pièce est nettoyée, contrôlée puis remontée, avant le réglage de précision de la marche.</p>
+      <p>Réglage de précision et contrôle de la marche, pour une montre qui bat juste.</p>
     </div></div>
   </div>
   </div>
@@ -280,7 +282,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
 </footer>
 
 <script>
-// La montre se démonte au défilement : pièces photographiques dessinées en perspective dans un canvas.
+// On entre dans la montre au défilement : elle s'éclate, puis la caméra plonge sur le cadran, le mouvement et le balancier.
+// Pièces photographiques dessinées en perspective dans un canvas.
 (() => {
   const dive = document.getElementById('dive'), stage = dive.querySelector('.stage'), cv = stage.querySelector('canvas'), ctx = cv.getContext('2d');
   const I = {}; stage.querySelectorAll('img').forEach(i => { I[i.dataset.k] = i; });
@@ -295,24 +298,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
     return tr[tr.length - 1][1];
   };
   const GOLD = ['#3a2507', '#c0913a'], NAVY = ['#03061a', '#1a2650'];
-  // inclinaison et rotation (degrés) en fonction de la carte (0 à 4)
-  const TILT = [[0, 10], [1, 52], [2, 58], [3, 60], [4, 62]], SPIN = [[0, 0], [1, -6], [2, -10], [3, -16], [4, -24]];
+  // caméra, en fonction de la carte (0 à 4) : inclinaison, rotation dans le plan, roulis de l'image (degrés), zoom,
+  // point visé (fx, fy dans le plan, fz en hauteur) et fw : 0 = toute la pile cadrée, 1 = caméra sur le point visé
+  const CAM = {
+    tilt: [[0, 10], [1, 55], [2, 22], [3, 28], [4, 40]],
+    spin: [[0, 0], [1, -12], [2, -4], [3, -10], [4, -22]],
+    roll: [[0, 0], [1, 22], [2, 4], [3, -6], [4, -10]],
+    zoom: [[0, 1], [1, 1], [2, 1.3], [3, 1.4], [4, 1.75]],
+    fw: [[0, 0], [1.1, 0], [1.9, 1]],
+    fx: [[0, 0], [3, 0], [4, 145]], fy: [[0, 0], [3, 0], [4, 97]],
+    fz: [[0, 0], [1.6, 0], [2, 92], [2.4, 95], [3, -6], [3.4, -6], [4, 60]],
+  };
   // pièces, de bas en haut : centre de la montre dans l'image (o), rayon pour le cadrage (r), épaisseur (t) et copies (n) de la tranche,
   // couleurs de la tranche (c), hauteur z, sortie dans le plan (v : direction, d : distance), opacité (al), ombre portée (cast), reçoit les ombres (rcv)
+  const OUT = [[0, 1], [2.3, 1], [2.9, 0]]; // fond et joint s'en vont quand on arrive au mouvement
   const P = [
-    { k: 'caseback', o: [326, 318], r: 322, t: 14, n: 4, c: GOLD, rcv: 1, z: [[0, -14], [.5, -14], [1.2, -85], [2.6, -100], [3.5, -290], [4, -310]] },
-    { k: 'gasket', o: [310, 310], r: 0, t: 6, n: 2, z: [[0, -12], [.5, -12], [1.2, -50], [2.6, -60], [3.5, -240], [4, -250]] },
-    { k: 'movement', o: [283, 283], r: 283, t: 18, n: 5, c: ['#15171c', '#70747d'], rcv: 1, cast: 'movement', z: [[0, -6], [2.5, -6], [3.4, -165], [4, -175]] },
-    { k: 'balance', o: [-34, 14], r: 0, t: 6, n: 2, c: GOLD, z: [[0, -5], [2.5, -5], [3.4, -160], [4, -108]] },
+    { k: 'caseback', o: [326, 318], r: 322, t: 14, n: 4, c: GOLD, rcv: 1, al: OUT, z: [[0, -14], [.3, -14], [1, -150], [2.3, -170], [2.9, -700]] },
+    { k: 'gasket', o: [310, 310], r: 0, t: 6, n: 2, al: OUT, z: [[0, -12], [.3, -12], [1, -100], [2.3, -120], [2.9, -500]] },
+    { k: 'movement', o: [283, 283], r: 283, t: 18, n: 5, c: ['#15171c', '#70747d'], rcv: 1, cast: 'movement', z: [[0, -6]] },
+    { k: 'balance', o: [-34, 14], r: 0, t: 6, n: 2, c: GOLD, z: [[0, -5], [3.2, -5], [4, 60]] },
     { k: 'strap_top', o: [112, 603], r: 0, t: 9, n: 3, c: NAVY, cast: 'case', v: [0, -1], d: [[0, 0], [.15, 0], [.9, 140], [1.8, 700]], al: [[0, 1], [1, 1], [1.7, 0]], z: [[0, -10], [.15, -10], [.95, -30], [4, -40]] },
     { k: 'strap_bot', o: [234, -272], r: 0, t: 9, n: 3, c: NAVY, v: [0, 1], d: [[0, 0], [.15, 0], [.9, 140], [1.8, 700]], al: [[0, 1], [1, 1], [1.7, 0]], z: [[0, -10], [.15, -10], [.95, -30], [4, -40]] },
     { k: 'case', o: [361, 394], r: 405, t: 30, n: 10, c: GOLD, rcv: 1, z: [[0, 0]] },
     { k: 'crown', o: [-332, -25], r: 0, t: 10, n: 3, c: GOLD, v: [.97, .245], d: [[0, 0], [.3, 0], [1.1, 110], [4, 125]], z: [[0, 0]] },
-    { k: 'dial', o: [275, 275], r: 275, t: 5, n: 2, c: ['#060b1e', '#1c2c5e'], cast: 'dial', z: [[0, 1], [1.3, 1], [2.2, 110], [4, 120]] },
-    { k: 'hand_h', o: [147, 124], r: 0, t: 0, n: 0, z: [[0, 3], [1.2, 3], [2, 195], [4, 210]] },
-    { k: 'hand_m', o: [18, 109], r: 0, t: 0, n: 0, z: [[0, 5], [1.15, 5], [1.95, 240], [4, 255]] },
-    { k: 'crystal', o: [300, 300], r: 286, t: 6, n: 2, z: [[0, 8], [.2, 8], [1, 255], [2.2, 300], [4, 330]] },
+    { k: 'dial', o: [275, 275], r: 275, t: 5, n: 2, c: ['#060b1e', '#1c2c5e'], cast: 'dial', al: [[0, 1], [2.4, 1], [2.9, 0]], z: [[0, 1], [.3, 1], [1, 110], [1.6, 90], [2.3, 95], [2.9, 520]] },
+    { k: 'hand_h', o: [147, 124], r: 0, t: 0, n: 0, al: [[0, 1], [2.35, 1], [2.85, 0]], z: [[0, 3], [.25, 3], [.95, 170], [1.6, 135], [2.3, 140], [2.85, 600]] },
+    { k: 'hand_m', o: [18, 109], r: 0, t: 0, n: 0, al: [[0, 1], [2.3, 1], [2.8, 0]], z: [[0, 5], [.2, 5], [.9, 210], [1.6, 165], [2.3, 170], [2.8, 680]] },
+    { k: 'crystal', o: [300, 300], r: 286, t: 6, n: 2, al: [[0, 1], [1.2, 1], [1.7, 0]], z: [[0, 8], [.15, 8], [.85, 290], [1.7, 750]] },
   ];
+  const BAL = [145, 97]; // axe du balancier, par rapport au centre de la montre
+  const rad = d => d * Math.PI / 180;
   const byK = {}; P.forEach(p => { byK[p.k] = p; });
   const F = 2600; // distance de la caméra, pour une légère perspective
 
@@ -347,10 +362,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   const region = s => [72, at(U, s)];
   // hauteur occupée par la pile à la carte s, en unités d'image : [haut, bas]
   const span = s => {
-    const th = at(TILT, s) * Math.PI / 180, sn = Math.sin(th), cs = Math.cos(th);
+    const th = rad(at(CAM.tilt, s)), sn = Math.sin(th), cs = Math.cos(th);
     let a = 1e9, b = -1e9;
     P.forEach(p => {
-      if (!p.r) return;
+      if (!p.r || (p.al && at(p.al, s) < .5)) return;
       const z = at(p.z, s), k = F / (F - z * cs), y = -z * sn * k;
       a = Math.min(a, y - p.r * cs * k); b = Math.max(b, y + p.r * cs * k + p.t * sn * k);
     });
@@ -365,21 +380,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
     if (mob) U = texts.map((t, i) => [i, t.offsetTop - 16]);
     else { x0 = Math.min(Math.max(24, W * .07), 110) + 424; x1 = W - 24; U = [[0, H - 24]]; } // x0 : fin de la colonne de texte
     S = Math.min(mob ? 1 : .8, (x1 - x0) / (EL + ER));
-    for (let s = 0; s <= 4; s += .25) { const [a, b] = span(s), [t, u] = region(s); S = Math.min(S, (u - t) / (b - a)); }
+    for (let s = 0; s <= 1.25; s += .125) { const [a, b] = span(s), [t, u] = region(s); S = Math.min(S, (u - t) / (b - a)); } // vue d'ensemble seulement : les plans rapprochés débordent exprès
     X = (x0 + x1) / 2 - (ER - EL) / 2 * S;
     stage.style.setProperty('--x', (X / W * 100).toFixed(1) + '%');
     last = -1;
   };
-  // dessine une image dans le plan de la montre, centre (X, Y), décalée de (dx, dy) dans ce plan
-  const put = (src, o, X, Y, k, cs, phi, a, m = 1, dx = 0, dy = 0) => {
-    ctx.setTransform(D * S * k, 0, 0, D * S * k * cs, D * X, D * Y); ctx.rotate(phi); ctx.translate(dx, dy);
-    const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
-    ctx.globalAlpha = a; ctx.drawImage(src, -o[0] * m, -o[1] * m, w * m, h * m);
-  };
   const frame = () => {
     requestAnimationFrame(frame);
     const r = dive.getBoundingClientRect();
-    const sr = Math.min(1, Math.max(0, -r.top / (r.height - H))) * 4, s = mq.matches ? 4 : sr;
+    const sr = Math.min(1, Math.max(0, -r.top / (r.height - H))) * 4, s = mq.matches ? 1 : sr; // animations réduites : vue éclatée fixe
     if (Math.abs(sr - last) < 1e-4 || r.bottom < 0) return;
     last = sr;
     // un seul texte à la fois : il monte et s'efface quand on passe à la carte suivante
@@ -388,37 +397,55 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
       t.style.opacity = (1 - cl((Math.abs(e) - .08) / .28)).toFixed(3);
       t.style.transform = `translate3d(0,${(-e * 28).toFixed(1)}px,0)`;
     });
-    const th = at(TILT, s) * Math.PI / 180, sn = Math.sin(th), cs = Math.cos(th), phi = at(SPIN, s) * Math.PI / 180;
-    const [a, b] = span(s), [t, u] = region(s), Y0 = (t + u) / 2 - (a + b) / 2 * S;
-    const K = z => F / (F - z * cs), Y = z => Y0 - z * sn * K(z) * S;
+    const th = rad(at(CAM.tilt, s)), sn = Math.sin(th), cs = Math.cos(th), phi = rad(at(CAM.spin, s)), ro = rad(at(CAM.roll, s));
+    const zm = at(CAM.zoom, s), fw = at(CAM.fw, s), K = z => F / (F - z * cs);
+    // point visé, projeté : entre le centre de la pile (vue d'ensemble) et le point de la caméra
+    const fx = at(CAM.fx, s), fy = at(CAM.fy, s), fz = at(CAM.fz, s), kf = K(fz);
+    const qx = fx * Math.cos(phi) - fy * Math.sin(phi), qy = fx * Math.sin(phi) + fy * Math.cos(phi);
+    const [a, b] = fw < 1 ? span(s) : [0, 0], [t, u] = region(s);
+    const FX = fw * qx * kf, FY = (1 - fw) * (a + b) / 2 + fw * (qy * cs - fz * sn) * kf;
+    // repère d'une pièce à la hauteur z, décalée de (dx, dy) dans le plan de la montre
+    const place = (z, dx, dy) => {
+      const k = K(z);
+      ctx.setTransform(D, 0, 0, D, 0, 0); ctx.translate(X, (t + u) / 2); ctx.rotate(ro); ctx.scale(S * zm, S * zm);
+      ctx.translate(-FX, -FY - z * sn * k); ctx.scale(k, k * cs); ctx.rotate(phi); ctx.translate(dx, dy);
+    };
+    const draw = (src, o, z, dx, dy, al, m = 1, rot = 0) => {
+      place(z, dx, dy);
+      if (rot) { ctx.translate(BAL[0], BAL[1]); ctx.rotate(rot); ctx.translate(-BAL[0], -BAL[1]); }
+      const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+      ctx.globalAlpha = al; ctx.drawImage(src, -o[0] * m, -o[1] * m, w * m, h * m);
+    };
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     let below = null;
     P.forEach(p => {
-      const z = at(p.z, s), k = K(z), al = p.al ? at(p.al, s) : 1, dd = p.d ? at(p.d, s) * (p.k === 'crown' && W < 900 ? .5 : 1) : 0, dx = p.v ? p.v[0] * dd : 0, dy = p.v ? p.v[1] * dd : 0;
+      const z = at(p.z, s), al = p.al ? at(p.al, s) : 1, dd = p.d ? at(p.d, s) * (p.k === 'crown' && W < 900 ? .5 : 1) : 0, dx = p.v ? p.v[0] * dd : 0, dy = p.v ? p.v[1] * dd : 0;
+      // le balancier oscille quand on s'en approche
+      const rot = p.k === 'balance' ? Math.sin(s * 19) * .45 * cl((s - 3.2) / .5) : 0;
       // ombre portée sur la pièce du dessous, plus floue et plus pâle quand l'écart grandit
       const c = p.cast && byK[p.cast];
       if (c && below) {
-        const g = at(c.z, s) - below.z - c.t, sa = .75 * cl(g / 30) * Math.exp(-g / 240);
+        const g = at(c.z, s) - below.z - c.t, sa = .75 * cl(g / 30) * Math.exp(-g / 240) * (c.al ? at(c.al, s) : 1) * below.al;
         if (sa > .01) {
           ctx.globalCompositeOperation = 'source-atop';
-          put(c.sh, [141, 141], X, Y(below.z), K(below.z), cs, phi, sa, 4 * (1 + g / 600));
+          draw(c.sh, [141, 141], below.z, 0, 0, sa, 4 * (1 + g / 600));
           ctx.globalCompositeOperation = 'source-over';
         }
       }
-      // tranche : copies unies empilées, sombres en bas, plus claires vers le haut
       if (al < .005) return;
+      // tranche : copies unies empilées, sombres en bas, plus claires vers le haut
       for (let i = p.n; i >= 1; i--) {
         const zi = z - p.t * i / p.n, l = p.lt ? .75 * (1 - i / p.n) : 0;
-        put(p.dk, p.o, X, Y(zi), K(zi), cs, phi, al, 1, dx, dy);
-        if (l > .05) put(p.lt, p.o, X, Y(zi), K(zi), cs, phi, l * al, 1, dx, dy);
+        draw(p.dk, p.o, zi, dx, dy, al, 1, rot);
+        if (l > .05) draw(p.lt, p.o, zi, dx, dy, l * al, 1, rot);
       }
       if (p.k === 'crown' && dd > 1) { // la tige de remontoir sort avec la couronne
-        ctx.setTransform(D * S * k, 0, 0, D * S * k * cs, D * X, D * Y(z)); ctx.rotate(phi + .248);
+        place(z, 0, 0); ctx.rotate(.248);
         const g = ctx.createLinearGradient(0, -5, 0, 5); g.addColorStop(0, '#d8dde3'); g.addColorStop(.5, '#8a9099'); g.addColorStop(1, '#3d4148');
         ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(336, -4.5, dd + 14, 9);
       }
-      put(p.im, p.o, X, Y(z), k, cs, phi, p.k === 'crystal' ? .35 + .65 * cl((z - 8) / 80) : al, 1, dx, dy);
-      if (p.rcv) below = { z };
+      draw(p.im, p.o, z, dx, dy, p.k === 'crystal' ? al * (.35 + .65 * cl((z - 8) / 80)) : al, 1, rot);
+      if (p.rcv) below = { z, al };
     });
     ctx.globalAlpha = 1;
   };
