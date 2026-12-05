@@ -32,7 +32,7 @@ nav a:hover{color:var(--or-clair)}
 nav .cta{border:1px solid rgba(193,154,82,.7);color:var(--or-clair);padding:10px 18px}
 
 /* La montre */
-#dive{position:relative;height:calc(100vh + 4 * 55vh);background:var(--nuit-2);color:#fff}
+#dive{position:relative;height:calc(100vh + 4 * 40vh);background:var(--nuit-2);color:#fff}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(38% 50% at var(--x,66%) 54%,rgba(193,154,82,.14),rgba(193,154,82,0) 72%),radial-gradient(80% 95% at var(--x,66%) 54%,#16224c 0%,#0b1430 45%,#070c1f 100%)}
 .stage img{display:none}
 .stage .poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;opacity:0;transition:opacity .8s}
@@ -423,8 +423,8 @@ const M = {
   dialEdge: std({ color: lin(.02, .04, .14), metalness: .8, roughness: .35 }),
   // verre saphir : on ne voit que ses reflets
   glass: phys({ color: 0x000000, roughness: .02, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .5, specularColor: lin(.7, .8, 1) }),
-  movement: std({ color: lin(.5, .48, .45), map: movTex, metalness: .45, roughness: .42, bumpMap: movTex, bumpScale: 1.5 }),
-  strap: phys({ color: 0xffffff, map: gMap, bumpMap: gBump, bumpScale: 3, roughness: .5, clearcoat: .35, clearcoatRoughness: .35 }),
+  movement: std({ color: lin(.5, .48, .45), map: movTex, metalness: .45, roughness: .42 }), // pas de bumpMap : ses dérivées faisaient des pixels blancs
+  strap: phys({ color: 0xffffff, map: gMap, bumpMap: gBump, bumpScale: 1.2, roughness: .5, clearcoat: .35, clearcoatRoughness: .35 }),
   strapEdge: std({ color: lin(.01, .015, .05), roughness: .6 }),
 };
 
@@ -436,6 +436,8 @@ const flat = (shape, depth, m, y = 0, bevel = 0) => { // forme 2D posée à plat
   const g = new THREE.ExtrudeGeometry(shape, { depth, curveSegments: 48, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3 });
   g.rotateX(-Math.PI / 2); const o = mesh(g, m); o.position.y = y; return o;
 };
+// tranche sans couvercles : un couvercle au même niveau qu'un disque se bat avec lui (z-fighting = pixels blancs au défilement)
+const tube = (r, h, m, y) => { const o = mesh(new THREE.CylinderGeometry(r, r, h, 160, 1, true), m); o.position.y = y + h / 2; return o; };
 const cyl = (r, h, m, x = 0, y = 0, z = 0, seg = 40) => { const o = mesh(new THREE.CylinderGeometry(r, r, h, seg), m); o.position.set(x, y + h / 2, z); return o; };
 const disc = (r, m, y, seg = 160) => { const g = new THREE.CircleGeometry(r, seg); g.rotateX(-Math.PI / 2); const o = mesh(g, m); o.position.y = y; return o; };
 const ringShape = (R, r) => { const s = new THREE.Shape(); s.absarc(0, 0, R, 0, TAU, false); const h = new THREE.Path(); h.absarc(0, 0, r, 0, TAU, true); s.holes.push(h); return s; };
@@ -493,7 +495,7 @@ for (const side of [1, -1]) {
 
 // mouvement : la vraie photo, et un balancier en 3D qui bat
 const mv = L.move;
-mv.add(disc(1.74, M.movement, .02)); mv.add(cyl(1.74, .26, M.steelSatin, 0, -.24, 0, 160));
+mv.add(disc(1.74, M.movement, .02)); mv.add(tube(1.74, .26, M.steelSatin, -.24));
 const balP = new THREE.Vector3(-.9, .02, .6);
 const bal = new THREE.Group(); bal.position.copy(balP); mv.add(bal);
 bal.add(flat(ringShape(.55, .48), .06, M.gold, .02, .006));
@@ -516,7 +518,8 @@ const hs = new THREE.Group(); hs.position.copy(balP); mv.add(hs);
 
 // cadran, index, impression
 const BAR = new THREE.Shape(); BAR.moveTo(-.026, 0); BAR.lineTo(.026, 0); BAR.lineTo(.026, .3); BAR.lineTo(-.026, .3); BAR.closePath();
-L.dial.add(disc(1.8, M.dial, .27)); L.dial.add(cyl(1.8, .04, M.dialEdge, 0, .23, 0, 160));
+{ const d = disc(1.8, M.dial, .27); d.geometry.computeTangents(); L.dial.add(d); } // vraies tangentes : l'anisotropie scintille sans
+L.dial.add(tube(1.8, .04, M.dialEdge, .23));
 L.dial.add(Object.assign(disc(1.8, M.print, .272), { castShadow: false }));
 for (let i = 0; i < 12; i++) {
   const a = i / 12 * TAU;

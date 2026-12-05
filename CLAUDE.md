@@ -63,9 +63,11 @@ Statut : V6 = retour au motion design de la V1 (vraie 3D Three.js, la caméra en
   cornes et couronne cannelée extrudées, aiguilles dauphine facettées (10 h 10, trotteuse vivante), index biseautés,
   bracelet alligator procédural, mouvement = vraie photo + relief, balancier 3D qui bat à 2,5 Hz avec spiral bleui et coq.
 - Défilement : une clé `K` par carte (rx, ry, éclatement e, bracelet st, verre/lunette f1, cadran/aiguilles f2, distance d, focus balancier).
-  Accueil → 01 vue éclatée → 02 gros plan cadran → 03 mouvement → 04 balancier. 55vh par carte.
+  Accueil → 01 vue éclatée → 02 gros plan cadran → 03 mouvement → 04 balancier. 40vh par carte (accéléré à la demande).
 - Causes des bugs de la V1 corrigées : couches transparentes seulement pendant leur fondu (sinon on voit à travers),
   pièces qui s'en vont sur le côté (jamais vers la caméra), rubis/vis du coq sous le cadran.
+  Pixels blancs au défilement = z-fighting (couvercle de cylindre au même niveau qu'un disque) et dérivées du bumpMap :
+  tranches en `tube()` sans couvercle, pas de bumpMap sur le mouvement, tangentes calculées sur le cadran (anisotropie).
 - Textes dans un `<script>` classique (indépendant de WebGL). Sans WebGL ou si rien après 7 s : affiche photo (`.fallback`).
   Animations réduites : vue éclatée fixe.
 - Thème sombre : fond `#0a1230`, sections alternées `#0e1a3d`, texte `#e8e0d0`.
